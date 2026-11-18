@@ -1,0 +1,3 @@
+label,verdict,n_fail,n_warn,mu_lin_fit,r_lin,mu_eff_lin,mu_sat_fit,mu_4pp_hofstein,corrected_mu,corrected_method,reported_mu,flags
+MOCK_with_curve,UNRELIABLE,1,1,3.8388278234652273,0.8826547481833977,3.388359605840121,,,3.388359605840121,2P_linear_fit_x_reliability,5.5,R1:OK; R5:OK; R2:NOTE; R4:FAIL; R6:WARN
+MOCK_metadata_only,UNRELIABLE,1,0,,,,,,20.0,as_reported_unverified,20.0,R2:NOTE; R4:FAIL; R6:OK
