@@ -1,7 +1,39 @@
-# fetcheck
+# fetcheck — FET mobility check
 
-**Reliability assessment and correction of field-effect transistor (FET) mobility data**
-— a modular criteria layer for literature-extracted organic/perovskite electronics databases.
+**FET mobility check**: reliability assessment and correction of
+field-effect transistor (FET) mobility data — a modular criteria layer for
+literature-extracted organic/perovskite electronics databases.
+
+## Introduction
+
+**What this is.** `fetcheck` is an open-source criteria package that takes a
+literature-extracted FET record — transfer/output curves plus reported
+geometry, gate capacitance and measurement conditions — and returns the
+mobility as reported, a reliability verdict, and where possible a *corrected*
+mobility (reliability-factor-corrected, or four-point-probe Hofstein
+mobility) with full provenance. It is one member of the **OECheck** family
+of criteria packages, each built around a published, quantitative critique
+of how a common figure of merit is extracted from measurements.
+
+**Why.** FET mobilities in the perovskite and organic literature are almost
+always extracted from two-probe transfer curves with formulas (the linear
+and saturation derivative methods) that silently break down when contact
+resistance is significant or the mobility depends on gate voltage. Zhang
+et al. (2025) mapped both failure modes quantitatively on tin-perovskite
+devices: linear-regime values are *underestimated* by contact voltage drops,
+saturation values are *overestimated* near threshold — in some reported
+cases by more than a factor of three. A database that stores such values
+as-is propagates a systematic, regime-dependent bias into every downstream
+use of the data.
+
+**Why it matters.** Literature-derived databases increasingly feed
+meta-analysis and machine-learning models, where a systematic bias in the
+target quantity corrupts every conclusion drawn from it. Embedding a
+versioned, citable correction layer at ingestion keeps both the as-reported
+value (for auditability) and the corrected value (for analysis), together
+with an explicit reliability verdict and the framework reference — so the
+database's numbers can be defended, reproduced, and re-corrected when the
+criteria improve.
 
 `fetcheck` implements the model framework of Zhang et al. 2025
 (*Adv. Electron. Mater.* 11, e00924, [DOI: 10.1002/aelm.202400924](https://doi.org/10.1002/aelm.202400924))
