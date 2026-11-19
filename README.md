@@ -1,51 +1,35 @@
 # fetcheck — FET mobility check
 
-**FET mobility check**: reliability assessment and correction of
-field-effect transistor (FET) mobility data — a modular criteria layer for
-literature-extracted organic/perovskite electronics databases.
+![What contact resistance does to a reported mobility, and how fetcheck recovers it](docs/figures/fig_mobility_distortion.png)
 
-## Introduction
+A reported mobility is only as good as the formula used to extract it. In
+perovskite and organic FETs, almost every published value comes from
+two-probe transfer curves fitted with textbook derivative formulas — formulas
+that quietly assume negligible contact resistance and a gate-independent
+mobility. In these materials neither holds, and the failure is not symmetric:
+contact voltage drops make linear-regime mobilities look **too small**, while
+a gate-dependent contact resistance inflates saturation values near
+threshold — in some reports by more than a factor of three
+([Zhang et al., *Adv. Electron. Mater.* 2025](https://doi.org/10.1002/aelm.202400924)).
+Panel (a) above shows both failure modes on a device where the truth is
+known by construction; panel (b) shows the fix — a gated four-point-probe
+(4PP) measurement inverted with the Hofstein–Heiman MOSFET model recovers
+the true mobility exactly, while the reliability factor
+([Choi et al., *Nat. Mater.* 2018](https://doi.org/10.1038/nmat5035))
+flags how trustworthy any least-squares fit is.
 
-**What this is.** `fetcheck` is an open-source criteria package that takes a
-literature-extracted FET record — transfer/output curves plus reported
-geometry, gate capacitance and measurement conditions — and returns the
-mobility as reported, a reliability verdict, and where possible a *corrected*
-mobility (reliability-factor-corrected, or four-point-probe Hofstein
-mobility) with full provenance. It is one member of the **OECheck** family
-of criteria packages, each built around a published, quantitative critique
-of how a common figure of merit is extracted from measurements.
+`fetcheck` packages that critique into an out-of-the-box checker. Hand it a
+literature FET record — transfer or output curves, device geometry, gate
+capacitance, bias conditions — and it hands back the reported mobility, a
+per-criterion reliability verdict, and where possible a **corrected**
+mobility: the reliability-factor-corrected value from two-probe data, or the
+4PP Hofstein mobility where probe voltages exist. It is one member of the
+**OECheck** family of criteria packages, built for literature databases that
+need every number auditable: the as-reported value, the verdict, and the
+corrected value all land in the record with the package version and
+framework reference attached.
 
-**Why.** FET mobilities in the perovskite and organic literature are almost
-always extracted from two-probe transfer curves with formulas (the linear
-and saturation derivative methods) that silently break down when contact
-resistance is significant or the mobility depends on gate voltage. Zhang
-et al. (2025) mapped both failure modes quantitatively on tin-perovskite
-devices: linear-regime values are *underestimated* by contact voltage drops,
-saturation values are *overestimated* near threshold — in some reported
-cases by more than a factor of three. A database that stores such values
-as-is propagates a systematic, regime-dependent bias into every downstream
-use of the data.
-
-**Why it matters.** Literature-derived databases increasingly feed
-meta-analysis and machine-learning models, where a systematic bias in the
-target quantity corrupts every conclusion drawn from it. Embedding a
-versioned, citable correction layer at ingestion keeps both the as-reported
-value (for auditability) and the corrected value (for analysis), together
-with an explicit reliability verdict and the framework reference — so the
-database's numbers can be defended, reproduced, and re-corrected when the
-criteria improve.
-
-`fetcheck` implements the model framework of Zhang et al. 2025
-(*Adv. Electron. Mater.* 11, e00924, [DOI: 10.1002/aelm.202400924](https://doi.org/10.1002/aelm.202400924))
-and the mobility reliability factor of Choi et al. 2018
-(*Nat. Mater.* 17, 2, [DOI: 10.1038/nmat5035](https://doi.org/10.1038/nmat5035)).
-It is designed to run **inside a literature-database ingestion pipeline**:
-each extracted FET record is checked against contact-resistance and
-non-ideality criteria, flagged, and—where possible—assigned a corrected
-mobility (effective mobility, or 4PP Hofstein mobility) instead of the
-as-reported value.
-
-## Why
+## The failure modes it screens for
 
 Reported 2-probe (2P) FET mobilities are apparent values. Contact resistance
 $R_C$ and a gate-voltage-dependent mobility distort the standard derivative
@@ -57,10 +41,10 @@ formulas in both directions (Zhang 2025, Eqs. 3–5):
 - $\mu$–$V_G$ dependence → derivative methods cannot separate $\mu$ from
   $\partial\mu/\partial V_G$.
 
-The rigorous alternative is the gated four-point-probe (4PP) measurement
-analysed with the Hofstein–Heiman integral MOSFET model (Eq. 8 below).
-When only 2P literature data exist, `fetcheck` quantifies the risk and
-corrects what can be corrected.
+The rigorous alternative is the gated 4PP measurement analysed with the
+Hofstein–Heiman integral MOSFET model (key equation below). When only 2P
+literature data exist, `fetcheck` quantifies the risk and corrects what can
+be corrected.
 
 ## Install
 
@@ -73,8 +57,9 @@ pip install .[test]    # + pytest
 ## Usage
 
 `fetcheck` follows the same interface pattern as its sibling
-[hallcheck](../hallcheck/README.md) (Q1D tight-binding Hall model for
-doped conducting polymers, Ma et al. 2026): both are **OECheck** criteria
+[hallcheck](https://github.com/Yogi01X/hallcheck) (carrier density check:
+Q1D tight-binding Hall model for doped conducting polymers, Ma et al. 2026):
+both are **OECheck** criteria
 packages with subcommands `check` / (`assess`|`analyze`) / `batch`, and the
 shared flag vocabulary **OK / NOTE / WARN / FAIL** (NOTE = required
 information missing or minor advisory).
@@ -182,12 +167,12 @@ python tests/test_core.py               # or: pytest tests/
 
 fetcheck is one criteria package of the **OECheck** family for an
 organic-electronics literature database, alongside
-[hallcheck](../hallcheck/README.md) (Q1D Hall model).
+[hallcheck](https://github.com/Yogi01X/hallcheck) (carrier density check).
 The interface contract between the extraction pipeline and all criteria
 packages — record envelope, report envelope, flag/verdict vocabulary
 (OK/NOTE/WARN/FAIL; PASS/CAUTION/UNRELIABLE/INSUFFICIENT DATA), corrected
-value storage, versioning — is defined in
-[SHARED_SCHEMA.md](../organic-db-schema/SHARED_SCHEMA.md).
+value storage, versioning — is defined in `SHARED_SCHEMA.md`
+(to be published with the host database).
 fetcheck's report output already conforms (report envelope with
 `package{name, version}`, `checks[]`, `verdict`, `corrected` block);
 input field names will migrate to the canonical envelope in v0.2.
