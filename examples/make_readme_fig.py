@@ -27,13 +27,11 @@ plt.rcParams.update({
     "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
     "font.size": 8.5,
     "axes.labelsize": 9,
-    "axes.linewidth": 0.7,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
+    "axes.linewidth": 0.8,
     "xtick.labelsize": 8,
     "ytick.labelsize": 8,
-    "xtick.major.width": 0.7,
-    "ytick.major.width": 0.7,
+    "xtick.major.width": 0.8,
+    "ytick.major.width": 0.8,
     "xtick.major.size": 3.0,
     "ytick.major.size": 3.0,
     "legend.fontsize": 7.0,
@@ -72,10 +70,10 @@ a.annotate("underestimated\n(contact voltage drop)",
            arrowprops=dict(arrowstyle="-", color=RED, lw=0.7,
                            connectionstyle="arc3,rad=-0.2"))
 a.annotate("threshold hump\n($\\partial R_C/\\partial V_G$)",
-           xy=(12, 4.9), xytext=(-14, 10.2), fontsize=7.2, color=BLUE,
-           style="italic",
+           xy=(12, 4.9), xytext=(-42, 9.6), fontsize=7.2, color=BLUE,
+           style="italic", va="top",
            arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.7,
-                           connectionstyle="arc3,rad=0.25"))
+                           connectionstyle="arc3,rad=0.28"))
 a.text(-0.14, 1.04, "(a)", transform=a.transAxes, fontsize=10, weight="bold")
 a.set_xlim(-45, 85)
 a.set_ylim(0, 12)

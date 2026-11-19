@@ -6,11 +6,18 @@
 
 ![What contact resistance does to a reported mobility, and how fetcheck recovers it](docs/figures/fig_mobility_distortion.png)
 
-*Demonstration on a synthetic device whose true μ(V_G) and R_C(V_G) are known by
-construction: (a) the two-probe derivative method underestimates the mobility
-through contact voltage drops and develops a spurious near-threshold hump;
-(b) the four-point-probe Hofstein inversion recovers the true mobility, and the
-reliability factor ranks 4PP (r = 0.97) above 2P (r = 0.88).*
+*Demonstration on a synthetic device whose true μ(V_G) and R_C(V_G) are
+known by construction. (a) The two-probe (2P) derivative method
+underestimates the mobility through contact voltage drops and develops a
+spurious near-threshold hump from ∂R_C/∂V_G — the same failure modes
+reported experimentally in Cs₀.₁₅FA₀.₈₅SnI₃ FETs, where 2P
+linear/saturation extraction gives ≈2 / 5.5 cm² V⁻¹ s⁻¹ against a
+four-point-probe (4PP) value of 3.4 ± 0.2 cm² V⁻¹ s⁻¹
+([Zhang et al. 2025](https://doi.org/10.1002/aelm.202400924)). (b) The
+gated 4PP Hofstein inversion (Eq. 8) recovers the true μ(V_G) to machine
+precision, and the reliability factor
+([Choi et al. 2018](https://doi.org/10.1038/nmat5035)) ranks 4PP
+(r = 0.97) above 2P (r = 0.88).*
 
 A reported mobility is only as good as the formula used to extract it. In
 perovskite and organic FETs, almost every published value comes from
@@ -112,6 +119,27 @@ All checks run against a **synthetic** GCA device (fetcheck.synth) whose
 - 2P derivative underestimates the on-state by 16 % and shows the
   near-threshold hump; 2P saturation overestimates by 62 % near threshold;
 - Eq. 9–10 recover R_C·W, R_S·W to <2 %; r_4PP = 0.97 > r_2P = 0.88.
+
+## Checked against
+
+- **Synthetic ground truth.** All seven self-checks (`fetcheck check`) run
+  on a gradual-channel device with known μ(V_G) and R_C(V_G)
+  (`fetcheck.synth`): the Hofstein 4PP inversion recovers the true mobility
+  to ~10⁻¹⁵ relative error; the 2P derivative underestimates the on-state
+  by 16 % and reproduces the threshold hump; the 2P saturation value
+  overestimates by 62 % near threshold; Eqs. 9–10 of the reference study
+  recover R_C·W and R_S·W to <2 %.
+- **The reference study.** Applicability windows follow Zhang et al. 2025:
+  the deep-linear condition |V_DS|/|V_G − V_th| < 5 % and the 4PP
+  pinch-off onset at |V_DS|/L ≈ 20–30 V/mm are the paper's own validity
+  bounds; the reported 2P/4PP spread (≈2 / 5.5 vs 3.4 ± 0.2 cm² V⁻¹ s⁻¹,
+  with R_C/(R_C + R_ch) ≈ 15 % on-state in the 2P geometry) is the regime
+  the synthetic device is calibrated to.
+- **The wider critique.** The reliability factor and its 0.8 acceptability
+  bound are from Choi et al. 2018 (*Nat. Mater.* 17, 2); the >3×
+  saturation overestimation bound is as reported by Bittle et al. 2016
+  (*Nat. Commun.* 7, 10908) and discussed in Zhang 2025. Validation on
+  measured 4PP datasets is on the roadmap.
 
 ## Conventions
 
