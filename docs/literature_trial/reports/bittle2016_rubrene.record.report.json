@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "bittle2016_rubrene_saturated",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1038/ncomms10908",
+    "location": "Bittle et al. 2016 Nat. Commun. 7, 10908, single-crystal rubrene FET with abrupt turn-on (Fig. 1a)",
+    "limitations": "Reported values only; no curves, no channel width. Channel length reported as 50-100 um range; 75 um used here and stated. Gate capacitance computed by us from the reported 57 nm SiO2 (6.06e-8 F/cm2). Saturation fits give mu = 6 cm2/Vs at low gate bias and 0.9 cm2/Vs at high gate bias; the 6 value is the headline 'aggregate' extraction."
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 6.0,
+    "method": "2P saturation least-squares fit, low-gate region"
+  },
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "a6776da2fb5d810791ffaabff2371f4639b07edac5db7edb12697e052d0f1115",
+    "ruleset_version": "0.2.0"
+  },
+  "input_validity": "VALID",
+  "applicability": "NOT_APPLICABLE",
+  "completeness": "NONE",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "model_applicability",
+      "required": true,
+      "value": false,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 0,
+  "verdict": "NOT APPLICABLE"
+}

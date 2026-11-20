@@ -1,0 +1,33 @@
+# External literature trial — two FET records
+
+Purpose: run `fetcheck assess` on mobility reports from two published papers
+(outside the reference study of Zhang et al. 2025) exactly as a database
+ingestion pipeline would, with only the information actually extractable
+from the papers' text. Inputs are the JSON records in this directory
+(`*.record.json`); outputs are the untouched tool reports (`reports/`).
+
+## Results
+
+| paper | reported μ (cm² V⁻¹ s⁻¹) | extraction | verdict | reading |
+|---|---|---|---|---|
+| Bittle et al. 2016, *Nat. Commun.*, [DOI 10.1038/ncomms10908](https://doi.org/10.1038/ncomms10908) | 6.0 (low-gate fit) vs 0.9 (high-gate fit), single-crystal rubrene | 2P saturation, V_DS = −20 V | NOT APPLICABLE | The record declares the GCA/MOSFET model inapplicable (`gca_valid = false`), as the paper itself demonstrates: the abrupt turn-on and two-slope transfer are produced by a gate-bias-dependent contact resistance, and the impedance-resolved channel mobility is ~0.9. The tool refuses to certify or "correct" a number under a model the evidence excludes — the as-reported value is retained with its provenance. |
+| Zhu et al. 2022, *Nat. Electron.* (accepted manuscript, [preprint DOI 10.21203/rs.3.rs-1023357/v1](https://doi.org/10.21203/rs.3.rs-1023357/v1)) | μ_FE = 19.6, MASnI3 I/Br/Cl p-TFT | 2P transfer (regime not identifiable) | INSUFFICIENT DATA | The claim itself is well supported experimentally (hysteresis-free, textbook-like output curves, 12 % scan-direction mobility variation), but the record lacks L, W, C_i, V_DS and curves — none of the extraction-fidelity criteria can be evaluated. The verdict is therefore not a judgement on the paper but a statement about what a database can certify from reported numbers alone. |
+
+## What this demonstrates
+
+The two cases are the two honest ends of metadata-only ingestion: a paper
+whose own evidence invalidates the standard extraction model (recorded as
+NOT APPLICABLE rather than silently re-extracted), and a paper whose
+numbers cannot be audited without curves and geometry (INSUFFICIENT DATA
+rather than trusted on reputation). Where curves and geometry are
+available — as in the [Zhang 2025 benchmark](../benchmarks/zhang2025/README.md) —
+the same pipeline produces corrected values with a reliability ranking.
+
+## Caveats
+
+- Bittle 2016's gate capacitance (6.06×10⁻⁸ F/cm²) is computed by us from
+  the reported 57 nm SiO₂; the channel length is the midpoint of the
+  reported 50–100 µm range. Both assumptions are stated in the record.
+- Zhu 2022's accessible text does not state the extraction regime or
+  geometry; the record therefore leaves them null, which is precisely what
+  drives the INSUFFICIENT DATA verdict.

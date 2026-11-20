@@ -132,6 +132,8 @@ branches from the public Zhang dataset, retains source hashes and transformation
 and checks a stated reference-condition subset against 3.4 +/- 0.2 cm2/Vs.
 This is reference-study validation; cross-material independent validation remains
 future work. A synthetic example is not counted as measured validation.
+An external trial on two published FET mobility records (Bittle 2016,
+Zhu 2022) is documented in [docs/LITERATURE_TRIAL.md](docs/LITERATURE_TRIAL.md).
 
 License: MIT. Use CITATION.cff for software citation and cite the model papers
 separately. Developed with support from the Bohr platform (DeepPotential).

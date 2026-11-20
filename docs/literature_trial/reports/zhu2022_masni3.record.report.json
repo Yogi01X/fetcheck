@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "zhu2022_masni3_ibrcl",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.21203/rs.3.rs-1023357/v1",
+    "location": "Zhu et al. 2022, Nature Electronics (accepted manuscript via diva-portal full text), MASnI3 I/Br/Cl p-TFT, mu_FE = 19.6 cm2/Vs, hysteresis-free (delta V_GS = 0.1 V), reverse/forward mobility variation 12%",
+    "limitations": "Reported values only; no curves. L, W, dielectric thickness (ALD HfO2) and extraction V_DS not stated in the accessible text; left null. mu_FE regime (linear/saturation) not identifiable from the accessible text."
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 19.6,
+    "method": "2P transfer extraction (regime not identifiable)"
+  },
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "376637d7edb927f0f0a6924a3cce2965b3feee833a345eb96b47c267f281f328",
+    "ruleset_version": "0.2.0"
+  },
+  "input_validity": "MISSING",
+  "applicability": "APPLICABLE",
+  "completeness": "NONE",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": true,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    },
+    {
+      "id": "fet.curves",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "No transfer curves; reported values are unverified.",
+      "evidence": null
+    },
+    {
+      "id": "fet.geometry_risk",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "channel geometry not reported",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.reporting",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": 6,
+      "detail": "missing: L, W, Ci, vds, scan_rate, regime",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 0,
+  "verdict": "INSUFFICIENT DATA"
+}

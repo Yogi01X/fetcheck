@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "bittle2016_rubrene_saturated",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1038/ncomms10908",
+    "location": "Bittle et al. 2016 Nat. Commun. 7, 10908, single-crystal rubrene FET with abrupt turn-on (Fig. 1a)",
+    "limitations": "Reported values only; no curves, no channel width. Channel length reported as 50-100 um range; 75 um used here and stated. Gate capacitance computed by us from the reported 57 nm SiO2 (6.06e-8 F/cm2). Saturation fits give mu = 6 cm2/Vs at low gate bias and 0.9 cm2/Vs at high gate bias; the 6 value is the headline 'aggregate' extraction."
+  },
+  "device": {
+    "geometry": {
+      "channel_length_cm": 0.0075
+    },
+    "gate_capacitance_F_cm2": 6.06e-8
+  },
+  "measurement": {
+    "technique": "fet_2p",
+    "bias": {
+      "drain_V": -20.0
+    },
+    "regime": "saturation",
+    "temperature_K": 295
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 6.0,
+    "method": "2P saturation least-squares fit, low-gate region"
+  },
+  "analysis_options": {
+    "gca_valid": false,
+    "carrier_type": "hole",
+    "model_evidence": "Paper demonstrates non-ideal two-slope transfer with gate-bias-dependent contact resistance; classical MOSFET model does not apply in the low-gate region."
+  }
+}

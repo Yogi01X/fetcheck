@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "zhu2022_masni3_ibrcl",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.21203/rs.3.rs-1023357/v1",
+    "location": "Zhu et al. 2022, Nature Electronics (accepted manuscript via diva-portal full text), MASnI3 I/Br/Cl p-TFT, mu_FE = 19.6 cm2/Vs, hysteresis-free (delta V_GS = 0.1 V), reverse/forward mobility variation 12%",
+    "limitations": "Reported values only; no curves. L, W, dielectric thickness (ALD HfO2) and extraction V_DS not stated in the accessible text; left null. mu_FE regime (linear/saturation) not identifiable from the accessible text."
+  },
+  "device": {
+    "geometry": {},
+    "gate_capacitance_F_cm2": null
+  },
+  "measurement": {
+    "technique": "fet_2p",
+    "regime": "unknown",
+    "temperature_K": 295,
+    "hysteresis_direction": "negligible (delta V_GS = 0.1 V at |IDS| = 1e-7 A)"
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 19.6,
+    "method": "2P transfer extraction (regime not identifiable)"
+  },
+  "analysis_options": {
+    "gca_valid": true,
+    "carrier_type": "hole",
+    "model_evidence": "Paper reports textbook-like output curves with clear linear and saturation regimes and Ohmic contacts (their ref. 30 argument)."
+  }
+}
