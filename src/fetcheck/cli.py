@@ -27,6 +27,9 @@ from pathlib import Path
 
 from .record import assess_record
 from .selfcheck import run_checks
+from ._io import assess_files, failure
+from ._report import number
+from . import __version__
 
 _FLOAT_FIELDS = ("L_cm", "W_cm", "Ci_F_cm2", "vds_V", "vth_V",
                  "reported_mu", "temperature_K", "scan_rate_V_s")
@@ -35,13 +38,12 @@ _IDS_ALIASES = ("ids_A", "ids", "ids_2p_A")
 
 
 def _assess_file(path: Path, out_dir: Path) -> dict:
-    with open(path, encoding="utf-8") as fh:
-        record = json.load(fh)
-    report = assess_record(record)
+    from ._io import load_json
+    report = assess_record(load_json(path))
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{report['record_id']}.report.json"
+    out_path = out_dir / f"{path.stem}.report.json"
     with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=2, ensure_ascii=False)
+        json.dump(report, fh, indent=2, ensure_ascii=False, allow_nan=False)
     print(f"{path.name}: verdict={report['verdict']} "
           f"(fail={report['n_fail']}, warn={report['n_warn']}) "
           f"-> {out_path}")
@@ -50,12 +52,9 @@ def _assess_file(path: Path, out_dir: Path) -> dict:
 
 def _f(row, key):
     v = row.get(key)
-    if v in (None, "", "nan"):
+    if v in (None, ""):
         return None
-    try:
-        return float(v)
-    except ValueError:
-        return None
+    return number(v, key)
 
 
 def _load_curve(path: Path):
@@ -79,16 +78,20 @@ def _record_from_row(row, base_dir: Path):
         "record_id": row.get("label", "UNNAMED"),
         "device": {"L_cm": _f(row, "L_cm"), "W_cm": _f(row, "W_cm"),
                    "Ci_F_cm2": _f(row, "Ci_F_cm2")},
-        "measurement": {"regime": row.get("regime") or None,
+        "measurement": {"technique": "fet_2p", "regime": row.get("regime") or None,
                         "vds_V": _f(row, "vds_V"),
                         "temperature_K": _f(row, "temperature_K"),
                         "scan_rate_V_s": _f(row, "scan_rate_V_s"),
                         "hysteresis_direction":
                             row.get("hysteresis_direction") or None},
         "reported": {"mobility_cm2_Vs": _f(row, "reported_mu")},
-        "options": {"vth_V": _f(row, "vth_V")},
+        "options": {"vth_V": _f(row, "vth_V"),
+                    "gca_valid": {"true": True, "false": False}.get((row.get("gca_valid") or "").lower()),
+                    "carrier_type": row.get("carrier_type") or None},
         "curves": {},
     }
+    if row.get("fit_min_V") and row.get("fit_max_V"):
+        record["options"]["fit_range_lin"] = [_f(row, "fit_min_V"), _f(row, "fit_max_V")]
     curve_ref = row.get("curve_file")
     if curve_ref:
         curve = _load_curve(base_dir / curve_ref)
@@ -108,13 +111,24 @@ def _run_batch(input_path: Path, out_path: Path):
                 "mu_lin_fit", "r_lin", "mu_eff_lin", "mu_sat_fit",
                 "mu_4pp_hofstein", "corrected_mu", "corrected_method",
                 "reported_mu", "flags"]
+    if out_path.resolve() == input_path.resolve():
+        raise ValueError("output must not overwrite input CSV")
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    failed = False
     with open(out_path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=out_cols)
         writer.writeheader()
         for row in rows:
-            report = assess_record(_record_from_row(row, input_path.parent))
+            known = _FLOAT_FIELDS + ("label", "regime", "hysteresis_direction", "curve_file",
+                                     "fit_min_V", "fit_max_V", "gca_valid", "carrier_type")
+            aliases = {key.lower(): key for key in known}
+            row = {aliases.get(key.strip().lower(), key): value for key, value in row.items() if key}
+            try:
+                report = assess_record(_record_from_row(row, input_path.parent))
+            except (OSError, ValueError, TypeError) as exc:
+                report = failure(row.get("label", "UNKNOWN"), str(exc), "fetcheck", __version__)
             ext = report["extracted"]
+            failed |= report["verdict"] == "INVALID DATA"
             db = report["corrected"] or {}
             writer.writerow({
                 "label": report["record_id"],
@@ -128,13 +142,13 @@ def _run_batch(input_path: Path, out_path: Path):
                 "mu_4pp_hofstein": ext.get("mu_4pp_hofstein_median"),
                 "corrected_mu": db.get("value"),
                 "corrected_method": db.get("method"),
-                "reported_mu": db.get("as_reported"),
+                "reported_mu": (report.get("reported") or {}).get("mobility_cm2_Vs"),
                 "flags": "; ".join(f"{c['id']}:{c['flag']}"
                                    for c in report["checks"]),
             })
             print(f"{report['record_id']}: {report['verdict']}")
     print(f"batch report written to {out_path}")
-    return 0
+    return 1 if failed else 0
 
 
 def _run_check():
@@ -175,21 +189,7 @@ def main(argv=None) -> int:
             src.with_name(src.stem + "_out.csv")
         return _run_batch(src, out)
     if args.command == "assess":
-        src = Path(args.input)
-        if src.is_dir():
-            out_dir = Path(args.output) if args.output else src / "reports"
-            records = sorted(src.glob("*.json"))
-            if not records:
-                print(f"no JSON records found in {src}", file=sys.stderr)
-                return 2
-            for rec in records:
-                _assess_file(rec, out_dir)
-        else:
-            out_dir = (Path(args.output)
-                       if args.output and Path(args.output).suffix == ""
-                       else Path(args.output).parent if args.output
-                       else src.parent / "reports")
-            _assess_file(src, out_dir)
+        return assess_files(args.input, args.output, assess_record, "fetcheck", __version__)
     return 0
 
 

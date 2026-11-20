@@ -1,0 +1,201 @@
+{
+  "dataset_doi": "10.17863/CAM.120081",
+  "article_doi": "10.1002/aelm.202400924",
+  "download_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/c82419e5-44f3-4d9a-aa80-c1cd85eec0cd/content",
+  "license": "CC-BY-4.0",
+  "attribution": "Youcheng Zhang et al., Cambridge Apollo dataset",
+  "archive_sha256": "8922b704e5b4a9238565dd96c83a50794869ed9840c1bce86c28659240d0bf17",
+  "members": [
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-0.3V.csv",
+      "sha256": "90720c9e8df92f56464803d4ef62e00369515df2bd5129d34fe7aff6c135ca76",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-0.6V.csv",
+      "sha256": "0add040c8f9254e3f83439a25f5099a748669db5e5c0a89d7d525cb7115815e2",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-1.2V.csv",
+      "sha256": "734c43092e9b15f4a413be831bf7624ace5af13df1816d1cb5f5ea1b3f48f2df",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-12V.csv",
+      "sha256": "7b9e6ffaa0263862662d32ff08a79c7a212d721ae99708f715adfeea4b0ce045",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-18V.csv",
+      "sha256": "b99226c67f6d342efac802a07ad5a5253f2d2155fe5435bc5c4f602548d8b64c",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-18V1.csv",
+      "sha256": "04395e40439f46e40e9775ad66b1672add4531b2385b98080ae7fee41397462d",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-3V.csv",
+      "sha256": "fdace89be61d7bca0e319bab262ddc0c8386d9f6e96554ba7df3873ccdde93b2",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    },
+    {
+      "member": "4PP_FET_Room_Temperature (Fig2)/4PP_new_295k--Transfer_-6V.csv",
+      "sha256": "3b4365bf0aa88441d9e15bc97ce5dc0e5945a3cd54046fbd39a0b001d3edef35",
+      "attributes": {
+        "Thickness": "2.5E-7 m",
+        "Type": "Transfer",
+        "Dielectric Thickness": "3.0E-7 m",
+        "Length": "6.0E-4 m",
+        "FPP Separation": "6.0E-4 m",
+        "Delay Time": "0 ms",
+        "Dielectric Permittivity": "3.9",
+        "Width": "1.2E-4 m",
+        "Integration Time": "6.4E-4 s",
+        "Name": "4PP_new_295k"
+      },
+      "columns": [
+        "Set SG Voltage [V]",
+        "SD Current [A]",
+        "Four Point Probe 1 [V]",
+        "Four Point Probe 2 [V]"
+      ],
+      "rows": 142
+    }
+  ],
+  "transforms": [
+    "split strictly monotonic branches in acquisition order",
+    "exclude and log non-finite values only in selected measurement columns",
+    "override metadata D4P=600 um with article SI D4P=570 um",
+    "use continuous-gate threshold=94 V and Ci=11.5 nF/cm2",
+    "record static-validity mask; no inferred probe-saturation evidence"
+  ]
+}

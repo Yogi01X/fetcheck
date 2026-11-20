@@ -1,0 +1,162 @@
+[
+  {
+    "record_id": "4PP_new_295k--Transfer_-0.3V__branch0",
+    "drain_V": -0.3,
+    "branch": 0,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.0784706904407644,
+    "median_mu_cm2_Vs": 2.4867510685411798,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-0.3V__branch1",
+    "drain_V": -0.3,
+    "branch": 1,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.1547990540127784,
+    "median_mu_cm2_Vs": 2.409480160784042,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-0.6V__branch0",
+    "drain_V": -0.6,
+    "branch": 0,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.2209048615913893,
+    "median_mu_cm2_Vs": 2.6785031194878837,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-0.6V__branch1",
+    "drain_V": -0.6,
+    "branch": 1,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.261784447719438,
+    "median_mu_cm2_Vs": 2.523466420894554,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-1.2V__branch0",
+    "drain_V": -1.2,
+    "branch": 0,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.410700002909499,
+    "median_mu_cm2_Vs": 2.947723140823847,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-1.2V__branch1",
+    "drain_V": -1.2,
+    "branch": 1,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.4479684701485644,
+    "median_mu_cm2_Vs": 2.7684217572434098,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-12V__branch0",
+    "drain_V": -12.0,
+    "branch": 0,
+    "points": 71,
+    "verdict": "UNRELIABLE",
+    "mu_VG_minus40_cm2_Vs": null,
+    "median_mu_cm2_Vs": null,
+    "recommended": false
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-12V__branch1",
+    "drain_V": -12.0,
+    "branch": 1,
+    "points": 71,
+    "verdict": "UNRELIABLE",
+    "mu_VG_minus40_cm2_Vs": null,
+    "median_mu_cm2_Vs": null,
+    "recommended": false
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-18V__branch0",
+    "drain_V": -18.0,
+    "branch": 0,
+    "points": 71,
+    "verdict": "UNRELIABLE",
+    "mu_VG_minus40_cm2_Vs": null,
+    "median_mu_cm2_Vs": null,
+    "recommended": false
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-18V__branch1",
+    "drain_V": -18.0,
+    "branch": 1,
+    "points": 71,
+    "verdict": "UNRELIABLE",
+    "mu_VG_minus40_cm2_Vs": null,
+    "median_mu_cm2_Vs": null,
+    "recommended": false
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-18V1__branch0",
+    "drain_V": -18.0,
+    "branch": 0,
+    "points": 71,
+    "verdict": "UNRELIABLE",
+    "mu_VG_minus40_cm2_Vs": null,
+    "median_mu_cm2_Vs": null,
+    "recommended": false
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-18V1__branch1",
+    "drain_V": -18.0,
+    "branch": 1,
+    "points": 71,
+    "verdict": "UNRELIABLE",
+    "mu_VG_minus40_cm2_Vs": null,
+    "median_mu_cm2_Vs": null,
+    "recommended": false
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-3V__branch0",
+    "drain_V": -3.0,
+    "branch": 0,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.371821391448441,
+    "median_mu_cm2_Vs": 2.9309220993657408,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-3V__branch1",
+    "drain_V": -3.0,
+    "branch": 1,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.410094013179857,
+    "median_mu_cm2_Vs": 2.754990686146881,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-6V__branch0",
+    "drain_V": -6.0,
+    "branch": 0,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.340818064688609,
+    "median_mu_cm2_Vs": 2.9359259442800902,
+    "recommended": true
+  },
+  {
+    "record_id": "4PP_new_295k--Transfer_-6V__branch1",
+    "drain_V": -6.0,
+    "branch": 1,
+    "points": 71,
+    "verdict": "CAUTION",
+    "mu_VG_minus40_cm2_Vs": 3.3757352952909527,
+    "median_mu_cm2_Vs": 2.7223281908384407,
+    "recommended": true
+  }
+]

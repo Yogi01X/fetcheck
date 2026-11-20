@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OECheck Report 0.2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "package",
+    "provenance",
+    "reported",
+    "input_validity",
+    "applicability",
+    "completeness",
+    "checks",
+    "estimates",
+    "recommended_estimate_id",
+    "corrected",
+    "errors",
+    "verdict",
+    "n_fail",
+    "n_warn"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "framework"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "framework": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "input_sha256",
+        "ruleset_version"
+      ],
+      "properties": {
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ruleset_version": {
+          "type": "string"
+        }
+      }
+    },
+    "input_validity": {
+      "enum": [
+        "VALID",
+        "MISSING",
+        "INVALID"
+      ]
+    },
+    "applicability": {
+      "enum": [
+        "APPLICABLE",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "completeness": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "NONE"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule_version",
+          "flag",
+          "target",
+          "required",
+          "value",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule_version": {
+            "type": "string"
+          },
+          "flag": {
+            "enum": [
+              "OK",
+              "NOTE",
+              "WARN",
+              "FAIL"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "estimates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "estimate_id",
+          "quantity",
+          "value",
+          "unit",
+          "method",
+          "eligible",
+          "assumptions",
+          "valid_window",
+          "uncertainty"
+        ],
+        "properties": {
+          "estimate_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uncertainty": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "valid_window": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "corrected": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "estimate_id",
+            "quantity",
+            "value",
+            "unit",
+            "method",
+            "eligible",
+            "assumptions",
+            "valid_window",
+            "uncertainty"
+          ],
+          "properties": {
+            "estimate_id": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "eligible": {
+              "type": "boolean"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "uncertainty": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "valid_window": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recommended_estimate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "errors": {
+      "type": "array"
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "CAUTION",
+        "UNRELIABLE",
+        "INSUFFICIENT DATA",
+        "NOT APPLICABLE",
+        "INVALID DATA",
+        "ERROR"
+      ]
+    },
+    "n_fail": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_warn": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

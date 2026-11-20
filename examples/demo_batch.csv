@@ -1,3 +1,3 @@
-label,L_cm,W_cm,Ci_F_cm2,vds_V,vth_V,reported_mu,regime,temperature_K,scan_rate_V_s,hysteresis_direction,curve_file
-MOCK_with_curve,0.01,0.1,1.15e-8,-3,80,5.5,linear,295,,clockwise,output/synthetic_transfer.csv
-MOCK_metadata_only,0.01,0.1,1.15e-8,-3,80,20,saturation,295,5,clockwise,
+label,L_cm,W_cm,Ci_F_cm2,vds_V,vth_V,reported_mu,regime,temperature_K,scan_rate_V_s,hysteresis_direction,curve_file,fit_min_V,fit_max_V,gca_valid,carrier_type
+SYNTHETIC_linear,0.06,0.012,1.15e-8,-0.3,0,3.4,linear,295,5,none,synthetic_linear.csv,-100,-10,true,hole
+METADATA_ONLY,0.06,0.012,1.15e-8,-0.3,0,3.4,linear,295,5,none,,,,true,hole

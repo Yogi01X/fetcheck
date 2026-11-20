@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fetcheck"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reliability assessment and correction of FET mobility data (Zhang 2025 / Choi 2018 framework) for literature-database pipelines"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -22,7 +22,7 @@ dependencies = ["numpy>=1.21"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.5"]
-test = ["pytest>=7.0", "matplotlib>=3.5"]
+test = ["pytest>=7.0", "matplotlib>=3.5", "jsonschema>=4"]
 
 [project.scripts]
 fetcheck = "fetcheck.cli:main"
@@ -32,3 +32,9 @@ Homepage = "https://github.com/Yogi01X/fetcheck"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.entry-points."oecheck.checks"]
+fetcheck = "fetcheck.plugin:plugin"
+
+[tool.setuptools.package-data]
+fetcheck = ["schemas/*.json"]

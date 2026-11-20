@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "synthetic_fet_linear",
+  "source": {
+    "type": "synthetic",
+    "generator": "GCA constant mobility, no contact resistance; mu=3.4 cm2/Vs",
+    "location": "examples/record_2p.json"
+  },
+  "device": {
+    "geometry": {
+      "channel_length_cm": 0.06,
+      "channel_width_cm": 0.012
+    },
+    "gate_capacitance_F_cm2": 1.15e-8
+  },
+  "measurement": {
+    "technique": "fet_2p",
+    "bias": {
+      "drain_V": -0.3
+    },
+    "regime": "linear",
+    "temperature_K": 295,
+    "scan_rate_V_s": 5,
+    "hysteresis_direction": "none (synthetic)"
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 3.4,
+    "method": "synthetic ground truth"
+  },
+  "curves": {
+    "transfer_linear": {
+      "vg_V": [
+        -10,
+        -15,
+        -20,
+        -25,
+        -30,
+        -35,
+        -40,
+        -45,
+        -50,
+        -55,
+        -60,
+        -65,
+        -70,
+        -75,
+        -80,
+        -85,
+        -90,
+        -95,
+        -100
+      ],
+      "ids_A": [
+        -2.3108100000000006e-8,
+        -3.483810000000001e-8,
+        -4.656810000000001e-8,
+        -5.829810000000001e-8,
+        -7.002810000000002e-8,
+        -8.175810000000002e-8,
+        -9.348810000000002e-8,
+        -1.0521810000000001e-7,
+        -1.1694810000000003e-7,
+        -1.286781e-7,
+        -1.4040810000000001e-7,
+        -1.5213810000000003e-7,
+        -1.6386810000000001e-7,
+        -1.7559810000000003e-7,
+        -1.8732810000000001e-7,
+        -1.9905810000000003e-7,
+        -2.1078810000000004e-7,
+        -2.2251810000000003e-7,
+        -2.3424810000000004e-7
+      ]
+    }
+  },
+  "analysis_options": {
+    "gca_valid": true,
+    "carrier_type": "hole",
+    "threshold_V": 0,
+    "fit_range_V": [
+      -100,
+      -10
+    ],
+    "model_evidence": "Synthetic GCA generator, exact by construction."
+  }
+}
+

@@ -12,7 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import os
+if not os.environ.get("OECHECK_TEST_INSTALLED"):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fetcheck import mobility, contact, reliability, assess_record  # noqa: E402
 from fetcheck import synth  # noqa: E402
 
@@ -61,13 +63,13 @@ def test_assess_record_flags_small_lw():
     record = {
         "record_id": "T1",
         "device": {"L_cm": synth.L2, "W_cm": synth.W2, "Ci_F_cm2": synth.CI},
-        "measurement": {"regime": "linear", "vds_V": -3.0,
+        "measurement": {"technique": "fet_2p", "regime": "linear", "vds_V": -3.0,
                         "temperature_K": 295},
         "reported": {"mobility_cm2_Vs": 5.5, "method": "2P_saturation"},
         "curves": {"transfer_lin": {"vg_V": vg.tolist(),
                                     "ids_A": ids.tolist(), "vds_V": -3.0}},
-        "options": {"vth_V": synth.VTH, "fit_range_lin": [-40.0, 60.0],
-                    "r_refs": [-40.0, 60.0]},
+        "options": {"vth_V": synth.VTH, "fit_range_lin": [-40.0, 0.0],
+                    "r_refs": [-40.0, 0.0], "carrier_type": "hole", "gca_valid": True},
     }
     report = assess_record(record)
     assert report["verdict"] in ("CAUTION", "UNRELIABLE")

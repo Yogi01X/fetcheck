@@ -82,8 +82,11 @@ def r2_lin_sat_consistency(mu_lin, mu_sat):
     if mu_lin is None or mu_sat is None:
         return dict(id="R2", flag="NOTE", value=None,
                     detail="need both mu_lin and mu_sat")
+    if not np.isfinite(mu_lin) or not np.isfinite(mu_sat) or mu_lin <= 0 or mu_sat <= 0:
+        return dict(id="R2", flag="NOTE", value=None, detail="need positive finite mobilities")
     ratio = mu_sat / mu_lin
-    flag = "OK" if ratio <= 1.2 else ("WARN" if ratio <= 2.0 else "FAIL")
+    spread = max(ratio, 1.0 / ratio)
+    flag = "OK" if spread <= 1.2 else ("WARN" if spread <= 2.0 else "FAIL")
     return dict(id="R2", flag=flag, value=float(ratio),
                 detail=f"mu_sat/mu_lin = {ratio:.2f}; >1 suggests "
                        f"dRC/dVG-driven overestimation in saturation")
@@ -117,8 +120,7 @@ def r4_geometry_risk(L, W, mu_reported, mu_benchmark=5.0):
                     detail="channel geometry not reported")
     lw = L / W
     risk = (lw < 0.5)
-    flag = "OK" if not risk else ("WARN" if mu_reported is None
-                                  or mu_reported < mu_benchmark else "FAIL")
+    flag = "WARN" if risk else "OK"
     return dict(id="R4", flag=flag, value=float(lw),
                 detail=f"L/W = {lw:.2f}; L/W < 0.5 makes RS comparable to RC "
                        f"(paper: 2P device L/W = 0.1, 4PP L/W = 5)")
@@ -138,6 +140,8 @@ def r5_mobility_hump(vg, mu, vth, window=20.0):
     if near.sum() < 2 or far.sum() < 3:
         return dict(id="R5", flag="NOTE", value=None,
                     detail="insufficient points around threshold")
+    if np.sum(near & np.isfinite(mu)) < 2:
+        return dict(id="R5", flag="NOTE", value=None, detail="insufficient finite near-threshold points")
     peak = np.nanmax(np.abs(mu[near & np.isfinite(mu)]))
     base = np.nanmedian(np.abs(mu[far]))
     ratio = peak / base if base > 0 else np.inf
@@ -155,7 +159,7 @@ def r6_reporting_completeness(meta: dict):
     required = ["L", "W", "Ci", "vds", "scan_rate", "temperature",
                 "hysteresis_direction", "regime"]
     missing = [k for k in required if meta.get(k) in (None, "", "unknown")]
-    flag = "OK" if not missing else ("WARN" if len(missing) <= 2 else "FAIL")
+    flag = "OK" if not missing else "NOTE"
     return dict(id="R6", flag=flag, value=len(missing),
                 detail=("missing: " + ", ".join(missing)) if missing
                 else "all key measurement conditions reported")
@@ -166,6 +170,8 @@ def summarise(checks):
     order = {"FAIL": 3, "WARN": 2, "OK": 1, "NOTE": 0}
     worst = max((order.get(c["flag"], 0) for c in checks), default=0)
     verdict = {3: "UNRELIABLE", 2: "CAUTION", 1: "PASS", 0: "INSUFFICIENT DATA"}[worst]
+    if worst == 1 and any(c["flag"] == "NOTE" for c in checks):
+        verdict = "CAUTION"
     return dict(verdict=verdict,
                 n_fail=sum(c["flag"] == "FAIL" for c in checks),
                 n_warn=sum(c["flag"] == "WARN" for c in checks),

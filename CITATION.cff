@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite this software separately from its scientific framework papers."
+type: software
+title: "fetcheck: FET mobility reliability checks (OECheck family)"
+version: 0.2.0
+authors:
+  - family-names: Gao
+    given-names: Yongyi
+  - name: "OECheck contributors"
+repository-code: "https://github.com/Yogi01X/fetcheck"
+license: MIT
+keywords:
+  - field-effect transistor
+  - mobility
+  - contact resistance
+  - organic electronics
+  - data reliability
+

@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.2.0 — 2026-11-20 (local development revision)
+
+- Add independent input-validity, applicability and completeness dimensions.
+- Require explicit GCA applicability, carrier convention, threshold and fit range.
+- Accept canonical schema and legacy aliases; reject conflicting aliases.
+- Gate linear points and 4PP probe windows; connect multi-bias/probe checks.
+- Retain multiple estimates; never copy an unverified reported value to corrected.
+- Label reliability-adjusted estimates effective_mobility, not intrinsic mobility.
+- Treat missing reporting as NOTE and small geometry as a risk, not proof of failure.
+- Isolate malformed batch entries and enforce finite strict JSON reports.
+- Add versioned JSON schemas and the oecheck.checks plugin descriptor.
+- Ship self-contained synthetic examples and installed-wheel regression tests.
+
+Breaking semantics: corrected is nullable more often; verdict adds INVALID DATA,
+NOT APPLICABLE and ERROR. Stable namespaced IDs replace record-layer R identifiers.
+Old explicit input aliases are accepted for migration. Raw numerical helper APIs
+remain conditional calculations; database callers should use assess_record.
+

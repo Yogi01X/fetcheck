@@ -36,7 +36,7 @@ record = {
     "material": "mock tin perovskite (SYNTHETIC DEMO DATA)",
     "device": {"architecture": "BGBC", "L_cm": 100e-4, "W_cm": 0.10,
                "Ci_F_cm2": 11.5e-9, "dielectric": "SiO2 300 nm"},
-    "measurement": {"regime": "linear", "vds_V": -3.0,
+    "measurement": {"technique": "fet_2p", "regime": "linear", "vds_V": -3.0,
                     "scan_rate_V_s": None, "temperature_K": 295,
                     "hysteresis_direction": None},
     "reported": {"mobility_cm2_Vs": 5.5, "method": "2P_saturation"},
@@ -45,16 +45,16 @@ record = {
                          "ids_A": data["ids_2p_A"].tolist(),
                          "vds_V": -3.0}
     },
-    "options": {"vth_V": 80.0, "fit_range_lin": [-40.0, 60.0],
-                "r_refs": [-40.0, 60.0]},
+    "options": {"vth_V": 80.0, "fit_range_lin": [-40.0, 0.0],
+                "r_refs": [-40.0, 0.0], "gca_valid": True, "carrier_type": "hole"},
 }
 
 with open(HERE / "output" / "mock_record.json", "w", encoding="utf-8") as fh:
-    json.dump(record, fh, indent=2)
+    json.dump(record, fh, indent=2, allow_nan=False)
 
 report = assess_record(record)
 with open(HERE / "output" / "mock_record.report.json", "w", encoding="utf-8") as fh:
-    json.dump(report, fh, indent=2, ensure_ascii=False)
+    json.dump(report, fh, indent=2, ensure_ascii=False, allow_nan=False)
 
 print(json.dumps({k: report[k] for k in
                   ("record_id", "verdict", "n_fail", "n_warn",
