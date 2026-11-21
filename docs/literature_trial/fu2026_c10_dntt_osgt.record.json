@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "fu2026_c10_dntt_osgt",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1038/s41467-026-75302-3",
+    "location": "Fu et al. 2026 Nat. Commun., C10-DNTT organic source-gated transistor (O2-plasma barrier regulation): L = 200 um, W = 1000 um, V_DS = -60 V, saturation voltage reduced from -60 V to -15 V, on/off ratio maintained at 1e6 under 300% strain, SS ~ 3.0-3.2 V/dec",
+    "limitations": "The paper deliberately does NOT extract a FET mobility for the OSGT: it states the device 'does not follow the OFET formula (V_sat = V_GS - V_TH)'. This record contains no reported mobility; it is included to exercise the scope gate for a Schottky-barrier-dominated device class."
+  },
+  "device": {
+    "geometry": {
+      "channel_length_cm": 0.02,
+      "channel_width_cm": 0.1
+    }
+  },
+  "measurement": {
+    "technique": "fet_2p",
+    "bias": {
+      "drain_V": -60.0
+    },
+    "regime": "saturation",
+    "temperature_K": 295
+  },
+  "analysis_options": {
+    "gca_valid": false,
+    "carrier_type": "hole",
+    "model_evidence": "Schottky source dominates transport; the classical MOSFET/GCA mobility extraction is explicitly inapplicable (stated by the authors)."
+  }
+}

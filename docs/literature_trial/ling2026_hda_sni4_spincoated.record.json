@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "ling2026_hda_sni4_spincoated",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1021/jacs.5c20756",
+    "location": "Ling et al. 2026 J. Am. Chem. Soc. 148, 12764, spin-coated (HDA)SnI4 DJ perovskite FET: mu_FET = 2.5e-4 cm2/Vs, SS = 40.2 V/dec (poor crystallinity device of the same study)",
+    "limitations": "Reported values only; no curves. Same geometry and dielectric as the SVAD device of the same paper (L = 80 um, W = 1000 um, 300 nm SiO2). The very large SS indicates trap-dominated interface transport."
+  },
+  "device": {
+    "geometry": {
+      "channel_length_cm": 0.008,
+      "channel_width_cm": 0.1
+    },
+    "gate_capacitance_F_cm2": 1.15e-8
+  },
+  "measurement": {
+    "technique": "fet_2p",
+    "regime": "unknown",
+    "temperature_K": 295
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 0.00025,
+    "method": "FET transfer extraction, spin-coated film (SS = 40.2 V/dec)"
+  },
+  "analysis_options": {
+    "gca_valid": true,
+    "carrier_type": "hole",
+    "model_evidence": "BGTC accumulation FET; trap-limited interface transport per the paper's own SS analysis."
+  }
+}

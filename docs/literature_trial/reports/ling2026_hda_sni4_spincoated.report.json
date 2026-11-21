@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "ling2026_hda_sni4_spincoated",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1021/jacs.5c20756",
+    "location": "Ling et al. 2026 J. Am. Chem. Soc. 148, 12764, spin-coated (HDA)SnI4 DJ perovskite FET: mu_FET = 2.5e-4 cm2/Vs, SS = 40.2 V/dec (poor crystallinity device of the same study)",
+    "limitations": "Reported values only; no curves. Same geometry and dielectric as the SVAD device of the same paper (L = 80 um, W = 1000 um, 300 nm SiO2). The very large SS indicates trap-dominated interface transport."
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 0.00025,
+    "method": "FET transfer extraction, spin-coated film (SS = 40.2 V/dec)"
+  },
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "ac2a3f5ddb48e406f78c1d6993288ec6607cf51207efccdff5ccb2c8ae7a96ec",
+    "ruleset_version": "0.2.0"
+  },
+  "input_validity": "MISSING",
+  "applicability": "APPLICABLE",
+  "completeness": "NONE",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": true,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    },
+    {
+      "id": "fet.curves",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "No transfer curves; reported values are unverified.",
+      "evidence": null
+    },
+    {
+      "id": "fet.geometry_risk",
+      "rule_version": "0.2.0",
+      "flag": "WARN",
+      "target": "extraction_method",
+      "required": true,
+      "value": 0.08,
+      "detail": "L/W = 0.08; L/W < 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.reporting",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": 4,
+      "detail": "missing: vds, scan_rate, hysteresis_direction, regime",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 1,
+  "verdict": "INSUFFICIENT DATA"
+}

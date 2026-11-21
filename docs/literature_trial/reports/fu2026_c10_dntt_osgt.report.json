@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "fu2026_c10_dntt_osgt",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1038/s41467-026-75302-3",
+    "location": "Fu et al. 2026 Nat. Commun., C10-DNTT organic source-gated transistor (O2-plasma barrier regulation): L = 200 um, W = 1000 um, V_DS = -60 V, saturation voltage reduced from -60 V to -15 V, on/off ratio maintained at 1e6 under 300% strain, SS ~ 3.0-3.2 V/dec",
+    "limitations": "The paper deliberately does NOT extract a FET mobility for the OSGT: it states the device 'does not follow the OFET formula (V_sat = V_GS - V_TH)'. This record contains no reported mobility; it is included to exercise the scope gate for a Schottky-barrier-dominated device class."
+  },
+  "reported": null,
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "dc4254a85aa53afefef89eb7e674599a0fb459dede394155cbf60aba058f0af8",
+    "ruleset_version": "0.2.0"
+  },
+  "input_validity": "VALID",
+  "applicability": "NOT_APPLICABLE",
+  "completeness": "NONE",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "model_applicability",
+      "required": true,
+      "value": false,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 0,
+  "verdict": "NOT APPLICABLE"
+}

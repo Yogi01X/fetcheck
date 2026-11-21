@@ -47,3 +47,16 @@ studies.
 Both cases again show the ingestion-time boundary: when only reported
 numbers exist, the pipeline stores them with provenance but declines to
 certify — regardless of whether the paper is good or bad.
+
+## Round 3 — scope and applicability gates (2026-11-21)
+
+| paper | reported values | verdict | reading |
+|---|---|---|---|
+| Fu et al. 2026, *Nat. Commun.*, [DOI 10.1038/s41467-026-75302-3](https://doi.org/10.1038/s41467-026-75302-3) | C10-DNTT organic source-gated transistor, L/W = 200/1000 µm, V_sat reduced from −60 to −15 V, on/off 10⁶ at 300 % strain; **no FET mobility extracted** (the authors state the device does not follow V_sat = V_GS − V_TH) | NOT APPLICABLE | `gca_valid = false` and no reported mobility: the pipeline refuses to invent a mobility for a Schottky-barrier-dominated device class where the MOSFET model is explicitly inapplicable. |
+| Ling et al. 2026, *J. Am. Chem. Soc.* 148, 12764 (spin-coated control device) | (HDA)SnI₄ SC film: μ_FET = 2.5×10⁻⁴ cm² V⁻¹ s⁻¹, SS = 40.2 V/dec | INSUFFICIENT DATA | Curves absent. The extreme SS flags a trap-dominated interface — the record is stored, the low value is not certified, and no correction is attempted. |
+
+Across all three rounds the verdicts have so far fallen exactly into the
+designed buckets — CAUTION/UNRELIABLE only where the physics is runnable,
+INSUFFICIENT DATA where evidence is missing, NOT APPLICABLE where the
+model is out of scope — which is the behavior a database ingestion layer
+needs: decisive where it can be, silent where it cannot.
