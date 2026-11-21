@@ -190,6 +190,34 @@ def main():
     ax.legend(loc="upper left", fontsize=7)
     fig.savefig(OUT / "qa_digitized_overlay.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
+
+    # human-review comparison: original figure vs re-plotted extracted curve
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4),
+                             gridspec_kw={"width_ratios": [1.06, 1.0]})
+    left, right = axes
+    left.imshow(np.asarray(panel), extent=[0, 247, 260, 0], aspect="auto")
+    left.set_xlim(0, 247)
+    left.set_ylim(244, 0)
+    left.set_axis_off()
+    left.set_title("(a) source figure (PhC$_2$-BQQDI, MeSTP)", fontsize=8)
+    right.semilogy(vg, ids, color="#3C5488", lw=1.0)
+    ov = vg - vth
+    win = (ov > 2.0) & (vg <= 1.9)
+    right.axvline(vth, color="k", lw=0.7, ls=":", label=f"ELR $V_{{th}}$={vth:.2f} V")
+    right.axvspan(max(vth + 2.0, vg.min()), 1.9, color="#FFD700", alpha=0.12,
+                  label="deep-linear fit window")
+    right.set_xlim(-1.0, 2.0)
+    right.set_ylim(1e-13, 1e-5)
+    right.set_xlabel(r"$V_{GS}$ (V)", fontsize=8)
+    right.set_ylabel(r"$|I_{DS}|$ (A)", fontsize=8)
+    right.set_title("(b) re-plotted digitized curve", fontsize=8)
+    right.tick_params(labelsize=7)
+    right.legend(loc="upper left", fontsize=6.5, frameon=False)
+    for spine in right.spines.values():
+        spine.set_linewidth(0.8)
+    fig.tight_layout()
+    fig.savefig(OUT / "qa_comparison.png", dpi=300)
+    plt.close(fig)
     print("outputs under", OUT)
 
 

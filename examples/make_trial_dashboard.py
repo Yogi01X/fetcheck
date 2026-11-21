@@ -75,14 +75,22 @@ def card(rel, report, record):
         + (f' <span class="target">[{esc(c["target"])}]</span>' if c.get("target") else "")
         + "</li>"
         for c in report.get("checks", []))
+    # QA comparison image for digitized records (sibling of the report)
+    qa_rel = rel.rsplit("/", 1)[0] + "/qa_comparison.png"
+    qa_img = (f'<h4>Extraction QA — source figure vs re-plotted curve</h4>'
+              f'<img class="qa" src="{esc(qa_rel)}" alt="QA comparison">'
+              if (TRIAL / qa_rel).exists() else "")
+    review_items = [
+        "DOI resolves to the intended paper/dataset",
+        "Extracted numbers match the source text or data file",
+        "Geometry, structure and capacitance transcribed correctly",
+        "Assumptions stated in source.limitations are acceptable",
+        "Verdict is consistent with the flags shown",
+    ]
+    if source.get("type") == "digitized_curve":
+        review_items.insert(3, "Re-plotted curve matches the source figure (QA comparison above)")
     review = "\n".join(
-        f'<li><label><input type="checkbox"> {t}</label></li>' for t in (
-            "DOI resolves to the intended paper/dataset",
-            "Extracted numbers match the source text or data file",
-            "Geometry, structure and capacitance transcribed correctly",
-            "Assumptions stated in source.limitations are acceptable",
-            "Verdict is consistent with the flags shown",
-        ))
+        f'<li><label><input type="checkbox"> {t}</label></li>' for t in review_items)
     return f"""
     <div class="card" style="border-left:4px solid {color}">
       <div class="head">
@@ -97,6 +105,7 @@ def card(rel, report, record):
         <summary>human review · evidence · all checks</summary>
         <h4>Review checklist</h4><ul class="review">{review}</ul>
         <h4>Source limitations</h4><p class="lim">{esc(limitations)}</p>
+        {qa_img}
         <h4>All checks</h4><ul class="checks">{checks}</ul>
       </details>
     </div>"""
@@ -132,6 +141,7 @@ def main():
  .flag.OK {{ background: #00A08722; color: #007055; }} .flag.NOTE {{ background: #8492A622; color: #4a5568; }}
  .flag.WARN {{ background: #E9A31922; color: #8a6405; }} .flag.FAIL {{ background: #E64B3522; color: #a02c1e; }}
  details {{ margin-top: .4rem; }} summary {{ cursor: pointer; font-size: .75rem; color: #345; }}
+ img.qa {{ max-width: 100%; border: 1px solid #e3e6ea; border-radius: 4px; margin: .3rem 0; }}
  h4 {{ font-size: .78rem; margin: .5rem 0 .2rem; }} ul {{ margin: .1rem 0; padding-left: 1.1rem; }}
  li {{ font-size: .72rem; margin: .12rem 0; }} .lim {{ font-size: .74rem; color: #445; }}
  .target {{ color: #889; font-size: .65rem; }}

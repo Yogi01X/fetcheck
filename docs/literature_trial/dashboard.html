@@ -20,6 +20,7 @@
  .flag.OK { background: #00A08722; color: #007055; } .flag.NOTE { background: #8492A622; color: #4a5568; }
  .flag.WARN { background: #E9A31922; color: #8a6405; } .flag.FAIL { background: #E64B3522; color: #a02c1e; }
  details { margin-top: .4rem; } summary { cursor: pointer; font-size: .75rem; color: #345; }
+ img.qa { max-width: 100%; border: 1px solid #e3e6ea; border-radius: 4px; margin: .3rem 0; }
  h4 { font-size: .78rem; margin: .5rem 0 .2rem; } ul { margin: .1rem 0; padding-left: 1.1rem; }
  li { font-size: .72rem; margin: .12rem 0; } .lim { font-size: .74rem; color: #445; }
  .target { color: #889; font-size: .65rem; }
@@ -47,6 +48,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 0.97 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -68,6 +70,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 1.00 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -89,6 +92,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.saturation_window</b> — Supply saturation_valid=true after checking the output characteristics. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -110,6 +114,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 0.99 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -131,6 +136,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 1.00 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -152,6 +158,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag FAIL">FAIL</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.valid_points_lin</b> — Fewer than 3 points in the valid requested window. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -173,6 +180,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.saturation_window</b> — Supply saturation_valid=true after checking the output characteristics. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -194,6 +202,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li></ul>
       </details>
     </div>
@@ -215,6 +224,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li></ul>
       </details>
     </div>
@@ -236,6 +246,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.08; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: vds, scan_rate, hysteresis_direction, regime <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -257,6 +268,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.08; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: vds, scan_rate, regime <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -278,6 +290,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.geometry_risk</b> — channel geometry not reported <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: W, scan_rate <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -299,6 +312,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.geometry_risk</b> — channel geometry not reported <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: L, W, Ci, vds, scan_rate, regime <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>
@@ -320,6 +334,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
         <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Extraction QA — source figure vs re-plotted curve</h4><img class="qa" src="steffens_digitized/qa_comparison.png" alt="QA comparison">
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.40; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag WARN">WARN</span> <b>fet.reliability_factor</b> — r = 0.79 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
       </details>
     </div>

@@ -157,5 +157,10 @@ The remaining caveats are honest: log-axis raster digitization cannot beat
 the authors' raw data, and the verdict is CAUTION rather than PASS because
 the reliability factor within the narrow deep-linear window is 0.79.
 
-QA overlay: [qa_digitized_overlay.png](literature_trial/steffens_digitized/qa_digitized_overlay.png);
-extraction provenance: [extraction_metadata.json](literature_trial/steffens_digitized/extraction_metadata.json).
+For the human pass, the extraction reliability check is visual:
+[qa_comparison.png](literature_trial/steffens_digitized/qa_comparison.png)
+places the source figure next to the re-plotted digitized curve, and the
+trial [dashboard](literature_trial/dashboard.html) embeds it with a
+dedicated checkbox ("re-plotted curve matches the source figure") for every
+digitized record. Extraction provenance:
+[extraction_metadata.json](literature_trial/steffens_digitized/extraction_metadata.json).
