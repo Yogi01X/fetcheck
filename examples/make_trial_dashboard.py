@@ -46,8 +46,13 @@ def collect():
     for report_path in sorted(TRIAL.rglob("*.report.json")):
         report = json.loads(report_path.read_text(encoding="utf-8"))
         record = {}
-        record_path = report_path.with_suffix(".record.json")
-        if record_path.exists():
+        # reports are named "<id>.report.json" or (older) "<id>.record.report.json"
+        candidates = [
+            report_path.with_name(report_path.name.replace(".report.json", ".record.json")),
+            report_path.with_name(report_path.name.replace(".record.report.json", ".record.json")),
+        ]
+        record_path = next((c for c in candidates if c.exists()), None)
+        if record_path is not None:
             record = json.loads(record_path.read_text(encoding="utf-8"))
         rows.append((report_path.relative_to(TRIAL).as_posix(), report, record))
     return rows
