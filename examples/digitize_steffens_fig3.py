@@ -51,6 +51,86 @@ def fetch_panel():
     return img.crop((int(W * 2 / 3) - 2, 0, W, int(H / 2) + 4)), raw
 
 
+def classify_color(c):
+    """Nearest-of-five classification of a legend swatch colour."""
+    r, g, b = int(c[0]), int(c[1]), int(c[2])
+    if max(r, g, b) < 60:
+        return "black"
+    if r > g + 40 and b > g + 40:
+        return "magenta"
+    if r > g + 40 and r > b + 40:
+        return "red"
+    if b > r + 40 and b > g + 40:
+        return "blue"
+    if g > r + 40 and g > b + 40:
+        return "green"
+    return "?"
+
+
+def verify_legend(panel):
+    """Pre-extraction gate: the legend swatches must read, top to bottom,
+    black (no thiol), red (Benzylmercaptan), blue (MeTP), magenta (MeOTP),
+    green (MeSTP) — as transcribed from the figure and the article. The
+    green swatch is the MeSTP series we digitize. Raises if the mapping
+    is not confirmed, so a misread legend can never poison the extraction.
+    """
+    arr = np.asarray(panel).astype(int)
+    sat = arr.max(axis=2) - arr.min(axis=2)
+    x0, x1, y0, y1 = 30, 64, 25, 105   # swatch column range only (plot curves start x>64)
+
+    def y_bands(mask_rows, min_pixels):
+        rows = np.flatnonzero(mask_rows >= min_pixels)
+        groups = []
+        for r in rows:
+            if groups and r - groups[-1][-1] <= 3:
+                groups[-1].append(r)
+            else:
+                groups.append([r])
+        return [g for g in groups if len(g) >= 1]
+
+    ys, xs = np.nonzero(sat[y0:y1, x0:x1] > 40)
+    entries = []
+    for band in y_bands(np.bincount(ys, minlength=y1 - y0), 1):
+        lo, hi = max(band[0] - 1, 0), min(band[-1] + 2, y1 - y0)
+        sel = (ys >= lo) & (ys <= hi)
+        if sel.sum() < 3:
+            continue
+        pix = arr[y0 + ys[sel], x0 + xs[sel]]
+        entries.append((int(np.mean([band[0], band[-1]])), np.median(pix, axis=0).astype(int)))
+    # black swatch: a long thin dark run in the swatch column range
+    dark = arr[y0:y1, x0:x0 + 34].max(axis=2) < 90
+    for band in y_bands(dark.sum(axis=1), 8):
+        entries.append((int(np.mean([band[0], band[-1]])), np.asarray([0, 0, 0])))
+    entries.sort()
+    names = [(ry, classify_color(c)) for ry, c in entries]
+    print("legend swatches (top->bottom):", names)
+    if [n for _, n in names] != ["black", "red", "blue", "magenta", "green"]:
+        raise ValueError("legend mapping not as expected; refusing to extract before verification")
+    if names[-1][1] != "green":
+        raise ValueError("MeSTP swatch is not green; refusing to extract the wrong series")
+    return names
+
+
+def on_current_rank(panel):
+    """Corroborating evidence: at the high-VG end the MeSTP (green) curve
+    must rank among the uppermost currents, since the article reports it as
+    the best-performing thiol (highest mu_eff,lin). Soft check; recorded."""
+    arr = np.asarray(panel).astype(int)
+    sat = arr.max(axis=2) - arr.min(axis=2)
+    region = arr[35:80, 190:243]
+    sat_r = sat[35:80, 190:243]
+    ranks = {}
+    for name, mask in (("green", (region[:, :, 1] - region[:, :, 0] > 25) & (region[:, :, 1] - region[:, :, 2] > 25)),
+                       ("blue", (region[:, :, 2] - region[:, :, 0] > 25) & (region[:, :, 2] - region[:, :, 1] > 25)),
+                       ("red", (region[:, :, 0] - region[:, :, 1] > 25) & (region[:, :, 0] - region[:, :, 2] > 25)),
+                       ("magenta", (region[:, :, 0] - region[:, :, 1] > 25) & (region[:, :, 2] - region[:, :, 1] > 25)),
+                       ("black", region.max(axis=2) < 80)):
+        if mask.sum() >= 3:
+            ranks[name] = float(np.median(np.flatnonzero(mask.sum(axis=1)) + 35))
+    print("median pixel-y at VG~2 V (smaller = higher current):", ranks)
+    return ranks
+
+
 def isolate_green(panel):
     arr = np.asarray(panel).astype(int)
     R, G, B = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
@@ -105,6 +185,8 @@ def isolate_green(panel):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     panel, raw_path = fetch_panel()
+    legend = verify_legend(panel)          # hard gate: legend mapping before extraction
+    rank = on_current_rank(panel)          # soft corroboration: MeSTP ranks uppermost
     rows, components = isolate_green(panel)
     vg = np.asarray([r["vg_V"] for r in rows])
     ids = np.asarray([r["ids_A"] for r in rows])
@@ -119,6 +201,13 @@ def main():
         "figure": "Steffens et al. 2025, ACS Appl. Mater. Interfaces, DOI 10.1021/acsami.5c17364, "
                   "Fig. 3 top-right panel (PMC12781057)",
         "series": "PhC2-BQQDI bottom-contact, MeSTP, L=80 um, W=200 um, V_DS=0.1 V",
+        "legend_verification": {
+            "swatch_order_top_to_bottom": [n for _, n in legend],
+            "expected": ["black", "red", "blue", "magenta", "green"],
+            "me_stp_swatch": legend[-1][1],
+            "note": "Verified before extraction; a mismatch aborts the run.",
+        },
+        "on_current_rank_pixel_y_at_2V": rank,
         "calibration": {"x": [[X1_PX, X1_V], [X2_PX, X2_V], "linear"],
                         "y": [[Y1_PX, Y1_V], [Y2_PX, Y2_V], "log10-linear"]},
         "isolation": "greenish mask (G-R>12, G-B>12), connected components, legend swatch and "
@@ -146,7 +235,9 @@ def main():
             "location": "Steffens et al. 2025, ACS Appl. Mater. Interfaces, Fig. 3 top-right panel "
                         "(PhC2-BQQDI, bottom contact, MeSTP, L=80 um, W=200 um, V_DS=0.1 V)",
             "limitations": metadata["notes"] + " Reported values (mu_eff,lin = 0.9, mu0 = 1.1 cm2/Vs, "
-                            "RC*W = 130 Ohm cm) from the article text.",
+                            "RC*W = 130 Ohm cm) from the article text. Legend mapping verified "
+                            "before extraction: swatch order black/red/blue/magenta/green, "
+                            "MeSTP = green, corroborated by the ON-current ranking.",
         },
         "device": {"geometry": {"channel_length_cm": 8.0e-3, "channel_width_cm": 0.02},
                    "gate_capacitance_F_cm2": CI_F_CM2},

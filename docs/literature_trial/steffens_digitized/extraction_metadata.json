@@ -1,6 +1,29 @@
 {
   "figure": "Steffens et al. 2025, ACS Appl. Mater. Interfaces, DOI 10.1021/acsami.5c17364, Fig. 3 top-right panel (PMC12781057)",
   "series": "PhC2-BQQDI bottom-contact, MeSTP, L=80 um, W=200 um, V_DS=0.1 V",
+  "legend_verification": {
+    "swatch_order_top_to_bottom": [
+      "black",
+      "red",
+      "blue",
+      "magenta",
+      "green"
+    ],
+    "expected": [
+      "black",
+      "red",
+      "blue",
+      "magenta",
+      "green"
+    ],
+    "me_stp_swatch": "green",
+    "note": "Verified before extraction; a mismatch aborts the run."
+  },
+  "on_current_rank_pixel_y_at_2V": {
+    "green": 63.0,
+    "red": 65.5,
+    "black": 69.0
+  },
   "calibration": {
     "x": [
       [

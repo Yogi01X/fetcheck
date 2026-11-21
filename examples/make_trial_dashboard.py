@@ -93,7 +93,8 @@ def card(rel, report, record):
         "Verdict is consistent with the flags shown",
     ]
     if source.get("type") == "digitized_curve":
-        review_items.insert(3, "Re-plotted curve matches the source figure (QA comparison above)")
+        review_items.insert(3, "Legend name\u2194color mapping verified (swatch order and ON-current ranking)")
+        review_items.insert(4, "Re-plotted curve matches the source figure (QA comparison above)")
     review = "\n".join(
         f'<li><label><input type="checkbox"> {t}</label></li>' for t in review_items)
     return f"""

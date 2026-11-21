@@ -5,7 +5,7 @@
     "type": "digitized_curve",
     "doi": "10.1021/acsami.5c17364",
     "location": "Steffens et al. 2025, ACS Appl. Mater. Interfaces, Fig. 3 top-right panel (PhC2-BQQDI, bottom contact, MeSTP, L=80 um, W=200 um, V_DS=0.1 V)",
-    "limitations": "Digitized estimates from a raster figure; y ~26 px/decade, x ~69 px/V. Uncertainty: ~+/-0.04 decade in I, ~+/-0.03 V in VG. Reported values (mu_eff,lin = 0.9, mu0 = 1.1 cm2/Vs, RC*W = 130 Ohm cm) from the article text."
+    "limitations": "Digitized estimates from a raster figure; y ~26 px/decade, x ~69 px/V. Uncertainty: ~+/-0.04 decade in I, ~+/-0.03 V in VG. Reported values (mu_eff,lin = 0.9, mu0 = 1.1 cm2/Vs, RC*W = 130 Ohm cm) from the article text. Legend mapping verified before extraction: swatch order black/red/blue/magenta/green, MeSTP = green, corroborated by the ON-current ranking."
   },
   "device": {
     "geometry": {
