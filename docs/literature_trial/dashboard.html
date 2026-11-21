@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>fetcheck · literature trial review board</title>
+<style>
+ body { font-family: Arial, Helvetica, sans-serif; margin: 2rem auto; max-width: 60rem;
+        padding: 0 1rem; color: #222; }
+ h1 { font-size: 1.3rem; } .sub { color: #667; font-size: .8rem; margin: .2rem 0; }
+ .card { border: 1px solid #e3e6ea; border-radius: 6px; padding: .6rem .8rem; margin: .7rem 0; }
+ .head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+ .badge { color: #fff; font-weight: bold; font-size: .72rem; padding: .12rem .5rem;
+          border-radius: 10px; }
+ .rid { font-family: Consolas, monospace; font-size: .85rem; font-weight: bold; }
+ .doi { font-size: .78rem; }
+ .chips { margin: .35rem 0; } .chip { display: inline-block; background: #f2f4f7;
+          border-radius: 4px; padding: .1rem .35rem; margin: .1rem .2rem .1rem 0;
+          font-size: .74rem; }
+ .flags { margin: .25rem 0; }
+ .flag { display: inline-block; font-size: .68rem; border-radius: 3px; padding: 0 .3rem;
+          margin: .08rem .15rem .08rem 0; background: #eef0f3; color: #333; }
+ .flag.OK { background: #00A08722; color: #007055; } .flag.NOTE { background: #8492A622; color: #4a5568; }
+ .flag.WARN { background: #E9A31922; color: #8a6405; } .flag.FAIL { background: #E64B3522; color: #a02c1e; }
+ details { margin-top: .4rem; } summary { cursor: pointer; font-size: .75rem; color: #345; }
+ h4 { font-size: .78rem; margin: .5rem 0 .2rem; } ul { margin: .1rem 0; padding-left: 1.1rem; }
+ li { font-size: .72rem; margin: .12rem 0; } .lim { font-size: .74rem; color: #445; }
+ .target { color: #889; font-size: .65rem; }
+ input { transform: scale(.8); }
+</style></head><body>
+<h1>fetcheck · literature trial review board</h1>
+<p class="sub">Generated 2026-11-21 · 13 records · <span style="color:#E9A319">CAUTION 4</span> · <span style="color:#8492A6">INSUFFICIENT DATA 6</span> · <span style="color:#5A7BB0">NOT APPLICABLE 2</span> · <span style="color:#E64B35">UNRELIABLE 1</span></p>
+<p class="sub">Checkboxes are for the human pass: each unchecked item is a review step that
+the pipeline deliberately does not automate.</p>
+
+    <div class="card" style="border-left:4px solid #E9A319">
+      <div class="head">
+        <span class="badge" style="background:#E9A319">CAUTION</span>
+        <span class="rid">ntype_lin</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"><span class="chip"><b>mu_lin_fit</b> 0.9537</span><span class="chip"><b>r_lin</b> 0.967</span><span class="chip"><b>mu_eff_lin</b> 0.9223</span><span class="chip"><b>fit_r2_lin</b> 0.999</span></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag OK" title="Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used.">fet.deep_linear</span><span class="flag OK" title="r = 0.97 (threshold 0.8); mu_eff = r * mu_fit">fet.reliability_factor</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 0.97 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #E9A319">
+      <div class="head">
+        <span class="badge" style="background:#E9A319">CAUTION</span>
+        <span class="rid">ntype_midbias</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"><span class="chip"><b>mu_lin_fit</b> 1.004</span><span class="chip"><b>r_lin</b> 1.003</span><span class="chip"><b>mu_eff_lin</b> 1.008</span><span class="chip"><b>fit_r2_lin</b> 0.9998</span></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag OK" title="Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used.">fet.deep_linear</span><span class="flag OK" title="r = 1.00 (threshold 0.8); mu_eff = r * mu_fit">fet.reliability_factor</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 1.00 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #8492A6">
+      <div class="head">
+        <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
+        <span class="rid">ntype_sat</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag NOTE" title="Supply saturation_valid=true after checking the output characteristics.">fet.saturation_window</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.saturation_window</b> — Supply saturation_valid=true after checking the output characteristics. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #E9A319">
+      <div class="head">
+        <span class="badge" style="background:#E9A319">CAUTION</span>
+        <span class="rid">ptype_lin</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"><span class="chip"><b>mu_lin_fit</b> 0.05902</span><span class="chip"><b>r_lin</b> 0.9868</span><span class="chip"><b>mu_eff_lin</b> 0.05824</span><span class="chip"><b>fit_r2_lin</b> 0.9981</span></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag OK" title="Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used.">fet.deep_linear</span><span class="flag OK" title="r = 0.99 (threshold 0.8); mu_eff = r * mu_fit">fet.reliability_factor</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 0.99 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #E9A319">
+      <div class="head">
+        <span class="badge" style="background:#E9A319">CAUTION</span>
+        <span class="rid">ptype_lin_rev</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"><span class="chip"><b>mu_lin_fit</b> 0.0532</span><span class="chip"><b>r_lin</b> 0.999</span><span class="chip"><b>mu_eff_lin</b> 0.05315</span><span class="chip"><b>fit_r2_lin</b> 0.9988</span></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag OK" title="Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used.">fet.deep_linear</span><span class="flag OK" title="r = 1.00 (threshold 0.8); mu_eff = r * mu_fit">fet.reliability_factor</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag OK">OK</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.reliability_factor</b> — r = 1.00 (threshold 0.8); mu_eff = r * mu_fit <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #E64B35">
+      <div class="head">
+        <span class="badge" style="background:#E64B35">UNRELIABLE</span>
+        <span class="rid">ptype_midbias</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag FAIL" title="Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used.">fet.deep_linear</span><span class="flag NOTE" title="Fewer than 3 points in the valid requested window.">fet.valid_points_lin</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag FAIL">FAIL</span> <b>fet.deep_linear</b> — Only accumulating points satisfying |VDS|/overdrive &lt; configured ratio are used. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.valid_points_lin</b> — Fewer than 3 points in the valid requested window. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #8492A6">
+      <div class="head">
+        <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
+        <span class="rid">ptype_sat</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag OK" title="Transfer curves supplied.">fet.curves</span><span class="flag WARN" title="L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: scan_rate, hysteresis_direction">fet.reporting</span><span class="flag NOTE" title="Supply saturation_valid=true after checking the output characteristics.">fet.saturation_window</span><span class="flag NOTE" title="Matched linear and saturation estimates were not both supplied.">fet.linear_saturation_consistency</span><span class="flag NOTE" title="No matched multi-bias evidence; bias independence is not established.">fet.bias_dependence</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag OK">OK</span> <b>fet.curves</b> — Transfer curves supplied. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.05; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: scan_rate, hysteresis_direction <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.saturation_window</b> — Supply saturation_valid=true after checking the output characteristics. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.linear_saturation_consistency</b> — Matched linear and saturation estimates were not both supplied. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.bias_dependence</b> — No matched multi-bias evidence; bias independence is not established. <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #5A7BB0">
+      <div class="head">
+        <span class="badge" style="background:#5A7BB0">NOT APPLICABLE</span>
+        <span class="rid">bittle2016_rubrene_saturated</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag NOTE" title="GCA validity supplied by caller.">fet.gca</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #5A7BB0">
+      <div class="head">
+        <span class="badge" style="background:#5A7BB0">NOT APPLICABLE</span>
+        <span class="rid">fu2026_c10_dntt_osgt</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag NOTE" title="GCA validity supplied by caller.">fet.gca</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #8492A6">
+      <div class="head">
+        <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
+        <span class="rid">ling2026_hda_sni4_spincoated</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag NOTE" title="No transfer curves; reported values are unverified.">fet.curves</span><span class="flag WARN" title="L/W = 0.08; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: vds, scan_rate, hysteresis_direction, regime">fet.reporting</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.08; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: vds, scan_rate, hysteresis_direction, regime <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #8492A6">
+      <div class="head">
+        <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
+        <span class="rid">ling2026_pdma_sni4_svad</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag NOTE" title="No transfer curves; reported values are unverified.">fet.curves</span><span class="flag WARN" title="L/W = 0.08; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)">fet.geometry_risk</span><span class="flag NOTE" title="missing: vds, scan_rate, regime">fet.reporting</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag WARN">WARN</span> <b>fet.geometry_risk</b> — L/W = 0.08; L/W &lt; 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5) <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: vds, scan_rate, regime <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #8492A6">
+      <div class="head">
+        <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
+        <span class="rid">steffens2025_phc2_bqqdi_bc_mestp</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag NOTE" title="No transfer curves; reported values are unverified.">fet.curves</span><span class="flag NOTE" title="channel geometry not reported">fet.geometry_risk</span><span class="flag NOTE" title="missing: W, scan_rate">fet.reporting</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.geometry_risk</b> — channel geometry not reported <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: W, scan_rate <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+
+    <div class="card" style="border-left:4px solid #8492A6">
+      <div class="head">
+        <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
+        <span class="rid">zhu2022_masni3_ibrcl</span>
+        <span class="doi">—</span>
+      </div>
+      <div class="sub"></div>
+      <div class="chips"></div>
+      <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag NOTE" title="No transfer curves; reported values are unverified.">fet.curves</span><span class="flag NOTE" title="channel geometry not reported">fet.geometry_risk</span><span class="flag NOTE" title="missing: L, W, Ci, vds, scan_rate, regime">fet.reporting</span></div>
+      <details>
+        <summary>human review · evidence · all checks</summary>
+        <h4>Review checklist</h4><ul class="review"><li><label><input type="checkbox"> DOI resolves to the intended paper/dataset</label></li>
+<li><label><input type="checkbox"> Extracted numbers match the source text or data file</label></li>
+<li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
+<li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
+<li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
+        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.geometry_risk</b> — channel geometry not reported <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: L, W, Ci, vds, scan_rate, regime <span class="target">[extraction_method]</span></li></ul>
+      </details>
+    </div>
+</body></html>

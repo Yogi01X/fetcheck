@@ -1,0 +1,23 @@
+{
+  "method": "Zhang 2025 Eqs. 9-10: R_on = L/(W*Ci*mu*ov) + R_C, deep-linear |VD|<=1 V",
+  "threshold_V": 3.52,
+  "gate_V": -30.0,
+  "overdrive_V": 33.52,
+  "per_device_R_on_ohm": {
+    "8": 9948961.902962184,
+    "10": 12389267.223499764,
+    "15": 17847698.62655358,
+    "20": 23500965.07485255,
+    "30": 36058577.39312174
+  },
+  "fit_slope_ohm_cm": 11799539347.020283,
+  "contact_resistance_ohm": 361858.72814430844,
+  "contact_resistance_ohm_cm": 3618.5872814430845,
+  "intrinsic_mobility_cm2_Vs": 0.06640698329425045,
+  "caveats": [
+    "single VG=-30 V point",
+    "threshold from the L=5 um device assumed for all lengths",
+    "device-to-device variation across the series",
+    "only |VD|<=1 V used (deep-linear)"
+  ]
+}

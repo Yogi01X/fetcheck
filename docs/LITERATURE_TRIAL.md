@@ -60,3 +60,71 @@ designed buckets — CAUTION/UNRELIABLE only where the physics is runnable,
 INSUFFICIENT DATA where evidence is missing, NOT APPLICABLE where the
 model is out of scope — which is the behavior a database ingestion layer
 needs: decisive where it can be, silent where it cannot.
+
+## Round 4 — curve-level trial on an independent open dataset (2026-11-21)
+
+Dataset: IIT-Flexterra OFET characterisation sweeps, Zenodo
+[10.5281/zenodo.17701094](https://doi.org/10.5281/zenodo.17701094)
+(CC-BY-4.0; IIT Krahne lab, Flexterra samples, curation S. Bamford).
+Raw instrument `.dat` sweeps: W = 100 µm, L = 5 µm, ε_r = 3.01 / 700 nm
+dielectric, 291.15 K. Imported by `examples/import_iit_flexterra.py`;
+the archive is pinned by the published md5. The dataset predates and is
+unrelated to Zhang et al. 2025 — the first fully independent curve-level
+run, i.e. the raw-data path that rounds 1–3 could not exercise.
+
+Thresholds are estimated from the data (ELR on the deep-linear transfer),
+not taken from any paper: p-type 3.52 V, n-type 3.29 V.
+
+| record | conditions | extracted | verdict | reading |
+|---|---|---|---|---|
+| ptype_lin | V_DS = −0.1 V, deep-linear window −30…1.5 V | μ_app = 0.059, r = 0.99, μ_eff = 0.058 cm² V⁻¹ s⁻¹ | CAUTION | Short-channel geometry WARN (L = 5 µm). Reverse pass gives 0.053 (−10 % hysteresis). |
+| ptype_midbias | V_DS = −5 V, "linear" extraction as often published | — | UNRELIABLE | Deep-linear gate FAIL: \|V_DS\|/overdrive = 15 % > 5 %, so the −5 V sweep cannot yield a certified linear mobility. This is exactly the common literature practice the window gate exists to catch. |
+| ptype_sat | V_DS = −30 V | — | INSUFFICIENT DATA | The output curve shows no pinch-off plateau (I₃₀/I₂₀ > 1.15), so saturation_valid is false and the fit is refused. Physically: overdrive ≈ 33 V ≈ V_DS, the device sits at the pinch-off boundary and the current keeps rising. |
+| ntype_lin | V_DS = 0.1 V | μ_app = 0.95, μ_eff = 0.92 cm² V⁻¹ s⁻¹ | CAUTION | Geometry WARN as above. |
+| ntype_midbias | V_DS = 1 V | μ_app = 1.00 cm² V⁻¹ s⁻¹ | CAUTION | Passes deep-linear (overdrive > 20 V); consistent with the 0.1 V extraction. |
+| ntype_sat | V_DS = 30 V | — | INSUFFICIENT DATA | No output plateau; refused on the same evidence basis as ptype_sat. |
+
+Contact-resistance cross-check (`examples/iit_flexterra_contact_series.py`,
+Zhang 2025 Eqs. 9–10 on the p-type L = 8–30 µm series at V_G = −30 V,
+\|V_D\| ≤ 1 V): R_on scales linearly with L, giving intrinsic
+μ = 0.066 cm² V⁻¹ s⁻¹ against the 2P apparent 0.059 (+12 % correction) and
+R_C·W = 3.62 kΩ cm — i.e. contact is ≈5 % of R_on at L = 5 µm, consistent
+with the small gap. This is the Zhang contact method running end-to-end on
+raw data its authors never touched.
+
+QA figures: [transfers](literature_trial/iit_flexterra2021/figs/iit_transfers.png),
+[outputs](literature_trial/iit_flexterra2021/figs/iit_outputs.png),
+[contact series](literature_trial/iit_flexterra2021/figs/iit_contact_series.png).
+
+## Human-review ergonomics and the surrounding ecosystem
+
+The verdict pipeline is mechanical, but five steps stay human (DOI resolves;
+numbers match the source; geometry/structure transcribed correctly;
+stated assumptions acceptable; verdict consistent with flags).
+`examples/make_trial_dashboard.py` renders all reports into one
+self-contained page — [dashboard.html](literature_trial/dashboard.html) —
+with verdict badges, extracted numbers, flags, DOIs and a checkbox
+checklist per record, so a reviewer spends seconds per record instead of
+opening a dozen JSON files.
+
+Similar projects found (2026-11-21):
+
+- **OFET-Database** (Georgia Tech, Persson & McBride 2016,
+  *Curr. Opin. Solid State Mater. Sci.*, DOI 10.1016/j.cossms.2016.06.002;
+  [github.com/Imperssonator/OFET-Database](https://github.com/Imperssonator/OFET-Database)) —
+  the largest literature-compiled OFET processing/property table. Complementary:
+  it stores what was reported; OECheck can attach verdict/check columns.
+- **[ofetdb_public](https://github.com/aaronliu64/ofetdb_public)** — conjugated-polymer
+  process ontology + experimental data repository for OFETs.
+- **[ofet_import](https://github.com/event-driven-robotics/ofet_import) + ivplot** —
+  imports raw OFET sweeps from public sources into a common Python structure;
+  the IIT-Flexterra dataset used above is one of its three sources. A fetcheck
+  importer could accept its structure directly.
+- [ofet_agent](https://github.com/YajingSun-Group/ofet_agent) (GPT-4 OFET
+  optimization agent) and [OE-FET](https://github.com/OE-FET) (instrument
+  control) are adjacent but neither reviews literature numbers.
+
+None of these projects runs literature criteria/QA verdicts; that niche is
+still open, and the two integration points above (consume `ofet_import`
+structures; emit verdict columns for OFET-Database-style tables) are the
+practical path into the existing ecosystem.

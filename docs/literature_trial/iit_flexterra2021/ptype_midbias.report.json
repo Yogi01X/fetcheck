@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "ptype_midbias",
+  "source": {
+    "type": "raw_measurement",
+    "doi": "10.5281/zenodo.17701094",
+    "license": "CC-BY-4.0",
+    "archive_md5": "88606ee8cedf5657b6b40f48ba833d32",
+    "member": "2021_transistor_sweeps/ptype_W100L5_lights_off/ptypeW100L5_VDS-5.dat",
+    "pass_index": 0,
+    "limitations": "Threshold estimated from the deep-linear transfer by ELR; gate voltage reconstructed from the raster scan table; geometry W=100 um, L=5 um, Ci from parameters.json (eps_r=3.01, d=700 nm), T=291.15 K. Lights off (p-type), lights on (n-type)."
+  },
+  "reported": null,
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "1ee3afcb77317c62e022d10a75c4787524c5f1f93a8b04c5a6424617547bae17",
+    "ruleset_version": "0.2.0",
+    "configuration": {
+      "gca_valid": true,
+      "carrier_type": "hole",
+      "vth_V": 3.5173989374644234,
+      "fit_range_lin": [
+        -30.0,
+        1.5173989374644234
+      ],
+      "model_evidence": "BGTC accumulation FET, Flexterra samples; deep-linear window enforced by |VDS|/overdrive < 5%."
+    }
+  },
+  "input_validity": "VALID",
+  "applicability": "APPLICABLE",
+  "completeness": "PARTIAL",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": true,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    },
+    {
+      "id": "fet.curves",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "Transfer curves supplied.",
+      "evidence": null
+    },
+    {
+      "id": "fet.geometry_risk",
+      "rule_version": "0.2.0",
+      "flag": "WARN",
+      "target": "extraction_method",
+      "required": true,
+      "value": 0.05,
+      "detail": "L/W = 0.05; L/W < 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.reporting",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": 2,
+      "detail": "missing: scan_rate, hysteresis_direction",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.deep_linear",
+      "rule_version": "0.2.0",
+      "flag": "FAIL",
+      "target": "model_applicability",
+      "required": true,
+      "value": 0.05,
+      "detail": "Only accumulating points satisfying |VDS|/overdrive < configured ratio are used.",
+      "evidence": null
+    },
+    {
+      "id": "fet.valid_points_lin",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "Fewer than 3 points in the valid requested window.",
+      "evidence": null
+    },
+    {
+      "id": "fet.linear_saturation_consistency",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": false,
+      "value": null,
+      "detail": "Matched linear and saturation estimates were not both supplied.",
+      "evidence": null
+    },
+    {
+      "id": "fet.bias_dependence",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": false,
+      "value": null,
+      "detail": "No matched multi-bias evidence; bias independence is not established.",
+      "evidence": null
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 1,
+  "n_warn": 1,
+  "verdict": "UNRELIABLE"
+}
