@@ -1,0 +1,199 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "steffens2025_phc2_bqqdi_mestp_si_digitized",
+  "source": {
+    "type": "digitized_curve",
+    "doi": "10.1021/acsami.5c17364",
+    "location": "Steffens et al. 2025, ACS Appl. Mater. Interfaces, Fig. 3 top-right panel (PhC2-BQQDI, bottom contact, MeSTP, L=80 um, W=200 um, V_DS=0.1 V)",
+    "limitations": "Digitized estimates from a raster figure; y ~26 px/decade, x ~69 px/V. Uncertainty: ~+/-0.04 decade in I, ~+/-0.03 V in VG. Reported values (mu_eff,lin = 0.9, mu0 = 1.1 cm2/Vs, RC*W = 130 Ohm cm) from the article text."
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 0.9,
+    "method": "article: effective linear-regime mobility of the same device class"
+  },
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "72a5af2bb4460cac3f459527cf18e8b14b9b0fea02f481e75f28233a0a0f0a92",
+    "ruleset_version": "0.2.0",
+    "configuration": {
+      "gca_valid": true,
+      "carrier_type": "electron",
+      "vth_V": -0.2578567605749692,
+      "fit_range_lin": [
+        1.742143239425031,
+        1.9
+      ],
+      "model_evidence": "BGTC n-channel accumulation FET; digitized transfer at V_DS=0.1 V."
+    }
+  },
+  "input_validity": "VALID",
+  "applicability": "APPLICABLE",
+  "completeness": "PARTIAL",
+  "extracted": {
+    "mu_lin_fit": 0.7575047560757964,
+    "r_lin": 0.7857142857142837,
+    "mu_eff_lin": 0.5951823083452671,
+    "fit_r2_lin": 0.6999999999999997,
+    "fit_range_lin": [
+      1.7536,
+      1.8986
+    ]
+  },
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": true,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    },
+    {
+      "id": "fet.curves",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "Transfer curves supplied.",
+      "evidence": null
+    },
+    {
+      "id": "fet.geometry_risk",
+      "rule_version": "0.2.0",
+      "flag": "WARN",
+      "target": "extraction_method",
+      "required": true,
+      "value": 0.4,
+      "detail": "L/W = 0.40; L/W < 0.5 makes RS comparable to RC (paper: 2P device L/W = 0.1, 4PP L/W = 5)",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.reporting",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": 2,
+      "detail": "missing: scan_rate, hysteresis_direction",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.deep_linear",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": 0.05,
+      "detail": "Only accumulating points satisfying |VDS|/overdrive < configured ratio are used.",
+      "evidence": null
+    },
+    {
+      "id": "fet.reliability_factor",
+      "rule_version": "0.2.0",
+      "flag": "WARN",
+      "target": "extraction_method",
+      "required": true,
+      "value": 0.7857142857142837,
+      "detail": "r = 0.79 (threshold 0.8); mu_eff = r * mu_fit",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.linear_saturation_consistency",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": false,
+      "value": null,
+      "detail": "Matched linear and saturation estimates were not both supplied.",
+      "evidence": null
+    },
+    {
+      "id": "fet.bias_dependence",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": false,
+      "value": null,
+      "detail": "No matched multi-bias evidence; bias independence is not established.",
+      "evidence": null
+    }
+  ],
+  "estimates": [
+    {
+      "estimate_id": "fet.2p_linear_apparent",
+      "quantity": "mobility",
+      "value": 0.7575047560757964,
+      "unit": "cm2_Vs",
+      "method": "2P_linear_fit",
+      "eligible": false,
+      "assumptions": [],
+      "valid_window": {
+        "gate_V": [
+          1.7536,
+          1.8986
+        ],
+        "drain_V": 0.1
+      },
+      "uncertainty": null,
+      "caveat": "Apparent mobility; not a contact correction.",
+      "as_reported": 0.9
+    },
+    {
+      "estimate_id": "fet.2p_effective",
+      "quantity": "effective_mobility",
+      "value": 0.5951823083452671,
+      "unit": "cm2_Vs",
+      "method": "2P_linear_fit_x_reliability",
+      "eligible": true,
+      "assumptions": [
+        "GCA",
+        "explicit accumulation and deep-linear window"
+      ],
+      "valid_window": {
+        "gate_V": [
+          1.7536,
+          1.8986
+        ],
+        "drain_V": 0.1
+      },
+      "uncertainty": null,
+      "caveat": "Reliability-adjusted effective mobility, not intrinsic or contact-corrected mobility.",
+      "as_reported": 0.9
+    }
+  ],
+  "recommended_estimate_id": "fet.2p_effective",
+  "corrected": {
+    "estimate_id": "fet.2p_effective",
+    "quantity": "effective_mobility",
+    "value": 0.5951823083452671,
+    "unit": "cm2_Vs",
+    "method": "2P_linear_fit_x_reliability",
+    "eligible": true,
+    "assumptions": [
+      "GCA",
+      "explicit accumulation and deep-linear window"
+    ],
+    "valid_window": {
+      "gate_V": [
+        1.7536,
+        1.8986
+      ],
+      "drain_V": 0.1
+    },
+    "uncertainty": null,
+    "caveat": "Reliability-adjusted effective mobility, not intrinsic or contact-corrected mobility.",
+    "as_reported": 0.9
+  },
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 2,
+  "verdict": "CAUTION"
+}

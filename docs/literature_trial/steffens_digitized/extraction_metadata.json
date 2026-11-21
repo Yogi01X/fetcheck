@@ -1,0 +1,30 @@
+{
+  "figure": "Steffens et al. 2025, ACS Appl. Mater. Interfaces, DOI 10.1021/acsami.5c17364, Fig. 3 top-right panel (PMC12781057)",
+  "series": "PhC2-BQQDI bottom-contact, MeSTP, L=80 um, W=200 um, V_DS=0.1 V",
+  "calibration": {
+    "x": [
+      [
+        36,
+        -1.0
+      ],
+      [
+        243,
+        2.0
+      ],
+      "linear"
+    ],
+    "y": [
+      [
+        22,
+        1e-05
+      ],
+      [
+        229,
+        1e-13
+      ],
+      "log10-linear"
+    ]
+  },
+  "isolation": "greenish mask (G-R>12, G-B>12), connected components, legend swatch and inset excluded, one median y per x column, 5-point log-median filter",
+  "notes": "Digitized estimates from a raster figure; y ~26 px/decade, x ~69 px/V. Uncertainty: ~+/-0.04 decade in I, ~+/-0.03 V in VG."
+}

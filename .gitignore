@@ -8,4 +8,6 @@ dist/
 examples/output/
 # IIT-Flexterra raw archive cache (fetched by examples/import_iit_flexterra.py)
 docs/literature_trial/iit_flexterra2021/raw/
+# figure cache for the digitizer example
+.tmp_steffens_fig3.jpg
 .DS_Store

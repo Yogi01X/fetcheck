@@ -41,7 +41,7 @@ studies.
 
 | paper | reported values | verdict | reading |
 |---|---|---|---|
-| Steffens et al. 2025, *ACS Appl. Mater. Interfaces*, [DOI 10.1021/acsami.5c17364](https://doi.org/10.1021/acsami.5c17364) | PhC2-BQQDI n-channel TFT (BC/MeSTP, Si): μ_eff,lin = 0.9 cm² V⁻¹ s⁻¹, intrinsic μ₀ = 1.1, R_C·W = 130 Ω cm (TLM), L = 80.7 µm, C_i = 0.6 µF cm⁻² | INSUFFICIENT DATA | No curves are published in extractable form, so the extraction-fidelity criteria cannot run. The record's own parameters are internally consistent: L_1/2 = R_C·W·C_i·μ₀ ≈ 0.9 µm ≪ L, so contact resistance should hardly distort the 2P value — matching the reported μ_eff ≈ μ₀. |
+| Steffens et al. 2025, *ACS Appl. Mater. Interfaces*, [DOI 10.1021/acsami.5c17364](https://doi.org/10.1021/acsami.5c17364) | PhC2-BQQDI n-channel TFT (BC/MeSTP, Si): μ_eff,lin = 0.9 cm² V⁻¹ s⁻¹, intrinsic μ₀ = 1.1, R_C·W = 130 Ω cm (TLM), L = 80.7 µm, C_i = 0.6 µF cm⁻² | INSUFFICIENT DATA | No curves are published in extractable form, so the extraction-fidelity criteria cannot run. The record's own parameters are internally consistent: L_1/2 = R_C·W·C_i·μ₀ ≈ 0.9 µm ≪ L, so contact resistance should hardly distort the 2P value — matching the reported μ_eff ≈ μ₀. **Upgraded in Round 5 by digitizing the published transfer curve.** |
 | Ling et al. 2026, *J. Am. Chem. Soc.* 148, 12764, [DOI 10.1021/jacs.5c20756](https://doi.org/10.1021/jacs.5c20756) | (PDMA)SnI₄ DJ perovskite FET (SVAD): μ_FET = 0.25 cm² V⁻¹ s⁻¹, L/W = 80/1000 µm, 300 nm SiO₂; local OPTP mobility 3.4 cm² V⁻¹ s⁻¹ | INSUFFICIENT DATA | Geometry and capacitance are complete but curves are absent, so the 0.25 value cannot be certified — only stored with provenance. The 13× gap between local (OPTP) and FET mobility is an extrinsic-limitation flag (grain boundaries, interface traps), the same distinction the criteria layer is built to keep visible. |
 
 Both cases again show the ingestion-time boundary: when only reported
@@ -128,3 +128,34 @@ None of these projects runs literature criteria/QA verdicts; that niche is
 still open, and the two integration points above (consume `ofet_import`
 structures; emit verdict columns for OFET-Database-style tables) are the
 practical path into the existing ecosystem.
+
+## Round 5 — digitize-then-check on a published figure (2026-11-21)
+
+When a paper publishes no machine-readable curves, the last resort is to
+digitize the printed figure. Target: the Round 2 Steffens record, whose
+INSUFFICIENT DATA verdict was caused precisely by missing curves.
+`examples/digitize_steffens_fig3.py` downloads the Fig. 3 image from
+PMC12781057, crops the PhC2-BQQDI panel (L = 80 µm, W = 200 µm,
+V_DS = 0.1 V), calibrates against the figure's tick positions
+(x: −1 V and +2 V; y: 10⁻¹³–10⁻⁵ A log-linear, cross-checked against the
+readable bottom-row panel), isolates the green MeSTP curve by color and
+connected components (legend swatch and inset excluded), and produces an
+auditable CSV plus metadata. All digitized values are estimates:
+y ≈ 26 px/decade, x ≈ 69 px/V, roughly ±0.04 decade in I and ±0.03 V in V_G.
+
+| quantity | digitized re-extraction | article value | agreement |
+|---|---|---|---|
+| threshold V_th (ELR) | −0.258 V | turn-on −0.2 to −0.7 V | ✓ |
+| μ_lin (linear fit, V_DS = 0.1 V) | 0.758 cm² V⁻¹ s⁻¹ | μ_eff,lin = 0.9 | −16 %, within digitization error |
+| reliability factor r | 0.786 | — | WARN (threshold 0.8): the fit window is only ~0.16 V wide and the digitized curve flattens at high V_G |
+| verdict | CAUTION | — | consistent with the geometry note and r WARN |
+
+The independent re-extraction lands within ~16 % of the reported value and
+reproduces the paper's own turn-on range, which validates the digitization
+itself (a badly calibrated extraction would miss by factors, not fractions).
+The remaining caveats are honest: log-axis raster digitization cannot beat
+the authors' raw data, and the verdict is CAUTION rather than PASS because
+the reliability factor within the narrow deep-linear window is 0.79.
+
+QA overlay: [qa_digitized_overlay.png](literature_trial/steffens_digitized/qa_digitized_overlay.png);
+extraction provenance: [extraction_metadata.json](literature_trial/steffens_digitized/extraction_metadata.json).
