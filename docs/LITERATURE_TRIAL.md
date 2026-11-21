@@ -31,3 +31,19 @@ the same pipeline produces corrected values with a reliability ranking.
 - Zhu 2022's accessible text does not state the extraction regime or
   geometry; the record therefore leaves them null, which is precisely what
   drives the INSUFFICIENT DATA verdict.
+
+## Round 2 — papers outside the framework citation network
+
+Independent set, added 2026-11-21. Selection criterion: the papers are
+absent from Zhang et al. 2025's full text and reference list (verified by
+text search) and come from author groups disjoint from both framework
+studies.
+
+| paper | reported values | verdict | reading |
+|---|---|---|---|
+| Steffens et al. 2025, *ACS Appl. Mater. Interfaces*, [DOI 10.1021/acsami.5c17364](https://doi.org/10.1021/acsami.5c17364) | PhC2-BQQDI n-channel TFT (BC/MeSTP, Si): μ_eff,lin = 0.9 cm² V⁻¹ s⁻¹, intrinsic μ₀ = 1.1, R_C·W = 130 Ω cm (TLM), L = 80.7 µm, C_i = 0.6 µF cm⁻² | INSUFFICIENT DATA | No curves are published in extractable form, so the extraction-fidelity criteria cannot run. The record's own parameters are internally consistent: L_1/2 = R_C·W·C_i·μ₀ ≈ 0.9 µm ≪ L, so contact resistance should hardly distort the 2P value — matching the reported μ_eff ≈ μ₀. |
+| Ling et al. 2026, *J. Am. Chem. Soc.* 148, 12764, [DOI 10.1021/jacs.5c20756](https://doi.org/10.1021/jacs.5c20756) | (PDMA)SnI₄ DJ perovskite FET (SVAD): μ_FET = 0.25 cm² V⁻¹ s⁻¹, L/W = 80/1000 µm, 300 nm SiO₂; local OPTP mobility 3.4 cm² V⁻¹ s⁻¹ | INSUFFICIENT DATA | Geometry and capacitance are complete but curves are absent, so the 0.25 value cannot be certified — only stored with provenance. The 13× gap between local (OPTP) and FET mobility is an extrinsic-limitation flag (grain boundaries, interface traps), the same distinction the criteria layer is built to keep visible. |
+
+Both cases again show the ingestion-time boundary: when only reported
+numbers exist, the pipeline stores them with provenance but declines to
+certify — regardless of whether the paper is good or bad.

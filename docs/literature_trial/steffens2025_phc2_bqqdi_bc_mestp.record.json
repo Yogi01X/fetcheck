@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "steffens2025_phc2_bqqdi_bc_mestp",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1021/acsami.5c17364",
+    "location": "Steffens et al. 2025 ACS Appl. Mater. Interfaces, n-channel PhC2-BQQDI TFT, bottom-contact with MeSTP thiol, silicon substrate: mu_eff,lin = 0.9 cm2/Vs at L = 80 um, intrinsic channel mobility mu_0 = 1.1 cm2/Vs, minimum R_C*W = 130 Ohm cm (TLM)",
+    "limitations": "Reported values only; no curves. Channel length SEM-corrected to 80.7 um (nominal 80 um + 0.7 um, per the paper). Width not stated in the accessible text. C_diel = 0.6 uF/cm2 as reported. TLM bias V_DS = 0.1 V."
+  },
+  "device": {
+    "geometry": {
+      "channel_length_cm": 0.00807
+    },
+    "gate_capacitance_F_cm2": 6.0e-7
+  },
+  "measurement": {
+    "technique": "fet_2p",
+    "bias": {
+      "drain_V": 0.1
+    },
+    "regime": "linear",
+    "temperature_K": 295,
+    "hysteresis_direction": "not reported"
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 0.9,
+    "method": "2P linear-regime least-squares fit (effective mobility); intrinsic mu_0 = 1.1 by TLM"
+  },
+  "analysis_options": {
+    "gca_valid": true,
+    "carrier_type": "electron",
+    "model_evidence": "Paper extracts parameters with the standard MOSFET linear/saturation equations and separately decomposes R_C by TLM; R_C*W = 130 Ohm cm is small, so the 2P estimate should be close to mu_0."
+  }
+}

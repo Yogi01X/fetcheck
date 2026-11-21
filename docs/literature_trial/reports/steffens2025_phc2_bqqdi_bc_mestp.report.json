@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "steffens2025_phc2_bqqdi_bc_mestp",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1021/acsami.5c17364",
+    "location": "Steffens et al. 2025 ACS Appl. Mater. Interfaces, n-channel PhC2-BQQDI TFT, bottom-contact with MeSTP thiol, silicon substrate: mu_eff,lin = 0.9 cm2/Vs at L = 80 um, intrinsic channel mobility mu_0 = 1.1 cm2/Vs, minimum R_C*W = 130 Ohm cm (TLM)",
+    "limitations": "Reported values only; no curves. Channel length SEM-corrected to 80.7 um (nominal 80 um + 0.7 um, per the paper). Width not stated in the accessible text. C_diel = 0.6 uF/cm2 as reported. TLM bias V_DS = 0.1 V."
+  },
+  "reported": {
+    "quantity": "mobility",
+    "value_cm2_Vs": 0.9,
+    "method": "2P linear-regime least-squares fit (effective mobility); intrinsic mu_0 = 1.1 by TLM"
+  },
+  "package": {
+    "name": "fetcheck",
+    "version": "0.2.0",
+    "framework": "Zhang 2025 aelm.202400924 / Choi 2018 nmat5035"
+  },
+  "provenance": {
+    "input_sha256": "bcb3dd2bba53ef573c478c8e8236528dcb66d9a5d72b54dc134cf08c8850e96a",
+    "ruleset_version": "0.2.0"
+  },
+  "input_validity": "MISSING",
+  "applicability": "APPLICABLE",
+  "completeness": "NONE",
+  "extracted": {},
+  "checks": [
+    {
+      "id": "fet.gca",
+      "rule_version": "0.2.0",
+      "flag": "OK",
+      "target": "model_applicability",
+      "required": true,
+      "value": true,
+      "detail": "GCA validity supplied by caller.",
+      "evidence": null
+    },
+    {
+      "id": "fet.curves",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "No transfer curves; reported values are unverified.",
+      "evidence": null
+    },
+    {
+      "id": "fet.geometry_risk",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": null,
+      "detail": "channel geometry not reported",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    },
+    {
+      "id": "fet.reporting",
+      "rule_version": "0.2.0",
+      "flag": "NOTE",
+      "target": "extraction_method",
+      "required": true,
+      "value": 2,
+      "detail": "missing: W, scan_rate",
+      "evidence": "10.1002/aelm.202400924; configurable screening policy"
+    }
+  ],
+  "estimates": [],
+  "recommended_estimate_id": null,
+  "corrected": null,
+  "errors": [],
+  "n_fail": 0,
+  "n_warn": 0,
+  "verdict": "INSUFFICIENT DATA"
+}
