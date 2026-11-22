@@ -1,6 +1,7 @@
 # fetcheck — FET mobility checks
 
-Version 0.2.0. A standalone Python package and an OECheck database plugin.
+`fetcheck` version 0.2.1 (release candidate) is a standalone Python package
+and an OECheck database plugin.
 
 `fetcheck` implements 2P apparent mobility, a reliability-adjusted effective
 mobility, gated 4PP Hofstein extraction, and contact-resistance helpers.
@@ -98,6 +99,10 @@ completeness and criterion outcomes. It preserves the original reported value
 and all method-specific estimates. A recommendation requires valid data and an
 applicable model. Missing data do not certify the record. Invalid/non-finite
 values never become a recommendation; strict JSON is enforced.
+
+Computed estimates may still be retained for audit when input validity or model
+applicability is incomplete, but they are marked `eligible: false` and cannot
+populate `corrected`.
 
 Checks use stable namespaced IDs and record their target: extraction-method
 failure must not be interpreted as measurement failure. Report package version,

@@ -42,26 +42,35 @@ def fmt(value):
 
 
 def collect():
+    records = _record_index()
     rows = []
     for report_path in sorted(TRIAL.rglob("*.report.json")):
         report = json.loads(report_path.read_text(encoding="utf-8"))
-        record = {}
-        # reports are named "<id>.report.json" or (older) "<id>.record.report.json"
-        candidates = [
-            report_path.with_name(report_path.name.replace(".report.json", ".record.json")),
-            report_path.with_name(report_path.name.replace(".record.report.json", ".record.json")),
-        ]
-        record_path = next((c for c in candidates if c.exists()), None)
-        if record_path is not None:
-            record = json.loads(record_path.read_text(encoding="utf-8"))
+        record_id = report.get("record_id")
+        if not record_id or record_id not in records:
+            raise ValueError(f"no matching record for report: {report_path}")
+        record = records[record_id]
         rows.append((report_path.relative_to(TRIAL).as_posix(), report, record))
     return rows
+
+
+def _record_index():
+    index = {}
+    for record_path in sorted(TRIAL.rglob("*.record.json")):
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        record_id = record.get("record_id")
+        if not record_id:
+            raise ValueError(f"record is missing record_id: {record_path}")
+        if record_id in index:
+            raise ValueError(f"duplicate record_id in trial: {record_id}")
+        index[record_id] = record
+    return index
 
 
 def card(rel, report, record):
     verdict = report.get("verdict", "?")
     color = VERDICT_COLORS.get(verdict, "#333")
-    source = record.get("source") or {}
+    source = record.get("source") or report.get("source") or {}
     doi = source.get("doi", "")
     doi_html = (f'<a href="https://doi.org/{esc(doi)}">{esc(doi)}</a>' if doi else "—")
     extracted = report.get("extracted") or {}

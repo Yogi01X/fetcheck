@@ -14,5 +14,5 @@ resistance-width products in ohm*cm.
 from . import mobility, reliability, contact, diagnostics
 from .record import assess_record
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["mobility", "reliability", "contact", "diagnostics", "assess_record"]

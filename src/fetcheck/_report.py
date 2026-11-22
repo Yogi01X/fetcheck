@@ -6,6 +6,7 @@ import json
 import math
 
 SCHEMA_VERSION = "0.2.0"
+RULE_VERSION = "0.2.1"
 
 def clean(value):
     """Return strict JSON-compatible values without leaking non-finite numbers."""
@@ -46,7 +47,7 @@ def report_for(record, name, version, framework):
 def add_check(report, check_id, flag, detail, value=None, *,
               target="extraction_method", required=True, evidence=None):
     report["checks"].append({
-        "id": check_id, "rule_version": "0.2.0", "flag": flag,
+        "id": check_id, "rule_version": RULE_VERSION, "flag": flag,
         "target": target, "required": required, "value": clean(value),
         "detail": detail, "evidence": evidence,
     })
@@ -84,6 +85,12 @@ def finish(report):
     else:
         verdict = "PASS"
     report["verdict"] = verdict
+    # A numerical candidate can be retained for audit when the model is not
+    # applicable, but it must not be exposed as database-eligible.  This
+    # keeps candidate extraction separate from recommendation eligibility.
+    if report["input_validity"] != "VALID" or report["applicability"] != "APPLICABLE":
+        for item in report["estimates"]:
+            item["eligible"] = False
     if report["input_validity"] == "VALID" and report["applicability"] == "APPLICABLE":
         candidates = [e for e in report["estimates"] if e["eligible"]]
         if candidates:
@@ -148,6 +155,9 @@ def validate_report(report):
             raise ValueError("recommendation requires valid input and applicable model")
         if report["corrected"] != estimates[chosen]:
             raise ValueError("corrected must match the recommended estimate")
+    if (report["input_validity"] != "VALID" or report["applicability"] != "APPLICABLE") and any(
+            e.get("eligible") for e in report["estimates"]):
+        raise ValueError("eligible estimates require valid applicable input")
     if report["verdict"] == "PASS" and (not report["estimates"] or
             report["applicability"] != "APPLICABLE" or report["input_validity"] != "VALID" or
             any(c["flag"] in ("FAIL", "WARN") or c.get("required", True) and c["flag"] == "NOTE" for c in report["checks"])):

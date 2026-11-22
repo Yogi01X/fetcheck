@@ -88,6 +88,7 @@ def test_missing_or_incompatible_model():
     report = assess_record(r)
     assert report["applicability"] == "UNKNOWN"
     assert report["corrected"] is None
+    assert all(not e["eligible"] for e in report["estimates"])
     r["analysis_options"]["gca_valid"] = False
     assert assess_record(r)["verdict"] == "NOT APPLICABLE"
     r["measurement"]["technique"] = "oect"

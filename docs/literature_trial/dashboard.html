@@ -27,7 +27,7 @@
  input { transform: scale(.8); }
 </style></head><body>
 <h1>fetcheck · literature trial review board</h1>
-<p class="sub">Generated 2026-11-21 · 14 records · <span style="color:#E9A319">CAUTION 5</span> · <span style="color:#8492A6">INSUFFICIENT DATA 6</span> · <span style="color:#5A7BB0">NOT APPLICABLE 2</span> · <span style="color:#E64B35">UNRELIABLE 1</span></p>
+<p class="sub">Generated 2026-11-22 · 14 records · <span style="color:#E9A319">CAUTION 5</span> · <span style="color:#8492A6">INSUFFICIENT DATA 6</span> · <span style="color:#5A7BB0">NOT APPLICABLE 2</span> · <span style="color:#E64B35">UNRELIABLE 1</span></p>
 <p class="sub">Checkboxes are for the human pass: each unchecked item is a review step that
 the pipeline deliberately does not automate.</p>
 
@@ -189,9 +189,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#5A7BB0">NOT APPLICABLE</span>
         <span class="rid">bittle2016_rubrene_saturated</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.1038/ncomms10908">10.1038/ncomms10908</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Bittle et al. 2016 Nat. Commun. 7, 10908, single-crystal rubrene FET with abrupt turn-on (Fig. 1a)</div>
       <div class="chips"></div>
       <div class="flags"><span class="flag NOTE" title="GCA validity supplied by caller.">fet.gca</span></div>
       <details>
@@ -201,7 +201,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Reported values only; no curves, no channel width. Channel length reported as 50-100 um range; 75 um used here and stated. Gate capacitance computed by us from the reported 57 nm SiO2 (6.06e-8 F/cm2). Saturation fits give mu = 6 cm2/Vs at low gate bias and 0.9 cm2/Vs at high gate bias; the 6 value is the headline 'aggregate' extraction.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag NOTE">NOTE</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li></ul>
       </details>
@@ -299,9 +299,9 @@ the pipeline deliberately does not automate.</p>
       <div class="head">
         <span class="badge" style="background:#8492A6">INSUFFICIENT DATA</span>
         <span class="rid">zhu2022_masni3_ibrcl</span>
-        <span class="doi">—</span>
+        <span class="doi"><a href="https://doi.org/10.21203/rs.3.rs-1023357/v1">10.21203/rs.3.rs-1023357/v1</a></span>
       </div>
-      <div class="sub"></div>
+      <div class="sub">Zhu et al. 2022, Nature Electronics (accepted manuscript via diva-portal full text), MASnI3 I/Br/Cl p-TFT, mu_FE = 19.6 cm2/Vs, hysteresis-free (delta V_GS = 0.1 V), reverse/forward mobility variation 12%</div>
       <div class="chips"></div>
       <div class="flags"><span class="flag OK" title="GCA validity supplied by caller.">fet.gca</span><span class="flag NOTE" title="No transfer curves; reported values are unverified.">fet.curves</span><span class="flag NOTE" title="channel geometry not reported">fet.geometry_risk</span><span class="flag NOTE" title="missing: L, W, Ci, vds, scan_rate, regime">fet.reporting</span></div>
       <details>
@@ -311,7 +311,7 @@ the pipeline deliberately does not automate.</p>
 <li><label><input type="checkbox"> Geometry, structure and capacitance transcribed correctly</label></li>
 <li><label><input type="checkbox"> Assumptions stated in source.limitations are acceptable</label></li>
 <li><label><input type="checkbox"> Verdict is consistent with the flags shown</label></li></ul>
-        <h4>Source limitations</h4><p class="lim"></p>
+        <h4>Source limitations</h4><p class="lim">Reported values only; no curves. L, W, dielectric thickness (ALD HfO2) and extraction V_DS not stated in the accessible text; left null. mu_FE regime (linear/saturation) not identifiable from the accessible text.</p>
         
         <h4>All checks</h4><ul class="checks"><li><span class="flag OK">OK</span> <b>fet.gca</b> — GCA validity supplied by caller. <span class="target">[model_applicability]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.curves</b> — No transfer curves; reported values are unverified. <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.geometry_risk</b> — channel geometry not reported <span class="target">[extraction_method]</span></li><li><span class="flag NOTE">NOTE</span> <b>fet.reporting</b> — missing: L, W, Ci, vds, scan_rate, regime <span class="target">[extraction_method]</span></li></ul>
       </details>

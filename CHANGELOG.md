@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-22 (coordinated release candidate)
+
+- Fix literature-trial dashboard record/report pairing across subdirectories.
+- Keep computed candidates for audit but mark them ineligible until input and
+  model applicability are valid.
+- Add regression coverage for dashboard pairing and recommendation eligibility.
+
 ## 0.2.0 — 2026-11-20 (local development revision)
 
 - Add independent input-validity, applicability and completeness dimensions.
@@ -17,4 +24,3 @@ Breaking semantics: corrected is nullable more often; verdict adds INVALID DATA,
 NOT APPLICABLE and ERROR. Stable namespaced IDs replace record-layer R identifiers.
 Old explicit input aliases are accepted for migration. Raw numerical helper APIs
 remain conditional calculations; database callers should use assess_record.
-
