@@ -65,35 +65,30 @@ near-turn-on range above +80 V, where the 4PP result is omitted.
 
 ## Device geometry and measurement
 
-![Animated gated two-probe and four-probe measurement](docs/figures/fig_device_schematic.gif)
+![Gated two-probe and four-probe measurement](docs/figures/fig_device_schematic.png)
 
-**Figure 2 | Gated two-probe and four-probe measurement.** The animation
-assembles the device and its measurement: the stack forms, the bias V_SD is
-applied across S–D with the source at the reference potential and the gate
-biased by V_GS (both panels are gated measurements), carriers flow along the
-accumulation layer, the 4PP probes join, and the equivalent circuit fills in.
-**a**, Two-probe (2P): the terminal reading V_DS spans the channel drop plus
-both contact drops, V_DS = V_ch + I_DS (R_C,S + R_C,D).
-**b**, Gated four-probe (4PP): the same bias arrangement, with two narrow
-voltage probes V_P1 and V_P2 between S and D. A high-impedance voltmeter
-reads V_12 = V_P1 − V_P2 across a channel segment, excluding the contact
-regions; the probes draw no current.
-**c**, Equivalent series circuit: R_C,S and R_C,D sit at the
-contact–channel interfaces where carriers are injected into the
-accumulation layer, in series with the channel resistance R_ch.
-Static [SVG](docs/figures/fig_device_schematic.svg) ·
-[PNG](docs/figures/fig_device_schematic.png) ·
+**Figure 2 | Gated two-probe and four-probe measurement.**
+**a**, Two-probe (2P): the bias V_SD is applied across S–D with the source
+at the reference potential and the gate biased by V_GS. The terminal reading
+spans the channel drop plus both contact drops:
+V_DS = V_ch + I_DS (R_C,S + R_C,D).
+**b**, Gated four-probe (4PP): the same S–D bias is used, while two narrow
+voltage probes V_P1 and V_P2 measure V_12 = V_P1 − V_P2 across a channel
+segment with a high-impedance voltmeter. The probes draw no current, so the
+contact drops are excluded. R_C,S and R_C,D are drawn at the
+contact–channel interfaces where carriers are injected.
+[SVG](docs/figures/fig_device_schematic.svg) ·
 [PDF](docs/figures/fig_device_schematic.pdf).
 
 ## Why contact resistance matters
 
 ![Animated sweep of contact resistance: 2P distortion vs gated 4PP recovery](docs/figures/anim_rc_sweep.gif)
 
-*The animation sweeps contact resistance on a synthetic Hall-bar device
-(V_DS = −3 V, L/W = 600/120 µm, µ(V_G) and R_C(V_G) from the Zhang et al.
-model): the 2P slope-extracted mobility moves with R_C and picks up a
-spurious near-threshold hump from ∂R_C/∂V_G, while the gated four-probe
-Hofstein inversion recovers the specified µ(V_G) exactly. A static
+*Four steps with fixed axes: read the transfer curve, convert its slope to
+2P mobility, increase contact resistance to see the 2P result move, then add
+V_P1 and V_P2 to recover the model input with gated 4PP Hofstein extraction
+(Eq. 8). The synthetic Hall bar uses V_DS = −3 V, L/W = 600/120 µm, and
+µ(V_G) and R_C(V_G) from the Zhang et al. model. A static
 [poster](docs/figures/anim_rc_sweep_poster.png) of the final frame is
 also available. The figure illustrates a synthetic GCA device, not a
 validation on measured data; machine-precision recovery within that
@@ -188,11 +183,11 @@ technique-based dispatch. New checks do not require editing fetcheck.
 
 ![Measured-data animation: one Zhang et al. sweep, 2P vs 4PP extraction](docs/figures/zhang_measured_transfer.gif)
 
-*One measured sweep from the four-probe device (Zhang et al. dataset, 295 K,
-V_DS = −3 V, 100 → −40 V; Cambridge Apollo, CC BY 4.0). At V_G = −30 V the
-dashed tangent gives the 2P apparent mobility, and the green curve gives the
-4PP Hofstein extraction from the same current plus the two internal probe
-voltages.*
+*Three steps with fixed panels: measure the transfer curve, use the tangent
+at V_G = −30 V to obtain the 2P mobility, then add the two internal probe
+voltages and compare the 4PP result directly. Measured sweep from the
+four-probe device (Zhang et al. dataset, 295 K, V_DS = −3 V, 100 → −40 V;
+Cambridge Apollo, CC BY 4.0).*
 
 ```shell
 python -m pip install ".[test]"

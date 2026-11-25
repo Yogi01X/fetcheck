@@ -14,9 +14,10 @@ def test_readme_plot_is_high_resolution():
         assert image.height >= 900
 
 
-def test_schematic_animation_is_multi_frame():
-    with Image.open(FIGURES / "fig_device_schematic.gif") as image:
-        assert image.n_frames > 1
+def test_readme_animations_are_multi_frame():
+    for name in ("anim_rc_sweep.gif", "zhang_measured_transfer.gif"):
+        with Image.open(FIGURES / name) as image:
+            assert image.n_frames > 1
 
 
 def test_readme_workflow_is_static_and_high_resolution():
