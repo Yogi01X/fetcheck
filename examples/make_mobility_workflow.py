@@ -6,6 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Rectangle
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,24 +89,30 @@ def main():
            ha="right", color=TWO, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
 
     c.set_axis_off()
-    c.add_patch(plt.Rectangle((0, .02), 1, .96, transform=c.transAxes,
-                              facecolor="#f4f6f7", edgecolor="none", zorder=-1))
-    c.text(.07, .80, r"Linear-regime derivative (Eq. 1)", transform=c.transAxes)
-    c.text(.07, .52, r"$\mu_{2P}=\frac{L}{W}\frac{|dI_D/dV_G|}{C_i|V_{DS}|}$",
-           transform=c.transAxes, fontsize=13)
-    c.text(.07, .30, rf"$|g_m|={abs(slope)*1000:.1f}$ nA/V  |  $C_i=11.5$ nF/cm$^2$",
+    c.add_patch(FancyBboxPatch((0, .02), 1, .96, transform=c.transAxes,
+                               boxstyle="round,pad=0.02,rounding_size=0.02",
+                               facecolor="#f7f9fa", edgecolor="#d5dbe0",
+                               lw=.8, zorder=-1))
+    c.add_patch(Rectangle((0, .02), .045, .96, transform=c.transAxes,
+                          facecolor=TWO, edgecolor="none"))
+    c.text(.10, .86, "Eq. 1   two-probe apparent mobility", transform=c.transAxes,
+           fontsize=8.5, weight="bold", color=INK)
+    c.text(.10, .54, r"$\mu_{2P}=\frac{L}{W}\frac{|dI_D/dV_G|}{C_i\,|V_{DS}|}$",
+           transform=c.transAxes, fontsize=15)
+    c.text(.10, .30, rf"$|g_m|={abs(slope)*1000:.1f}$ nA/V  |  $C_i=11.5$ nF/cm$^2$",
            transform=c.transAxes, fontsize=8)
-    c.text(.07, .10, rf"$\mu_{{2P}}={two[i]:.2f}$ {UNIT}", transform=c.transAxes,
-           color=TWO, fontsize=10, fontweight="bold")
+    c.text(.10, .12, rf"$\mu_{{2P}}={two[i]:.2f}$ {UNIT}  at $+40$ V",
+           transform=c.transAxes, color=TWO, fontsize=10.5, fontweight="bold")
 
     for ax in (d, f):
         model = np.where(vg < VTH, truth, np.nan)
         ax.plot(vg, model, color=INK, lw=1, ls="--", label="Model input")
         ax.plot(vg, two, color=TWO, lw=1.55, label="2P derivative")
         ax.axvline(ANCHOR, ls=":", color=GRAY, lw=.8)
+        ax.axvline(VTH, ls="--", color="#b9c2c8", lw=.7)
         ax.set(ylim=(0, 6), ylabel=rf"$\mu$ ({UNIT})")
         ax.set_yticks([0, 2, 4, 6])
-    d.plot(ANCHOR, two[i], "o", ms=4, color=TWO)
+    d.plot(ANCHOR, two[i], "o", ms=4, color=TWO, mec="white", mew=.55)
     d.legend(loc="upper left")
 
     conducting = np.abs(ids) > 0

@@ -65,13 +65,15 @@ near-turn-on range above +80 V, where the 4PP result is omitted.
 
 ## Device geometry and measurement
 
-![Gated two-probe and four-probe measurement](docs/figures/fig_device_schematic.svg)
+![Animated gated two-probe and four-probe measurement](docs/figures/fig_device_schematic.gif)
 
-**Figure 2 | Gated two-probe and four-probe measurement.**
-**a**, Two-probe (2P): the bias is applied across S–D with the source at
-the reference potential, and the gate is biased by V_GS. The terminal
-reading V_DS spans the channel drop plus both contact drops:
-V_DS = V_ch + I_DS (R_C,S + R_C,D).
+**Figure 2 | Gated two-probe and four-probe measurement.** The animation
+assembles the device and its measurement: the stack forms, the bias V_SD is
+applied across S–D with the source at the reference potential and the gate
+biased by V_GS (both panels are gated measurements), carriers flow along the
+accumulation layer, the 4PP probes join, and the equivalent circuit fills in.
+**a**, Two-probe (2P): the terminal reading V_DS spans the channel drop plus
+both contact drops, V_DS = V_ch + I_DS (R_C,S + R_C,D).
 **b**, Gated four-probe (4PP): the same bias arrangement, with two narrow
 voltage probes V_P1 and V_P2 between S and D. A high-impedance voltmeter
 reads V_12 = V_P1 − V_P2 across a channel segment, excluding the contact
@@ -79,6 +81,9 @@ regions; the probes draw no current.
 **c**, Equivalent series circuit: R_C,S and R_C,D sit at the
 contact–channel interfaces where carriers are injected into the
 accumulation layer, in series with the channel resistance R_ch.
+Static [SVG](docs/figures/fig_device_schematic.svg) ·
+[PNG](docs/figures/fig_device_schematic.png) ·
+[PDF](docs/figures/fig_device_schematic.pdf).
 
 ## Why contact resistance matters
 
