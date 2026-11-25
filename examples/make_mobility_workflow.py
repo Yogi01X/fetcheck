@@ -71,8 +71,6 @@ def main():
         if ax is not c:
             ax.set(xlim=(-40, 100), xlabel=r"$V_G$ (V)")
             ax.set_xticks([-40, 0, 40, 80, 100])
-            ax.grid(axis="y", color="#e8ecef", lw=.6)
-            ax.set_axisbelow(True)
 
     positive = current > 0
     a.semilogy(vg[positive], current[positive], color=CURRENT, lw=1.7)

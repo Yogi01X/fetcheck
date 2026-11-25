@@ -181,14 +181,6 @@ technique-based dispatch. New checks do not require editing fetcheck.
 
 ## Validation and benchmark
 
-![Measured-data animation: one Zhang et al. sweep, 2P vs 4PP extraction](docs/figures/zhang_measured_transfer.gif)
-
-*Three steps with fixed panels: measure the transfer curve, use the tangent
-at V_G = −30 V to obtain the 2P mobility, then add the two internal probe
-voltages and compare the 4PP result directly. Measured sweep from the
-four-probe device (Zhang et al. dataset, 295 K, V_DS = −3 V, 100 → −40 V;
-Cambridge Apollo, CC BY 4.0).*
-
 ```shell
 python -m pip install ".[test]"
 python -m pytest tests -q
@@ -211,14 +203,13 @@ IIT-Flexterra 2021, Steffens 2025 — 14 records, 6 sources) is documented in
 
 Run these commands from the repository root. The generators write PNG, SVG
 and PDF to `docs/figures/`. They run headlessly and use bundled synthetic
-inputs (plus the benchmark dataset for the measured-data figure).
+inputs.
 
 ```shell
 python -m pip install ".[plot]"
 python examples/make_mobility_workflow.py
 python examples/make_readme_schematic.py
 python examples/make_readme_anim.py
-python examples/make_zhang_measured_demo.py
 ```
 
 ## Migration from 0.1

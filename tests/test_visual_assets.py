@@ -15,9 +15,8 @@ def test_readme_plot_is_high_resolution():
 
 
 def test_readme_animations_are_multi_frame():
-    for name in ("anim_rc_sweep.gif", "zhang_measured_transfer.gif"):
-        with Image.open(FIGURES / name) as image:
-            assert image.n_frames > 1
+    with Image.open(FIGURES / "anim_rc_sweep.gif") as image:
+        assert image.n_frames > 1
 
 
 def test_readme_workflow_is_static_and_high_resolution():

@@ -104,8 +104,6 @@ takeaway = fig.text(0.5, 0.055, "", ha="center", va="center",
 for ax, xlabel in ((ax_i, r"$V_G$ (V)"), (ax_mu, r"$V_G$ (V)")):
     ax.set_xlim(-40, 100)
     ax.set_xlabel(xlabel)
-    ax.grid(axis="y", color="#e7ecef", lw=0.7)
-    ax.set_axisbelow(True)
 ax_i.set_ylim(0, 3.5)
 ax_i.set_ylabel(r"$|I_D|$ (µA)")
 ax_i.set_title("A  Measured terminal current", loc="left", weight="bold")
