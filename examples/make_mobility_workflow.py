@@ -6,7 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,27 +46,44 @@ def main():
     plt.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"],
         "font.size": 8, "axes.labelsize": 8, "axes.linewidth": .7,
-        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.spines.top": True, "axes.spines.right": True,
         "xtick.major.size": 3, "ytick.major.size": 3, "text.color": INK,
         "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
         "svg.fonttype": "none", "pdf.fonttype": 42, "legend.fontsize": 7,
         "legend.frameon": False,
     })
-    fig, grid = plt.subplots(3, 2, figsize=(7.2, 7.35))
-    fig.subplots_adjust(left=.12, right=.965, top=.852, bottom=.087,
-                        wspace=.36, hspace=.73)
-    fig.text(.12, .958, "Mobility extraction from a FET transfer curve",
+    fig, grid = plt.subplots(2, 3, figsize=(10.2, 6.8))
+    fig.subplots_adjust(left=.07, right=.985, top=.77, bottom=.09,
+                        wspace=.40, hspace=.68)
+    fig.text(.07, .965, "Mobility extraction from a FET transfer curve",
              fontsize=15, fontweight="bold")
-    fig.text(.12, .925, r"Synthetic Hall bar  |  $V_{DS}=-3$ V  |  "
+    fig.text(.07, .928, r"Synthetic Hall bar  |  $V_{DS}=-3$ V  |  "
              r"$L=600$ µm, $W=120$ µm, $D_{4P}=570$ µm", color=GRAY)
-    fig.add_artist(plt.Line2D([.12, .965], [.904, .904], color=INK, lw=.65,
+    fig.add_artist(plt.Line2D([.07, .985], [.905, .905], color=INK, lw=.65,
                               transform=fig.transFigure))
-    a, b, c, d, e, f = grid.ravel()
+    # Each column is one stage of the workflow; arrows make the order explicit.
+    a, b = grid[0, 0], grid[1, 0]
+    c, d = grid[0, 1], grid[1, 1]
+    e, f = grid[0, 2], grid[1, 2]
+    stages = ((a, "1  Measure the transfer curve"),
+              (c, "2  Extract two-probe mobility"),
+              (e, "3  Add probes for four-probe mobility"))
+    for ax, label in stages:
+        position = ax.get_position()
+        fig.text((position.x0 + position.x1) / 2, .855, label,
+                 ha="center", fontsize=10.5, weight="bold", color=INK)
+    for left_ax, right_ax in ((a, c), (c, e)):
+        left, right = left_ax.get_position(), right_ax.get_position()
+        fig.add_artist(FancyArrowPatch(
+            (left.x1 + .012, .855), (right.x0 - .012, .855),
+            transform=fig.transFigure, arrowstyle="-|>", mutation_scale=13,
+            color=GRAY, lw=1.0))
     titles = ("Semilog transfer curve", "Local slope on linear axes",
               "Convert slope to mobility", "Apparent mobility across the sweep",
               "Internal probe voltages", "Four-probe mobility")
-    for ax, letter, title in zip(grid.ravel(), "abcdef", titles):
-        ax.text(-.18, 1.10, letter, transform=ax.transAxes, fontweight="bold", fontsize=11)
+    for ax, letter, title in zip((a, b, c, d, e, f), "abcdef", titles):
+        ax.text(-.16, 1.09, letter, transform=ax.transAxes,
+                fontweight="bold", fontsize=11)
         ax.set_title(title, loc="left", pad=8, fontweight="bold", fontsize=9)
         if ax is not c:
             ax.set(xlim=(-40, 100), xlabel=r"$V_G$ (V)")
@@ -99,8 +116,10 @@ def main():
            transform=c.transAxes, fontsize=15)
     c.text(.10, .30, rf"$|g_m|={abs(slope)*1000:.1f}$ nA/V  |  $C_i=11.5$ nF/cm$^2$",
            transform=c.transAxes, fontsize=8)
-    c.text(.10, .12, rf"$\mu_{{2P}}={two[i]:.2f}$ {UNIT}  at $+40$ V",
-           transform=c.transAxes, color=TWO, fontsize=10.5, fontweight="bold")
+    c.text(.10, .17, rf"$\mu_{{2P}}={two[i]:.2f}$ {UNIT}",
+           transform=c.transAxes, color=TWO, fontsize=10.0, fontweight="bold")
+    c.text(.10, .06, "evaluated at $V_G=+40$ V", transform=c.transAxes,
+           color=TWO, fontsize=8)
 
     for ax in (d, f):
         model = np.where(vg < VTH, truth, np.nan)
@@ -126,11 +145,12 @@ def main():
     f.plot(vg[valid], four[valid], "o", mfc="white", mec=FOUR, mew=.85, ms=2.9,
            markevery=3, label="4PP Hofstein (Eq. 8)")
     f.plot(ANCHOR, four[i], "o", ms=4.3, color=FOUR)
-    f.legend(loc="upper left", ncol=2, columnspacing=1, handletextpad=.4)
+    f.legend(loc="upper left", ncol=2, columnspacing=1, handletextpad=.4,
+             frameon=True, facecolor="white", edgecolor="none", framealpha=.94)
     f.text(.05, .13, rf"$\mu_{{4PP}}={four[i]:.2f}$ {UNIT} at +40 V",
            transform=f.transAxes, color=FOUR, fontsize=7.5,
            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
-    fig.text(.12, .024, r"All traces are simulated. Shading marks $V_G>+80$ V, "
+    fig.text(.07, .024, r"All traces are simulated. Shading marks $V_G>+80$ V, "
              "where the 4PP result is omitted.", color=GRAY, fontsize=7.5)
 
     out = ROOT / "docs/figures/mobility_extraction_workflow"

@@ -47,6 +47,9 @@ evidence allows — a corrected mobility with full provenance.
 ![Six-panel workflow from a synthetic transfer curve to two- and four-probe mobility](docs/figures/mobility_extraction_workflow.png)
 
 **Figure 1 | Two- and four-probe mobility from one synthetic gate sweep.**
+The workflow proceeds from left to right: measure the transfer curve
+(**a,b**), extract the two-probe mobility (**c,d**), then add the internal
+probe voltages for the four-probe result (**e,f**).
 **a,b**, The same terminal current is shown on semilog and linear axes.
 The dashed tangent marks the local slope at V_G = +40 V.
 **c,d**, Eq. 1 converts the slope to apparent two-probe mobility at the
