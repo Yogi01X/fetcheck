@@ -44,25 +44,16 @@ evidence allows — a corrected mobility with full provenance.
 
 ## What fetcheck checks
 
-![Six-panel workflow from a synthetic transfer curve to two- and four-probe mobility](docs/figures/mobility_extraction_workflow.png)
+![Three-step workflow from a synthetic transfer curve to two- and four-probe mobility](docs/figures/mobility_extraction_workflow.png)
 
 **Figure 1 | Two- and four-probe mobility from one synthetic gate sweep.**
-The workflow proceeds from left to right: measure the transfer curve
-(**a,b**), extract the two-probe mobility (**c,d**), then add the internal
-probe voltages for the four-probe result (**e,f**).
-**a,b**, The same terminal current is shown on semilog and linear axes.
-The dashed tangent marks the local slope at V_G = +40 V.
-**c,d**, Eq. 1 converts the slope to apparent two-probe mobility at the
-marked gate voltage and across the sweep. Gate-dependent contact resistance
-and mobility affect the derivative.
-**e,f**, The same drain current and both internal probe voltages enter
-the Hofstein extraction (Eq. 8). Markers show every third valid sample
-and the highlighted value at +40 V.
-
+**a**, Measure the transfer curve and take its local slope at V_G = +40 V.
+**b**, Eq. 1 converts that slope to the apparent two-probe mobility.
+**c**, Adding V_P1 and V_P2 and applying the Hofstein extraction (Eq. 8)
+gives the four-probe mobility from the same drain current.
 The synthetic device uses the Hall-bar geometry and voltage scale of
 Zhang et al. Fig. 2 and Fig. S2, with V_DS = −3 V and V_th = +94 V.
-The terminal current is about 3 µA at V_G = −40 V. Shading marks the
-near-turn-on range above +80 V, where the 4PP result is omitted.
+Shading marks the near-turn-on range above +80 V, where the 4PP result is omitted.
 [SVG](docs/figures/mobility_extraction_workflow.svg) ·
 [PDF](docs/figures/mobility_extraction_workflow.pdf).
 

@@ -22,7 +22,8 @@ def test_readme_animations_are_multi_frame():
 def test_readme_workflow_is_static_and_high_resolution():
     with Image.open(FIGURES / "mobility_extraction_workflow.png") as image:
         assert image.n_frames == 1
-        assert min(image.size) >= 4000
+        assert image.width >= 5000
+        assert image.height >= 2000
 
 
 def test_schematic_keeps_editable_svg_text():
@@ -35,6 +36,6 @@ def test_workflow_keeps_the_steps_as_editable_svg_text():
     root = ElementTree.parse(FIGURES / "mobility_extraction_workflow.svg").getroot()
     namespace = {"svg": "http://www.w3.org/2000/svg"}
     text = " ".join("".join(node.itertext()) for node in root.findall(".//svg:text", namespace))
-    assert "Semilog transfer curve" in text
-    assert "Convert slope to mobility" in text
+    assert "Transfer curve and local slope" in text
+    assert "Two-probe mobility" in text
     assert "Four-probe mobility" in text

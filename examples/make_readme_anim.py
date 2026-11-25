@@ -28,15 +28,15 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
-    "font.size": 10,
-    "axes.labelsize": 10,
-    "axes.titlesize": 11,
+    "font.size": 11,
+    "axes.labelsize": 11,
+    "axes.titlesize": 12,
     "axes.linewidth": 0.8,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "xtick.labelsize": 9,
-    "ytick.labelsize": 9,
-    "legend.fontsize": 8.5,
+    "axes.spines.top": True,
+    "axes.spines.right": True,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 9,
     "legend.frameon": False,
     "svg.fonttype": "none",
     "pdf.fonttype": 42,
@@ -81,24 +81,23 @@ valid4 = np.isfinite(mu4) & (VG <= 80.0)
 np.testing.assert_allclose(mu4[valid4], MU_TRUE[valid4], rtol=1e-9)
 VG4, MU4 = VG[valid4], mu4[valid4]
 
-fig, (ax_i, ax_mu) = plt.subplots(1, 2, figsize=(9.0, 4.35))
-fig.subplots_adjust(left=0.075, right=0.975, top=0.68, bottom=0.17,
-                    wspace=0.28)
-fig.text(0.075, 0.955, "Why two-probe mobility can be wrong",
-         fontsize=16, weight="bold", color=INK, va="top")
-fig.text(0.075, 0.895,
-         r"One synthetic device  |  $V_{DS}=-3$ V  |  "
-         r"$L=600$ µm, $W=120$ µm",
-         fontsize=9.5, color=GRAY, va="top")
+fig, (ax_i, ax_mu) = plt.subplots(1, 2, figsize=(10.8, 5.2))
+fig.subplots_adjust(left=0.07, right=0.98, top=0.66, bottom=0.17,
+                    wspace=0.30)
+fig.text(0.07, 0.965, "Why two-probe mobility can be wrong",
+         fontsize=17, weight="bold", color=INK, va="top")
+fig.text(0.07, 0.91,
+         r"Synthetic device  |  $V_{DS}=-3$ V  |  $L/W=600/120$ µm",
+         fontsize=10, color=GRAY, va="top")
 step_positions = (0.16, 0.39, 0.63, 0.85)
 step_labels = ("1  Transfer curve", "2  Slope → 2P",
                "3  Contact problem", "4  4PP solution")
-step_texts = [fig.text(x, 0.815, label, ha="center", va="center",
-                       fontsize=10, color="#b5bec4")
+step_texts = [fig.text(x, 0.825, label, ha="center", va="center",
+                       fontsize=10.5, color="#b5bec4")
               for x, label in zip(step_positions, step_labels)]
 stage_text = fig.text(0.5, 0.745, "", ha="center", va="center",
-                      fontsize=12.5, weight="bold")
-takeaway = fig.text(0.5, 0.055, "", ha="center", va="center",
+                      fontsize=13, weight="bold")
+takeaway = fig.text(0.5, 0.05, "", ha="center", va="center",
                     fontsize=10.5, color=INK)
 
 for ax, xlabel in ((ax_i, r"$V_G$ (V)"), (ax_mu, r"$V_G$ (V)")):
@@ -182,6 +181,7 @@ def frame(state):
     placeholder.set_visible(stage == 1)
     scale_box.set_visible(stage == 3)
     probe_note.set_visible(stage == 4)
+    value_box.set_visible(stage == 4)
     mu4_line.set_visible(stage == 4)
     if stage == 4:
         count = max(1, int(round(reveal * len(VG4))))
@@ -211,11 +211,8 @@ def frame(state):
     for index, text in enumerate(step_texts, start=1):
         text.set_color(colors[stage] if index == stage else "#b5bec4")
         text.set_weight("bold" if index == stage else "normal")
-    if stage == 1:
+    if stage in (1, 2, 3):
         value_box.set_text("")
-    elif stage in (2, 3):
-        value_box.set_text(rf"at $+40$ V:  $\mu_{{2P}}={mu2[ANCHOR]:.2f}$"
-                           "\n" + r"cm$^2$ V$^{-1}$ s$^{-1}$")
     else:
         value_box.set_text(rf"at $+40$ V:  2P = {mu2[ANCHOR]:.2f}   |   "
                            rf"4PP = {mu4[ANCHOR]:.2f}"
@@ -245,7 +242,7 @@ frame((4, MAX_SCALE, 1.0))
 fig.savefig(OUT / "anim_rc_sweep_poster.png", dpi=600)
 fig.savefig(OUT / "anim_rc_sweep_poster.pdf")
 fig.savefig(OUT / "anim_rc_sweep_poster.svg")
-GIF_DPI = 1000 / fig.get_size_inches()[0]
+GIF_DPI = 1200 / fig.get_size_inches()[0]
 anim = FuncAnimation(fig, frame, frames=frames, interval=1000 / 12,
                      blit=False)
 anim.save(OUT / "anim_rc_sweep.gif", writer=PillowWriter(fps=12), dpi=GIF_DPI)
