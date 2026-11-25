@@ -13,17 +13,59 @@ perovskite and organic FETs almost every published value comes from two-probe
 transfer curves and textbook derivative formulas — formulas that fail in
 *opposite* directions when contact resistance is significant or the mobility
 depends on gate voltage. Zhang et al. (2025) mapped both failure modes on
-tin-perovskite devices: 2P linear extraction gave ≈2 cm² V⁻¹ s⁻¹, 2P
-saturation ≈5.5, against a four-point-probe value of 3.4 ± 0.2 cm² V⁻¹ s⁻¹
-on the same device. `fetcheck` turns that critique into a checker: it takes
+tin-perovskite devices: the short-channel 2P device gave a linear effective
+mobility near 2 cm² V⁻¹ s⁻¹ and a saturation derivative peak near 5.5.
+The Hall bar on the same chip gave a low-field four-probe value of
+3.4 ± 0.2 cm² V⁻¹ s⁻¹. `fetcheck` takes
 a literature FET record and returns the reported value, a dimensioned
 reliability verdict, and — where the evidence allows — a corrected mobility
 with full provenance.
 
+## Quickstart
+
+From the root of a fresh checkout, with Python 3.9 or newer:
+
+```shell
+python -m pip install .
+fetcheck assess examples/record_4pp.json -o result_4pp.json
+```
+
+The bundled synthetic example yields a `PASS` verdict and a Hofstein mobility
+of approximately 3.4 cm²/(V·s). Open `result_4pp.json` for the valid gate
+window, checks and assumptions behind that value.
+
+| Task | Command |
+|---|---|
+| Run the built-in self-check | `fetcheck check` |
+| Assess a two-probe example | `fetcheck assess examples/record_2p.json -o result_2p.json` |
+| Assess a batch | `fetcheck batch examples/demo_batch.csv -o results.csv` |
+
+## Mobility extraction workflow
+
+![Six-panel workflow from a synthetic transfer curve to two- and four-probe mobility](docs/figures/mobility_extraction_workflow.png)
+
+**Figure 1 | Two- and four-probe mobility from one synthetic gate sweep.**
+**a,b**, The same terminal current is shown on semilog and linear axes.
+The dashed tangent marks the local slope at V_G = +40 V.
+**c,d**, Eq. 1 converts the slope to apparent two-probe mobility at the
+marked gate voltage and across the sweep. Gate-dependent contact resistance
+and mobility affect the derivative.
+**e,f**, The same drain current and both internal probe voltages enter
+the Hofstein extraction (Eq. 8). Markers show every third valid sample
+and the highlighted value at +40 V.
+
+The synthetic device uses the Hall-bar geometry and voltage scale of
+Zhang et al. Fig. 2 and Fig. S2, with V_DS = −3 V and V_th = +94 V.
+The terminal current is about 3 µA at V_G = −40 V. Shading marks the
+near-turn-on range above +80 V, where the 4PP result is omitted.
+[SVG](docs/figures/mobility_extraction_workflow.svg) ·
+[PDF](docs/figures/mobility_extraction_workflow.pdf).
+
 ![Synthetic mobility demonstration](docs/figures/fig_mobility_distortion.png)
 
-*Synthetic demonstration device (true μ(V_G) and R_C(V_G) known by
-construction). (a) Contact resistance distorts the 2P derivative extraction
+*Supplementary synthetic comparison of short-channel 2P and Hall-bar 4PP
+geometries. The model specifies μ(V_G) and R_C(V_G) directly.
+(a) Contact resistance distorts the 2P derivative extraction
 in two directions — underestimation by the contact voltage drop, and a
 spurious near-threshold hump from ∂R_C/∂V_G; (b) the gated 4PP Hofstein
 inversion recovers the truth, and the reliability factor ranks 4PP
@@ -33,37 +75,39 @@ that generator is an implementation consistency test and does not establish
 general accuracy for real devices. The measured-data benchmark is
 [here](benchmarks/zhang2025/README.md).*
 
-| device geometry | contact-resistance sweep (animated) |
-|---|---|
-| ![2P vs 4PP device schematic](docs/figures/fig_device_schematic.svg) | ![apparent mobility degrading as contact resistance grows](docs/figures/anim_rc_sweep.gif) |
+![2P vs 4PP device schematic](docs/figures/fig_device_schematic.svg)
 
-*Left: why two probes see the contact resistance and four probes do not.
-Right: the same synthetic device as R_C·W is swept from 2 % to 200 % of its
-paper-like value — the apparent mobility peels away from the truth
-progressively. Regenerate with `examples/make_readme_schematic.py` and
-`examples/make_readme_anim.py`.*
+*The two current terminals span the contact and channel voltage drops.
+The two internal voltage probes measure the drop across a segment of the channel.*
 
-## Install and run
+## Regenerate the figures
 
-Python >=3.9, NumPy >=1.21. Matplotlib is optional.
+Run these commands from the repository root. The generators write PNG, SVG
+and PDF to `docs/figures/`. They run headlessly and use bundled synthetic inputs.
 
 ```shell
-python -m pip install .
-fetcheck check
-fetcheck assess examples/record_2p.json -o result_2p.json
-fetcheck assess examples/record_4pp.json -o result_4pp.json
-fetcheck batch examples/demo_batch.csv -o results.csv
+python -m pip install ".[plot]"
+python examples/make_mobility_workflow.py
+python examples/make_readme_fig.py
+python examples/make_readme_schematic.py
 ```
 
-These examples ship their inputs and run in a fresh checkout. All FET example
-curves are explicitly synthetic. JSON directory input is supported; malformed
-records produce an error report while other files continue. Exit status 1 means
-one or more invalid inputs; 2 means an invocation/input-location error.
+## Python API
 
 ```python
+import json
+from pathlib import Path
+
 from fetcheck import assess_record
+
+record = json.loads(Path("examples/record_4pp.json").read_text(encoding="utf-8"))
 report = assess_record(record)
+print(report["verdict"])
 ```
+
+The CLI also accepts a directory of JSON records. It reports malformed
+records and continues processing the directory. Exit status 1 indicates
+invalid records. Exit status 2 indicates an invocation or input-location error.
 
 ## Scientific scope
 

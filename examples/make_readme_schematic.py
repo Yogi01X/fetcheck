@@ -19,7 +19,9 @@ plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
     "font.size": 9,
-    "svg.fonttype": "path",
+    "svg.fonttype": "none",
+    "pdf.fonttype": 42,
+    "savefig.dpi": 600,
     "savefig.bbox": "tight",
 })
 
@@ -28,6 +30,14 @@ GATE, DIEL, CHAN, METAL, PROBE, RC = ("#5a5a5a", "#cfe3f0", "#4DBBD5",
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
+
+
+def save_svg(fig, path):
+    """Write an editable SVG with stable LF endings and no trailing spaces."""
+    fig.savefig(path)
+    cleaned = "\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n"
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(cleaned)
 
 fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6))
 fig.subplots_adjust(wspace=0.12, left=0.02, right=0.98, top=0.86, bottom=0.06)
@@ -44,7 +54,7 @@ def device(a, probes=False):
     a.text(5.0, 1.7, "dielectric", color="0.35", ha="center", va="center",
            fontsize=8.5)
     a.add_patch(Rectangle((0.4, 2.2), 9.2, 0.55, fc=CHAN, ec="none"))
-    a.text(5.0, 2.47, "semiconductor channel", color="w", ha="center",
+    a.text(5.0, 2.47, "channel", color="#173e4b", ha="center",
            va="center", fontsize=8.5)
     # source / drain
     a.add_patch(Rectangle((0.8, 2.2), 1.3, 1.3, fc=METAL, ec="0.55", lw=0.5))
@@ -56,8 +66,8 @@ def device(a, probes=False):
                               lw=0.5))
         a.add_patch(Rectangle((5.85, 2.2), 0.45, 1.05, fc=PROBE, ec="0.55",
                               lw=0.5))
-        a.text(3.92, 3.5, "P1", ha="center", fontsize=8.5)
-        a.text(6.08, 3.5, "P2", ha="center", fontsize=8.5)
+        a.text(3.92, 3.5, "P2", ha="center", fontsize=8.5)
+        a.text(6.08, 3.5, "P1", ha="center", fontsize=8.5)
 
 
 # ---------------- (a) two-probe ----------------
@@ -85,11 +95,13 @@ a.plot([3.92, 5.0], [3.25, 4.2], color="0.4", lw=0.8)
 a.plot([6.08, 5.0], [3.25, 4.2], color="0.4", lw=0.8)
 a.add_patch(Circle((5.0, 4.5), 0.38, fc="white", ec="0.25", lw=1.1))
 a.text(5.0, 4.5, "V", ha="center", va="center", fontsize=10)
-a.text(5.0, 5.35,
-       "probes sense the channel potential —\ncontact drops excluded",
-       ha="center", va="top", fontsize=8.5, color="#00A087")
+a.text(5.0, 5.27, "Voltage drop across the channel segment",
+       ha="center", va="center", fontsize=8.5, color="#007560")
 a.text(0.15, 5.9, "(b) gated four-point probe (4PP)", fontsize=10,
        weight="bold")
 
-fig.savefig(OUT / "fig_device_schematic.svg")
+save_svg(fig, OUT / "fig_device_schematic.svg")
+fig.savefig(OUT / "fig_device_schematic.pdf")
+fig.savefig(OUT / "fig_device_schematic.png", dpi=600)
+plt.close(fig)
 print("saved", OUT / "fig_device_schematic.svg")

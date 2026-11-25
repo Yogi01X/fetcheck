@@ -45,5 +45,13 @@ jobs:
         run: python -m pytest tests -q
       - name: Self-check
         run: fetcheck check
-      - name: JSON example
-        run: fetcheck assess examples/record_4pp.json -o example-report.json
+      - name: Quickstart examples
+        run: |
+          fetcheck assess examples/record_4pp.json -o example-4pp.json
+          fetcheck assess examples/record_2p.json -o example-2p.json
+          fetcheck batch examples/demo_batch.csv -o example-batch.csv
+      - name: Regenerate README figures
+        run: |
+          python examples/make_mobility_workflow.py
+          python examples/make_readme_fig.py
+          python examples/make_readme_schematic.py
