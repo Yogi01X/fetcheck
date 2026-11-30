@@ -40,7 +40,7 @@ The CLI is deterministic and runs locally. [Record example](examples/record_line
 - `reported`, `estimates[]` and `corrected` are separate; an unverified value is never promoted to `corrected`.
 - Canonical units: V, A, cm, F cm$^{-2}$ and cm$^2$ V$^{-1}$ s$^{-1}$; disabled missing-value coercion by default.
 
-Implemented from Zhang et al. 2025, [DOI](https://doi.org/10.1002/aelm.202400924), and Choi et al. 2018, [DOI](https://doi.org/10.1038/s41467-018-03034-x). Companion package: [hallcheck](https://github.com/Yogi01X/hallcheck).
+Implemented from Zhang et al. 2025, [DOI](https://doi.org/10.1002/aelm.202400924), and Choi et al. 2018, [DOI](https://doi.org/10.1038/nmat5035). Companion package: [hallcheck](https://github.com/Yogi01X/hallcheck).
 
 ## Device geometry and contact-resistance demonstration
 
