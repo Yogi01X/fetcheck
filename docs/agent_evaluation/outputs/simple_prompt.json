@@ -1,0 +1,48 @@
+[
+  {
+    "record_id": "ptype_lin",
+    "verdict": "CAUTION",
+    "corrected": {
+      "quantity": "mobility",
+      "value": 0.05901836168969881,
+      "unit": "cm2_Vs",
+      "eligible": true
+    },
+    "reason": "The deep-linear fit satisfies the 5% overdrive criterion and has R²=0.998, but the two-probe record has no contact-resistance check, so 0.0590 cm2/Vs is only an apparent mobility."
+  },
+  {
+    "record_id": "ptype_midbias",
+    "verdict": "UNRELIABLE",
+    "corrected": null,
+    "reason": "At |VDS|=5 V even the maximum 33.52 V overdrive gives |VDS|/|Vov|=14.9%, so the claimed <5% deep-linear window is empty and the linear extraction is invalid."
+  },
+  {
+    "record_id": "bittle2016_rubrene_saturated",
+    "verdict": "UNRELIABLE",
+    "corrected": null,
+    "reason": "The explicit GCA failure and gate-bias-dependent contact resistance invalidate the 6 cm2/Vs low-gate saturation fit, and the absent curves and channel width preclude a defensible correction."
+  },
+  {
+    "record_id": "guo2024_pbttt_fecl3_regionC",
+    "verdict": "UNRELIABLE",
+    "corrected": null,
+    "reason": "The >10-fold Hall-density anomaly and explicitly attributed semimetallic dual-channel compensation invalidate the Q1D single-band interpretation, while the order-of-magnitude RH cannot support a correction."
+  },
+  {
+    "record_id": "wang2018_ocvd_pedot_300C_faceon",
+    "verdict": "INSUFFICIENT DATA",
+    "corrected": null,
+    "reason": "No PEDOT unit-cell or site-density parameters are supplied, so Q1D band filling cannot be checked and no corrected carrier density is admissible."
+  },
+  {
+    "record_id": "kang2016_pbttt_f4tcnq_hall",
+    "verdict": "PASS",
+    "corrected": {
+      "quantity": "carrier_density",
+      "value": 8.66876260341773e20,
+      "unit": "cm^-3",
+      "eligible": true
+    },
+    "reason": "The supplied RH and conductivity consistently reproduce μH=1.8 cm2/Vs and yield nH=8.6688e20 cm^-3 under the applicable PBTTT Q1D single-band model."
+  }
+]

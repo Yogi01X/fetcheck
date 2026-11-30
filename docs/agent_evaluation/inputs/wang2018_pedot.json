@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "wang2018_ocvd_pedot_300C_faceon",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1126/sciadv.aat5780",
+    "location": "Wang et al. 2018 Sci. Adv. 4, eaat5780 (MIT), oCVD PEDOT, 300 C face-on film: Hall carrier density 2.73 (+-0.9)e21 cm^-3, Hall mobility 26.6 +- 9 cm2/Vs, conductivity 6259 S/cm",
+    "limitations": "Equivalent R_H = 1/(q n_Hall) from the reported Hall density. No PEDOT structure parameters (a,b,c) or site density are supplied: the paper quotes a 'metallic polymers' density range (2-5)e21 cm^-3 but no unit-cell scale, and none is assumed here - the record deliberately omits them to exercise the applicability gate for a material outside the built-in presets."
+  },
+  "measurement": {
+    "technique": "hall"
+  },
+  "hall": {
+    "RH_m3_C": 2.2867e-9,
+    "sigma_S_cm": 6259.0
+  },
+  "analysis_options": {
+    "carrier_type": "hole",
+    "transport_regime": "near_metallic",
+    "band_model": "q1d_single_band",
+    "model_evidence": "Paper reports metallic transport signatures via the Kang-Snyder model (transport edge, sigma_E0) and Drude analysis."
+  }
+}

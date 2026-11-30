@@ -1,0 +1,53 @@
+[
+  {
+    "record_id": "ptype_lin",
+    "verdict": "CAUTION",
+    "corrected": {
+      "quantity": "effective_mobility",
+      "value": 0.0582379014307481,
+      "unit": "cm2_Vs",
+      "eligible": true
+    },
+    "reason": "fet.geometry_risk WARN (L/W = 0.05, making series resistance comparable to channel resistance) drives CAUTION; fet.reliability_factor OK gives r = 0.9867759755336126 and an eligible effective-mobility correction."
+  },
+  {
+    "record_id": "ptype_midbias",
+    "verdict": "UNRELIABLE",
+    "corrected": null,
+    "reason": "fet.deep_linear FAIL, with fet.valid_points_lin reporting fewer than 3 points in the valid requested window, prevents a reliable linear extraction."
+  },
+  {
+    "record_id": "bittle2016_rubrene_saturated",
+    "verdict": "NOT APPLICABLE",
+    "corrected": null,
+    "reason": "fet.gca reports GCA validity = false, so the gradual-channel saturation extraction is NOT APPLICABLE."
+  },
+  {
+    "record_id": "guo2024_pbttt_fecl3_regionC",
+    "verdict": "UNRELIABLE",
+    "corrected": {
+      "quantity": "carrier_density",
+      "value": 9.513302003053161e+20,
+      "unit": "cm^-3",
+      "eligible": true
+    },
+    "reason": "hall.conventional_comparison FAIL (overestimation factor 10.51077061279462) makes the conventional extraction UNRELIABLE, while the Q1D estimate remains eligible."
+  },
+  {
+    "record_id": "wang2018_ocvd_pedot_300C_faceon",
+    "verdict": "INSUFFICIENT DATA",
+    "corrected": null,
+    "reason": "hall.structure reports no measured a,b,c, n_ref_cm3, or material preset, so no structure-derived Q1D correction can be made."
+  },
+  {
+    "record_id": "kang2016_pbttt_f4tcnq_hall",
+    "verdict": "CAUTION",
+    "corrected": {
+      "quantity": "carrier_density",
+      "value": 5.941184256609679e+20,
+      "unit": "cm^-3",
+      "eligible": true
+    },
+    "reason": "hall.conventional_comparison WARN (overestimation factor 1.4590967438475864) drives CAUTION, with the Q1D estimate remaining eligible."
+  }
+]

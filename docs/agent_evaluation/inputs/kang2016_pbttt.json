@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2.0",
+  "record_id": "kang2016_pbttt_f4tcnq_hall",
+  "source": {
+    "type": "reported_point",
+    "doi": "10.1038/nmat4634",
+    "location": "Kang et al. 2016 Nat. Mater. 15, 896, PBTTT/F4-TCNQ Hall bar at 300 K: Hall mobility 1.8 cm2 V-1 s-1, conductivity up to 250 S/cm (main text)",
+    "limitations": "Equivalent R_H = mu_H/sigma = 7.2e-3 cm3/C derived from the two reported numbers (conventional analysis implied)."
+  },
+  "measurement": {
+    "technique": "hall"
+  },
+  "hall": {
+    "RH_m3_C": 7.2e-9,
+    "sigma_S_cm": 250.0
+  },
+  "analysis_options": {
+    "material_preset": "PBTTT",
+    "carrier_type": "hole",
+    "transport_regime": "near_metallic",
+    "band_model": "q1d_single_band",
+    "model_evidence": "PBTTT/F4-TCNQ, ideal Hall signature at low temperature in the paper."
+  }
+}

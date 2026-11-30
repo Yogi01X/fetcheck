@@ -17,8 +17,8 @@ and [Choi et al. 2018](https://doi.org/10.1038/nmat5035) (the reliability
 factor).
 
 A reported mobility is only as good as the formula used to extract it. In
-perovskite and organic FETs almost every published value comes from two-probe
-transfer curves and textbook derivative formulas — formulas that fail in
+perovskite and organic FETs, many published values come from two-probe
+transfer curves and textbook derivative formulas — formulas that can fail in
 *opposite* directions when contact resistance is significant or the mobility
 depends on gate voltage. Zhang et al. (2025) mapped both failure modes on
 tin-perovskite devices: the short-channel 2P device gave a linear effective
@@ -27,6 +27,11 @@ the Hall bar on the same chip gave a low-field four-probe value of
 3.4 ± 0.2 cm² V⁻¹ s⁻¹. `fetcheck` takes a literature FET record and returns
 the reported value, a dimensioned reliability verdict, and — where the
 evidence allows — a corrected mobility with full provenance.
+
+**Designed for:** organic-electronics database curators, FET researchers,
+literature reviewers, and agent workflows that need deterministic audit tools.
+It is not an instrument-control or device-performance-prediction package.
+[Business value, solution, measured evidence, agent comparison, and attribution](docs/VALUE_AND_EVALUATION.md).
 
 ## Contents
 
@@ -38,6 +43,7 @@ evidence allows — a corrected mobility with full provenance.
 - [Scientific scope](#scientific-scope)
 - [Database contract and extensibility](#database-contract-and-extensibility)
 - [Validation and benchmark](#validation-and-benchmark)
+- [Value, evidence, and attribution](docs/VALUE_AND_EVALUATION.md)
 - [Regenerate the figures](#regenerate-the-figures)
 - [Migration from 0.1](#migration-from-01)
 - [License and citation](#license-and-citation)
@@ -192,6 +198,28 @@ An external trial on published FET mobility records (Bittle 2016, Zhu 2022,
 IIT-Flexterra 2021, Steffens 2025 — 14 records, 6 sources) is documented in
 [docs/LITERATURE_TRIAL.md](docs/LITERATURE_TRIAL.md) with a review
 [dashboard](docs/literature_trial/dashboard.html).
+
+### Agent-comparison pilot
+
+A single-run, six-record FET/Hall audit compared identical inputs under three
+conditions. A strict pass requires the correct verdict, corrected-field
+value/eligibility, and decisive rationale.
+
+| Condition | Strict records | Component score |
+|---|---:|---:|
+| Blank agent, no SKILL | 1/6 (16.7%) | 6/18 (33.3%) |
+| Two-sentence domain prompt | 2/6 (33.3%) | 11/18 (61.1%) |
+| Explicit OECheck SKILL calling the packages | 6/6 (100%) | 18/18 (100%) |
+
+The observed absolute strict-accuracy gains are +83.3 percentage points over
+the blank agent and +66.7 points over the simple prompt. These are pilot
+observations, not a statistically powered model ranking; no runtime or token
+saving is claimed. Inputs, raw outputs, scoring, and limitations are in
+[docs/agent_evaluation](docs/agent_evaluation/README.md). No numerical uplift
+is claimed against a GitHub “Top SKILL” because the targeted search found no
+public SKILL performing the same end-to-end reliability audit; adjacent projects
+and the innovation boundary are compared in
+[VALUE_AND_EVALUATION.md](docs/VALUE_AND_EVALUATION.md).
 
 ## Regenerate the figures
 

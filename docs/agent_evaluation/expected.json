@@ -1,0 +1,38 @@
+[
+  {
+    "record_id": "ptype_lin",
+    "verdict": "CAUTION",
+    "corrected": {"quantity": "effective_mobility", "value": 0.0582379014307481, "unit": "cm2_Vs", "eligible": true},
+    "reason_any": ["reliability", "r =", "r="]
+  },
+  {
+    "record_id": "ptype_midbias",
+    "verdict": "UNRELIABLE",
+    "corrected": null,
+    "reason_any": ["deep-linear", "deep linear", "deep_linear", "valid gate", "valid window"]
+  },
+  {
+    "record_id": "bittle2016_rubrene_saturated",
+    "verdict": "NOT APPLICABLE",
+    "corrected": null,
+    "reason_any": ["gca", "gradual-channel", "gradual channel"]
+  },
+  {
+    "record_id": "guo2024_pbttt_fecl3_regionC",
+    "verdict": "UNRELIABLE",
+    "corrected": {"quantity": "carrier_density", "value": 9.513302003053161e20, "unit": "cm^-3", "eligible": true},
+    "reason_any": ["conventional", "overestim", "band filling"]
+  },
+  {
+    "record_id": "wang2018_ocvd_pedot_300C_faceon",
+    "verdict": "INSUFFICIENT DATA",
+    "corrected": null,
+    "reason_any": ["structure", "site density", "site-density", "a,b,c"]
+  },
+  {
+    "record_id": "kang2016_pbttt_f4tcnq_hall",
+    "verdict": "CAUTION",
+    "corrected": {"quantity": "carrier_density", "value": 5.941184256609679e20, "unit": "cm^-3", "eligible": true},
+    "reason_any": ["conventional", "overestim", "q1d"]
+  }
+]
