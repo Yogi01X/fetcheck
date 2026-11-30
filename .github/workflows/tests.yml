@@ -43,6 +43,8 @@ jobs:
         env:
           OECHECK_TEST_INSTALLED: "1"
         run: python -m pytest tests -q
+      - name: Replay synthetic boundary evaluation
+        run: python evaluation/run_boundary_evaluation.py --check
       - name: Self-check
         run: fetcheck check
       - name: Quickstart examples

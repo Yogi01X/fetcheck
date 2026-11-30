@@ -46,7 +46,11 @@ The agent layer supplies orchestration and instructions; the numerical core and 
 
 Full records and reports: [external literature trial](LITERATURE_TRIAL.md) and [measured benchmark](../benchmarks/zhang2025/README.md).
 
-### 3.2 Agent comparison: actual single-run pilot
+### 3.2 Synthetic boundary implementation tests
+
+The [36-case deterministic boundary evaluation](../evaluation/run_boundary_evaluation.py) ([expected/actual scores](../evaluation/boundary_scores.json)) covers valid 2P/reliability numerics, deep-linear and mid-bias boundaries, GCA applicability, invalid/missing inputs and units, gated 4PP/probe/pinch-off behavior, and multi-estimate eligibility. It currently passes 36/36 with zero false acceptances, false refusals, or numerical regressions. Replay with `PYTHONPATH=src python evaluation/run_boundary_evaluation.py --check`. **These forward-generated synthetic cases are implementation tests, not independent scientific validation.**
+
+### 3.3 Agent comparison: actual single-run pilot
 
 Six identical records were assessed by a blank agent, a two-sentence domain prompt, and an explicitly loaded local OECheck skill calling the actual packages. Each record required the correct verdict, corrected-field decision/value, and decisive rationale.
 
@@ -60,7 +64,7 @@ The observed absolute strict-accuracy gains are **+83.3 percentage points over t
 
 These numbers are **one six-record run**, not a stable model-level uplift. No confidence interval, runtime gain, or token-cost gain is claimed. A confirmatory study needs at least five independent runs per arm and preregistered scoring.
 
-### 3.3 GitHub alternatives and innovation boundary
+### 3.4 GitHub alternatives and innovation boundary
 
 A targeted search did not identify a public SKILL performing the same end-to-end FET/Hall reliability audit. Therefore no numerical “Top SKILL uplift” is claimed. The closest projects address different parts of the workflow:
 

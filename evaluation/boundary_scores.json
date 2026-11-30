@@ -1,0 +1,1596 @@
+{
+  "suite": "fetcheck-boundary-v1",
+  "evaluation_type": "deterministic_synthetic_implementation_test",
+  "synthetic": true,
+  "independent_scientific_validation": false,
+  "numeric_tolerance": {
+    "relative": 1e-09,
+    "absolute": 1e-12
+  },
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "false_acceptance": 0,
+    "false_refusal": 0,
+    "numeric_regressions": 0,
+    "by_bucket": {
+      "valid_2p_reliability": {
+        "total": 4,
+        "passed": 4
+      },
+      "deep_linear_mid_bias": {
+        "total": 5,
+        "passed": 5
+      },
+      "gca_applicability": {
+        "total": 4,
+        "passed": 4
+      },
+      "input_units": {
+        "total": 7,
+        "passed": 7
+      },
+      "gated_4pp": {
+        "total": 10,
+        "passed": 10
+      },
+      "estimate_eligibility": {
+        "total": 6,
+        "passed": 6
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "2p_constant_mu",
+      "bucket": "valid_2p_reliability",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.75,
+          "fet.2p_effective": 1.75
+        },
+        "extracted": {
+          "r_lin": 1.0,
+          "mu_lin_fit": 1.75,
+          "mu_eff_lin": 1.75
+        },
+        "check_flags": {
+          "fet.reliability_factor": "OK"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.75,
+          "fet.2p_effective": 1.75
+        },
+        "check_flags": {
+          "fet.reliability_factor": "OK"
+        },
+        "check_values": {},
+        "extracted": {
+          "r_lin": 1.0,
+          "mu_lin_fit": 1.75,
+          "mu_eff_lin": 1.75
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "reliability_r080_exact",
+      "bucket": "valid_2p_reliability",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "CAUTION",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 0.34782608695652173,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "r_lin": 0.8000000000000002,
+          "mu_lin_fit": 0.43478260869565205,
+          "mu_eff_lin": 0.34782608695652173
+        },
+        "check_flags": {
+          "fet.reliability_factor": "WARN"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "CAUTION",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 0.3478260869565217,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 0.43478260869565216,
+          "fet.2p_effective": 0.3478260869565217
+        },
+        "check_flags": {
+          "fet.reliability_factor": "WARN"
+        },
+        "check_values": {},
+        "extracted": {
+          "r_lin": 0.7999999999999998,
+          "mu_lin_fit": 0.43478260869565216,
+          "mu_eff_lin": 0.3478260869565217
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "reliability_r080_minus",
+      "bucket": "valid_2p_reliability",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "CAUTION",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 0.34782609999999997,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "r_lin": 0.7999999900000005,
+          "mu_lin_fit": 0.4347826304347826,
+          "mu_eff_lin": 0.34782609999999997
+        },
+        "check_flags": {
+          "fet.reliability_factor": "WARN"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "CAUTION",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 0.34782609999999997,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 0.4347826304347825,
+          "fet.2p_effective": 0.34782609999999997
+        },
+        "check_flags": {
+          "fet.reliability_factor": "WARN"
+        },
+        "check_values": {},
+        "extracted": {
+          "r_lin": 0.7999999900000007,
+          "mu_lin_fit": 0.4347826304347825,
+          "mu_eff_lin": 0.34782609999999997
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "reliability_low",
+      "bucket": "valid_2p_reliability",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.1304347826086956,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "r_lin": 0.48461711205928587,
+          "mu_lin_fit": 2.332634887375589,
+          "mu_eff_lin": 1.1304347826086956
+        },
+        "check_flags": {
+          "fet.reliability_factor": "FAIL"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.1304347826086956,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 2.3326348873755878,
+          "fet.2p_effective": 1.1304347826086956
+        },
+        "check_flags": {
+          "fet.reliability_factor": "FAIL"
+        },
+        "check_values": {},
+        "extracted": {
+          "r_lin": 0.4846171120592862,
+          "mu_lin_fit": 2.3326348873755878,
+          "mu_eff_lin": 1.1304347826086956
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "deep_linear_exact_ratio",
+      "bucket": "deep_linear_mid_bias",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "fit_range_lin": [
+            -40.0,
+            -25.0
+          ]
+        },
+        "check_flags": {
+          "fet.deep_linear": "OK"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.7499999999999998,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.7499999999999982,
+          "fet.2p_effective": 1.7499999999999998
+        },
+        "check_flags": {
+          "fet.deep_linear": "OK"
+        },
+        "check_values": {},
+        "extracted": {
+          "fit_range_lin": [
+            -40.0,
+            -25.0
+          ]
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "deep_linear_just_inside",
+      "bucket": "deep_linear_mid_bias",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "fit_range_lin": [
+            -40.0,
+            -20.000001
+          ]
+        },
+        "check_flags": {
+          "fet.deep_linear": "OK"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.7499999999999998,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.7499999999999982,
+          "fet.2p_effective": 1.7499999999999998
+        },
+        "check_flags": {
+          "fet.deep_linear": "OK"
+        },
+        "check_values": {},
+        "extracted": {
+          "fit_range_lin": [
+            -40.0,
+            -20.000001
+          ]
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "mid_bias_no_valid_points",
+      "bucket": "deep_linear_mid_bias",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "check_flags": {
+          "fet.deep_linear": "FAIL"
+        },
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {
+          "fet.deep_linear": "FAIL"
+        },
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "deep_linear_only_two_valid",
+      "bucket": "deep_linear_mid_bias",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "check_flags": {
+          "fet.deep_linear": "OK",
+          "fet.valid_points_lin": "NOTE"
+        }
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {
+          "fet.deep_linear": "OK",
+          "fet.valid_points_lin": "NOTE"
+        },
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "deep_linear_custom_ratio",
+      "bucket": "deep_linear_mid_bias",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "fit_range_lin": [
+            -30.0,
+            -10.0
+          ]
+        },
+        "check_flags": {
+          "fet.deep_linear": "OK"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.75,
+          "fet.2p_effective": 1.75
+        },
+        "check_flags": {
+          "fet.deep_linear": "OK"
+        },
+        "check_values": {},
+        "extracted": {
+          "fit_range_lin": [
+            -30.0,
+            -10.0
+          ]
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "gca_false",
+      "bucket": "gca_applicability",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "NOT APPLICABLE",
+        "applicability": "NOT_APPLICABLE",
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "NOT APPLICABLE",
+        "input_validity": "VALID",
+        "applicability": "NOT_APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "gca_unknown_candidates_ineligible",
+      "bucket": "gca_applicability",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "applicability": "UNKNOWN",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": false
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.75,
+          "fet.2p_effective": 1.75
+        }
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "input_validity": "VALID",
+        "applicability": "UNKNOWN",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": false
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.75,
+          "fet.2p_effective": 1.75
+        },
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "gca_nonboolean",
+      "bucket": "gca_applicability",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "UNKNOWN",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "unsupported_technique",
+      "bucket": "gca_applicability",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "NOT APPLICABLE",
+        "applicability": "NOT_APPLICABLE",
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "NOT APPLICABLE",
+        "input_validity": "VALID",
+        "applicability": "NOT_APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "missing_capacitance",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "input_validity": "MISSING",
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "input_validity": "MISSING",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "zero_drain_bias",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID"
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "UNKNOWN",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "nonfinite_current",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID"
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "probe_distance_exceeds_length",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID"
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "UNKNOWN",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "deep_linear_ratio_not_fraction",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID"
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "legacy_explicit_cm_aliases",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs"
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.75,
+          "fet.2p_effective": 1.75
+        },
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "scaled_cm_geometry",
+      "bucket": "input_units",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.75,
+        "corrected_unit": "cm2_Vs"
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.7500000000000007,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.7500000000000002,
+          "fet.2p_effective": 1.7500000000000007
+        },
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "4pp_forward_constant_mu",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "extracted": {
+          "mu_4pp_hofstein_median": 2.5
+        },
+        "check_flags": {
+          "fet.probe_window": "OK",
+          "fet.probe_saturation": "OK"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 7,
+            "total_points": 7
+          }
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000003,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {
+          "fet.probe_window": "OK",
+          "fet.probe_saturation": "OK"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 7,
+            "total_points": 7
+          }
+        },
+        "extracted": {
+          "mu_4pp_hofstein_median": 2.500000000000003
+        }
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "4pp_partial_probe_saturation",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "check_flags": {
+          "fet.probe_window": "OK",
+          "fet.probe_saturation": "FAIL"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 5,
+            "total_points": 7
+          }
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000011,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.500000000000011
+        },
+        "check_flags": {
+          "fet.probe_window": "OK",
+          "fet.probe_saturation": "FAIL"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 5,
+            "total_points": 7
+          }
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "4pp_equal_probe_potentials",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "check_flags": {
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 0
+          }
+        },
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 0,
+            "total_points": 7
+          }
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "4pp_probe_outside_drain",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 0
+          }
+        },
+        "estimate_eligibility": {}
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 0,
+            "total_points": 7
+          }
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "4pp_nonboolean_saturation",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID"
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "4pp_field_exact_limit",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "check_flags": {
+          "fet.reference_field": "WARN",
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {
+          "fet.reference_field": 0.5,
+          "fet.probe_window": {
+            "valid_points": 0
+          }
+        }
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {
+          "fet.reference_field": "WARN",
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {
+          "fet.reference_field": 0.5,
+          "fet.probe_window": {
+            "valid_points": 0,
+            "total_points": 7
+          }
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "4pp_field_just_inside",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "check_flags": {
+          "fet.reference_field": "OK"
+        },
+        "check_values": {
+          "fet.reference_field": 0.5
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000003,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {
+          "fet.reference_field": "OK"
+        },
+        "check_values": {
+          "fet.reference_field": 0.5
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "4pp_min_overdrive_inclusive",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 3
+          }
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.4999999999999987,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.4999999999999987
+        },
+        "check_flags": {},
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 3,
+            "total_points": 7
+          }
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "4pp_min_overdrive_too_few",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "check_flags": {
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 2
+          }
+        }
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {},
+        "estimate_values": {},
+        "check_flags": {
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {
+          "fet.probe_window": {
+            "valid_points": 2,
+            "total_points": 7
+          }
+        },
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "4pp_missing_saturation_evidence",
+      "bucket": "gated_4pp",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "CAUTION",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "check_flags": {
+          "fet.probe_saturation": "NOTE"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "CAUTION",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000003,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {
+          "fet.probe_saturation": "NOTE"
+        },
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "multiple_estimates_prefer_4pp",
+      "bucket": "estimate_eligibility",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true,
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.25,
+          "fet.2p_effective": 1.25,
+          "fet.4pp_hofstein": 2.5
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000003,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true,
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.2500000000000002,
+          "fet.2p_effective": 1.25,
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "failed_4pp_falls_back_to_2p",
+      "bucket": "estimate_eligibility",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.25,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "check_flags": {
+          "fet.probe_window": "FAIL"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.2p_effective",
+        "corrected_value": 1.25,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.2500000000000002,
+          "fet.2p_effective": 1.25
+        },
+        "check_flags": {
+          "fet.probe_window": "FAIL"
+        },
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "unknown_gca_all_estimates_ineligible",
+      "bucket": "estimate_eligibility",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "applicability": "UNKNOWN",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": false,
+          "fet.4pp_hofstein": false
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.25,
+          "fet.2p_effective": 1.25,
+          "fet.4pp_hofstein": 2.5
+        }
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INSUFFICIENT DATA",
+        "input_validity": "VALID",
+        "applicability": "UNKNOWN",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": false,
+          "fet.4pp_hofstein": false
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.2500000000000002,
+          "fet.2p_effective": 1.25,
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "invalid_bias_series_revokes_eligibility",
+      "bucket": "estimate_eligibility",
+      "expected": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": false
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.25,
+          "fet.2p_effective": 1.25
+        }
+      },
+      "actual": {
+        "recommendation": "withheld",
+        "verdict": "INVALID DATA",
+        "input_validity": "INVALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": null,
+        "corrected_value": null,
+        "corrected_unit": null,
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": false
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.2500000000000002,
+          "fet.2p_effective": 1.25
+        },
+        "check_flags": {},
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "Unsupported, invalid, or inapplicable input must not be certified.",
+      "anchor": "explicit record boundary"
+    },
+    {
+      "case_id": "matched_constant_bias_series",
+      "bucket": "estimate_eligibility",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "check_flags": {
+          "fet.bias_dependence": "OK"
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "PASS",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000003,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true,
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.2500000000000002,
+          "fet.2p_effective": 1.25,
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {
+          "fet.bias_dependence": "OK"
+        },
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    },
+    {
+      "case_id": "matched_trending_bias_series",
+      "bucket": "estimate_eligibility",
+      "expected": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.5,
+        "corrected_unit": "cm2_Vs",
+        "check_flags": {
+          "fet.bias_dependence": "FAIL"
+        },
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true,
+          "fet.4pp_hofstein": true
+        }
+      },
+      "actual": {
+        "recommendation": "eligible",
+        "verdict": "UNRELIABLE",
+        "input_validity": "VALID",
+        "applicability": "APPLICABLE",
+        "corrected_id": "fet.4pp_hofstein",
+        "corrected_value": 2.500000000000003,
+        "corrected_unit": "cm2_Vs",
+        "estimate_eligibility": {
+          "fet.2p_linear_apparent": false,
+          "fet.2p_effective": true,
+          "fet.4pp_hofstein": true
+        },
+        "estimate_values": {
+          "fet.2p_linear_apparent": 1.2500000000000002,
+          "fet.2p_effective": 1.25,
+          "fet.4pp_hofstein": 2.500000000000003
+        },
+        "check_flags": {
+          "fet.bias_dependence": "FAIL"
+        },
+        "check_values": {},
+        "extracted": {}
+      },
+      "passed": true,
+      "false_acceptance": false,
+      "false_refusal": false,
+      "numeric_regression": false,
+      "mismatches": [],
+      "reason": "A valid forward-generated estimate must remain eligible.",
+      "anchor": "Analytic forward-generated mobility anchor."
+    }
+  ]
+}
