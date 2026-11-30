@@ -99,6 +99,7 @@ def finish(report):
             report["corrected"] = dict(selected)
     result = clean(report)
     json.dumps(result, allow_nan=False)
+    validate_report(result)
     return result
 
 def invalid(report, detail):

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add reproducible run-level records for the retrospective Agent pilot and a
+  separate protocol for future preregistered, repeated comparisons.
+- Enforce report-envelope validation whenever a report is finished.
+
 ## 0.2.1 — 2026-11-22 (coordinated release candidate)
 
 - Fix literature-trial dashboard record/report pairing across subdirectories.
