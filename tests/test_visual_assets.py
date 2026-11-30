@@ -19,6 +19,13 @@ def test_readme_animations_are_multi_frame():
         assert image.n_frames > 1
 
 
+def test_overview_flow_is_animated_and_wide():
+    with Image.open(FIGURES / "overview_flow.gif") as image:
+        assert image.n_frames == 4
+        assert image.width >= 1200
+        assert image.width > 2 * image.height
+
+
 def test_readme_workflow_is_static_and_high_resolution():
     with Image.open(FIGURES / "mobility_extraction_workflow.png") as image:
         assert image.n_frames == 1

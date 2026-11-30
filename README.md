@@ -5,6 +5,13 @@
 [![version 0.2.1](https://img.shields.io/badge/version-0.2.1-informational.svg)]()
 [![license MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+![How fetcheck turns a literature FET record into an auditable mobility report](docs/figures/overview_flow.gif)
+
+*How it works: read the record, check the physical evidence, re-extract mobility,
+and return a verdict with an eligible correction and provenance.*
+[Static SVG](docs/figures/overview_flow.svg) ·
+[PDF](docs/figures/overview_flow.pdf).
+
 **Two-probe apparent, reliability-adjusted effective, and gated four-probe
 mobility — re-extracted from a literature FET record, checked against the
 gradual-channel and bias conditions, and returned with a dimensioned verdict
@@ -230,6 +237,7 @@ inputs.
 ```shell
 python -m pip install ".[plot]"
 python examples/make_mobility_workflow.py
+python examples/make_overview_flow.py
 python examples/make_readme_schematic.py
 python examples/make_readme_anim.py
 ```
