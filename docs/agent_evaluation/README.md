@@ -2,6 +2,8 @@
 
 Date: 2026-11-30. This is a **single-run, six-record pilot**, not a statistically powered model evaluation. Its purpose is to test whether deterministic domain instructions change end-to-end audit behaviour on identical inputs.
 
+See [PROTOCOL.md](PROTOCOL.md) for the retrospective-pilot boundary, six task buckets, fixed conditions, metrics, repeat requirements, paired analyses, and run-record provenance.
+
 ## Arms
 
 All three arms received the same six input JSON files, output schema, allowed verdict vocabulary, and 5% numerical tolerance for eligible corrected values. The same agent deployment was used through independent subagent runs; the exact provider-side model identifier was not exposed.
