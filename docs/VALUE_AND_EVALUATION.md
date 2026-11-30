@@ -74,7 +74,7 @@ The engineering innovations relative to those adjacent functions are the explici
 
 ### Original engineering in this repository
 
-The OECheck record/report schema, verdict and eligibility logic, namespaced checks, CLI/batch interfaces, provenance handling, independent-data adapters, literature dashboard, figure assets, and integration workflow were implemented for this project by Yongyi Gao and OECheck contributors. The local OECheck skill working copy is an original orchestration layer around these packages. These engineering contributions do not claim ownership of the underlying physics.
+The OECheck record/report schema, verdict and eligibility logic, namespaced checks, CLI/batch interfaces, provenance handling, independent-data adapters, literature dashboard, figure assets, and integration workflow were implemented for this project by Yongyi Gao and OECheck contributors. The local OECheck skill working copy is an original orchestration layer around these packages. These engineering contributions do not claim ownership of the underlying physics. The opening overview's navy-gradient, dotted-field, rounded-card and line-icon visual language is adapted from the companion [Organic Thermoelectric Database](https://github.com/Yogi01X/organic-thermoelectric-database) project.
 
 ### Scientific framework used
 

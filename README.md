@@ -7,8 +7,7 @@
 
 ![How fetcheck turns a literature FET record into an auditable mobility report](docs/figures/overview_flow.gif)
 
-*How it works: read the record, check the physical evidence, re-extract mobility,
-and return a verdict with an eligible correction and provenance.*
+*Record → evidence checks → mobility extraction → auditable report.*
 [Static SVG](docs/figures/overview_flow.svg) ·
 [PDF](docs/figures/overview_flow.pdf).
 
