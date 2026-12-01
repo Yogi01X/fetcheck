@@ -164,6 +164,8 @@ trial [dashboard](literature_trial/dashboard.html) embeds it with a
 dedicated checkbox ("re-plotted curve matches the source figure") for every
 digitized record.
 
+The QA images adapt Figure 3 from Steffens et al., [*Flexible n-Channel Organic Transistors with Low Contact Resistance*](https://doi.org/10.1021/acsami.5c17364), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The adaptations crop the source panel and add calibration, marker overlays and a re-plotted curve.
+
 Before any extraction the script runs a **legend gate**: it reads the five
 legend swatches top to bottom and refuses to proceed unless they are
 black/red/blue/magenta/green — i.e. the green MeSTP series is the one being
