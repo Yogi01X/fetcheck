@@ -24,7 +24,9 @@ def test_boundary_evaluation_replays_committed_scores():
 
     results = module.evaluate()
     summary = results["summary"]
-    assert summary["total"] == summary["passed"] == 36
+    assert summary["total"] == summary["passed"] == 36, [
+        (row["case_id"], row["mismatches"]) for row in results["cases"] if not row["passed"]
+    ]
     assert summary["failed"] == 0
     assert summary["false_acceptance"] == 0
     assert summary["false_refusal"] == 0
