@@ -71,9 +71,12 @@ def r1_reliability_factor(r):
     if r is None or not np.isfinite(r):
         return dict(id="R1", flag="NOTE", value=None,
                     detail="reliability factor not computed")
-    flag = "OK" if r >= R_RELIABLE else ("WARN" if r >= 0.5 else "FAIL")
+    # A fit at the exact cutoff can land on either side across BLAS builds.
+    # Keep the measured value unchanged and send numerical ties to review.
+    margin = 32 * np.spacing(R_RELIABLE)
+    flag = "OK" if r > R_RELIABLE + margin else ("WARN" if r >= 0.5 else "FAIL")
     return dict(id="R1", flag=flag, value=float(r),
-                detail=f"r = {r:.2f} (threshold {R_RELIABLE}); "
+                detail=f"r = {r:.2f} (threshold {R_RELIABLE}, numerical ties require review); "
                        f"mu_eff = r * mu_fit")
 
 

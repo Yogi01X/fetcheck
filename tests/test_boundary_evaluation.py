@@ -36,3 +36,16 @@ def test_boundary_evaluation_replays_committed_scores():
         encoding="utf-8"))
     assert module.canonical(results) == module.canonical(committed)
     assert module.canonical(module.evaluate()) == module.canonical(results)
+
+
+def test_reliability_roundoff_does_not_change_admission():
+    import math
+    from fetcheck.diagnostics import R_RELIABLE, r1_reliability_factor
+
+    for value in (math.nextafter(R_RELIABLE, 0.0), R_RELIABLE,
+                  math.nextafter(R_RELIABLE, 1.0)):
+        check = r1_reliability_factor(value)
+        assert check["value"] == value
+        assert check["flag"] == "WARN"
+    assert r1_reliability_factor(R_RELIABLE + 1e-10)["flag"] == "OK"
+    assert r1_reliability_factor(R_RELIABLE - 1e-10)["flag"] == "WARN"
