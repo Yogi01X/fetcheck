@@ -11,6 +11,12 @@
 
 [Quick start](#quick-start) · [Scientific scope](#scientific-scope) · [Validation](#validation) · [Detailed value and evaluation](docs/VALUE_AND_EVALUATION.md)
 
+## Four-probe reliability check
+
+[Run the polarity controls](evaluation/run_recheck_20261216_fetcheck.py) · [Inspect the results](evaluation/recheck_20261216_fetcheck_after.json) · [Physical model](docs/FOUR_PROBE_MODEL.md)
+
+After installation, run `python evaluation/run_recheck_20261216_fetcheck.py`. In `4pp_sign_mix` the diagnostic quotient remains near 3.40 cm²/(V·s) while the recommendation is withheld. Inspect the blocking conditions before interpreting a derived mobility. The [literature summary](benchmarks/literature_results.json) provides case-level outcomes. Third-party source archives and local review bundles are excluded.
+
 ## How it works
 
 ![2P to 4PP workflow](docs/figures/mobility_extraction_workflow.png)

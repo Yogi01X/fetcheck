@@ -11,8 +11,11 @@ Units: geometry in cm, Ci in F/cm^2 -> mobility in cm^2/(V s),
 resistance-width products in ohm*cm.
 """
 
-from . import mobility, reliability, contact, diagnostics
+from . import (mobility, reliability, contact, diagnostics, transfer_quality,
+               probe_quality, reported, admission, fem_interface)
 from .record import assess_record
 
 __version__ = "0.2.1"
-__all__ = ["mobility", "reliability", "contact", "diagnostics", "assess_record"]
+__all__ = ["mobility", "reliability", "contact", "diagnostics",
+           "transfer_quality", "probe_quality", "reported", "admission", "fem_interface",
+           "assess_record"]

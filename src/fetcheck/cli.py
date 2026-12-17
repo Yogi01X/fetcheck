@@ -32,9 +32,14 @@ from ._report import number
 from . import __version__
 
 _FLOAT_FIELDS = ("L_cm", "W_cm", "Ci_F_cm2", "vds_V", "vth_V",
-                 "reported_mu", "temperature_K", "scan_rate_V_s")
+                 "reported_mu", "temperature_K", "scan_rate_V_s", "d4p_cm",
+                 "current_detection_limit_A", "current_noise_A", "current_resolution_A",
+                 "probe_voltage_resolution_V", "probe_voltage_noise_V",
+                 "threshold_uncertainty_V", "probe_spacing_uncertainty_cm")
 _VG_ALIASES = ("vg_V", "vg", "VG")
 _IDS_ALIASES = ("ids_A", "ids", "ids_2p_A")
+_VP1_ALIASES = ("vp1_V", "vp1", "VP1")
+_VP2_ALIASES = ("vp2_V", "vp2", "VP2")
 
 
 def _assess_file(path: Path, out_dir: Path) -> dict:
@@ -70,34 +75,60 @@ def _load_curve(path: Path):
         return None
     vg = [float(r[vg_col]) for r in rows]
     ids = [float(r[ids_col]) for r in rows]
-    return {"vg_V": vg, "ids_A": ids}
+    curve = {"vg_V": vg, "ids_A": ids}
+    vp1_col = next((c for c in _VP1_ALIASES if c in cols), None)
+    vp2_col = next((c for c in _VP2_ALIASES if c in cols), None)
+    if (vp1_col is None) != (vp2_col is None):
+        raise ValueError("curve CSV must contain both VP1 and VP2 for 4PP")
+    if vp1_col is not None:
+        curve["vp1_V"] = [float(r[vp1_col]) for r in rows]
+        curve["vp2_V"] = [float(r[vp2_col]) for r in rows]
+    if "probe_saturation" in cols:
+        curve["probe_saturation"] = [str(r["probe_saturation"]).strip().lower() == "true" for r in rows]
+    return curve
 
 
 def _record_from_row(row, base_dir: Path):
+    technique = (row.get("technique") or "fet_2p").strip().lower()
     record = {
         "record_id": row.get("label", "UNNAMED"),
+        "source": {"type": row.get("source_type") or "unspecified",
+                   "location": row.get("source_location") or "batch CSV"},
         "device": {"L_cm": _f(row, "L_cm"), "W_cm": _f(row, "W_cm"),
-                   "Ci_F_cm2": _f(row, "Ci_F_cm2")},
-        "measurement": {"technique": "fet_2p", "regime": row.get("regime") or None,
+                   "Ci_F_cm2": _f(row, "Ci_F_cm2"), "d4p_cm": _f(row, "d4p_cm")},
+        "measurement": {"technique": technique, "regime": row.get("regime") or None,
                         "vds_V": _f(row, "vds_V"),
                         "temperature_K": _f(row, "temperature_K"),
                         "scan_rate_V_s": _f(row, "scan_rate_V_s"),
                         "hysteresis_direction":
                             row.get("hysteresis_direction") or None},
-        "reported": {"mobility_cm2_Vs": _f(row, "reported_mu")},
+        "reported": {"mobility_cm2_Vs": _f(row, "reported_mu"),
+                     "method": row.get("reported_method") or None},
         "options": {"vth_V": _f(row, "vth_V"),
                     "gca_valid": {"true": True, "false": False}.get((row.get("gca_valid") or "").lower()),
                     "carrier_type": row.get("carrier_type") or None},
         "curves": {},
     }
+    for key in ("current_sign_convention", "voltage_sign_convention", "current_measurement_status",
+                "current_detection_limit_A", "current_noise_A", "current_resolution_A",
+                "probe_voltage_resolution_V", "probe_voltage_noise_V",
+                "threshold_uncertainty_V", "probe_spacing_uncertainty_cm"):
+        value = _f(row, key) if key in _FLOAT_FIELDS else row.get(key)
+        if value not in (None, ""):
+            record["options"][key] = value
+    if row.get("model_evidence"):
+        record["options"]["model_evidence"] = row["model_evidence"]
     if row.get("fit_min_V") and row.get("fit_max_V"):
-        record["options"]["fit_range_lin"] = [_f(row, "fit_min_V"), _f(row, "fit_max_V")]
+        fit_range = [_f(row, "fit_min_V"), _f(row, "fit_max_V")]
+        record["options"]["fit_range_4pp" if technique == "fet_4pp" else "fit_range_lin"] = fit_range
     curve_ref = row.get("curve_file")
     if curve_ref:
         curve = _load_curve(base_dir / curve_ref)
         if curve is not None:
             curve["vds_V"] = record["measurement"]["vds_V"]
-            record["curves"]["transfer_lin"] = curve
+            if technique == "fet_4pp" and not {"vp1_V", "vp2_V"} <= set(curve):
+                raise ValueError("fet_4pp batch rows require VP1 and VP2 curve columns")
+            record["curves"]["transfer_4pp" if technique == "fet_4pp" else "transfer_lin"] = curve
     return record
 
 
@@ -109,8 +140,13 @@ def _run_batch(input_path: Path, out_path: Path):
         return 2
     out_cols = ["label", "verdict", "n_fail", "n_warn",
                 "mu_lin_fit", "r_lin", "mu_eff_lin", "mu_sat_fit",
-                "mu_4pp_hofstein", "corrected_mu", "corrected_method",
-                "reported_mu", "flags"]
+                "mu_4pp_hofstein", "mu_4pp_diagnostic", "mu_4pp_recommended",
+                "computationally_calculable", "scientifically_recommendable",
+                "recommended_estimate_id", "corrected_mu", "corrected_method",
+                "reported_mu", "input_validity", "measurement_reliability",
+                "model_applicability", "extraction_validity",
+                "reported_value_consistency", "uncertainty_assessment",
+                "database_eligibility", "reported_extracted_ratio", "flags"]
     if out_path.resolve() == input_path.resolve():
         raise ValueError("output must not overwrite input CSV")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +156,10 @@ def _run_batch(input_path: Path, out_path: Path):
         writer.writeheader()
         for row in rows:
             known = _FLOAT_FIELDS + ("label", "regime", "hysteresis_direction", "curve_file",
-                                     "fit_min_V", "fit_max_V", "gca_valid", "carrier_type")
+                                     "fit_min_V", "fit_max_V", "gca_valid", "carrier_type",
+                                      "technique", "reported_method", "model_evidence", "source_type", "source_location",
+                                      "current_sign_convention", "voltage_sign_convention",
+                                      "current_measurement_status")
             aliases = {key.lower(): key for key in known}
             row = {aliases.get(key.strip().lower(), key): value for key, value in row.items() if key}
             try:
@@ -140,9 +179,24 @@ def _run_batch(input_path: Path, out_path: Path):
                 "mu_eff_lin": ext.get("mu_eff_lin"),
                 "mu_sat_fit": ext.get("mu_sat_fit"),
                 "mu_4pp_hofstein": ext.get("mu_4pp_hofstein_median"),
+                "mu_4pp_diagnostic": ext.get("mu_4pp_hofstein_median"),
+                "mu_4pp_recommended": (db.get("value") if db.get("estimate_id") == "fet.4pp_hofstein" else None),
+                "computationally_calculable": ext.get("computationally_calculable_4pp", bool(report["estimates"])),
+                "scientifically_recommendable": (ext.get("scientifically_recommendable_4pp", False)
+                                                 if "probe_quality" in ext else report["recommended_estimate_id"] is not None),
+                "recommended_estimate_id": report["recommended_estimate_id"],
                 "corrected_mu": db.get("value"),
                 "corrected_method": db.get("method"),
-                "reported_mu": (report.get("reported") or {}).get("mobility_cm2_Vs"),
+                "reported_mu": ((report.get("reported") or {}).get("mobility_cm2_Vs",
+                                (report.get("reported") or {}).get("value_cm2_Vs"))),
+                "input_validity": report.get("input_validity"),
+                "measurement_reliability": report.get("measurement_reliability"),
+                "model_applicability": report.get("model_applicability"),
+                "extraction_validity": report.get("extraction_validity"),
+                "reported_value_consistency": report.get("reported_value_consistency"),
+                "uncertainty_assessment": report.get("uncertainty_assessment"),
+                "database_eligibility": report.get("database_eligibility"),
+                "reported_extracted_ratio": (report.get("reported_value_assessment") or {}).get("ratio"),
                 "flags": "; ".join(f"{c['id']}:{c['flag']}"
                                    for c in report["checks"]),
             })

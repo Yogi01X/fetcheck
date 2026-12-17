@@ -39,6 +39,8 @@ def fpp():
     r["curves"] = {"transfer_4pp": {"vg_V": vg.tolist(), "ids_A": ids.tolist(),
                                    "vp1_V": p1.tolist(), "vp2_V": p2.tolist(),
                                    "probe_saturation": [False]*len(vg)}}
+    # The inherited 2P fixture reports 5.5; use the actual 4PP forward anchor.
+    r["reported"]["value_cm2_Vs"] = float(np.median(synth.mu_true(synth.VTH - vg)))
     return r
 
 def test_canonical_record_and_input_immutability():
@@ -160,6 +162,29 @@ def test_cli_record_id_cannot_escape_output(tmp_path):
     main(["assess",str(src),"-o",str(out)])
     assert (out/"input.report.json").exists()
     assert not (tmp_path/"outside.report.json").exists()
+
+def test_batch_csv_exports_independent_admission_dimensions(tmp_path):
+    r = sample()
+    curve = r["curves"]["transfer_linear"]
+    (tmp_path/"curve.csv").write_text(
+        "vg_V,ids_A\n" + "\n".join(f"{v},{i}" for v, i in zip(curve["vg_V"], curve["ids_A"])),
+        encoding="utf-8")
+    (tmp_path/"records.csv").write_text(
+        "label,L_cm,W_cm,Ci_F_cm2,vds_V,vth_V,reported_mu,regime,temperature_K,"
+        "scan_rate_V_s,hysteresis_direction,curve_file,fit_min_V,fit_max_V,gca_valid,carrier_type\n"
+        f"batch,{synth.L2},{synth.W2},{synth.CI},-3,{synth.VTH},5.5,linear,295,5,none,curve.csv,-40,0,true,hole\n",
+        encoding="utf-8")
+    output = tmp_path/"out.csv"
+    assert main(["batch", str(tmp_path/"records.csv"), "-o", str(output)]) == 0
+    import csv
+    row = next(csv.DictReader(output.open(encoding="utf-8")))
+    for key in ("input_validity", "measurement_reliability", "model_applicability",
+                "extraction_validity", "reported_value_consistency",
+                "uncertainty_assessment", "database_eligibility", "reported_extracted_ratio"):
+        assert key in row
+    assert row["database_eligibility"] in {
+        "ACCEPTED", "CONDITIONAL", "REVIEW_REQUIRED", "REJECTED", "INSUFFICIENT_EVIDENCE"}
+
 
 def test_schema_from_installed_package():
     from importlib.resources import files

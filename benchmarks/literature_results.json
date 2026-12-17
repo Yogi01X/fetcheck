@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "benchmarks/literature_cases/_work/build_benchmark.py",
+  "fetcheck_record_schema_version": "0.2.0",
+  "source_implementation_modified": false,
+  "completion_definition": "Distinct paper with genuine numerical experimental curve, source-cell or calibrated-pixel provenance, canonical record, actual assess_record report, independent finite mobility, sensitivity, and case report. PASS is not required.",
+  "completed_case_count": 10,
+  "unique_doi_count": 10,
+  "new_completed_numerical_result_count": 10,
+  "author_raw_case_count": 6,
+  "digitized_case_count": 4,
+  "excluded_preexisting_cases": [
+    "Zhang 2025",
+    "IIT-Flexterra",
+    "Steffens 2025",
+    "all docs/LITERATURE_TRIAL.md cases"
+  ],
+  "cases": [
+    {
+      "case_id": "zeng2023_orbital_hybridization",
+      "doi": "10.1038/s41467-023-36006-0",
+      "citation": "Zeng, J. et al. Ultralow contact resistance in organic transistors via orbital hybridization. Nature Communications 14, 324 (2023).",
+      "evidence_level": "author_raw",
+      "curve_points": 80,
+      "regime": "sat",
+      "vds_V": -3,
+      "reported_mobility_cm2_Vs": 18.01,
+      "extracted_mobility_cm2_Vs": 4.26412414621836,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "SI Table 2 best maximum effective mobility 18.01 cm2 V-1 s-1 for transferred Pt, VDD=-3 V and Vth=-0.09 V. It is a gate-dependent maximum, not a demonstrated fixed-window fit scalar.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "INSUFFICIENT_EVIDENCE",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "INSUFFICIENT_EVIDENCE",
+        "database_status": "INSUFFICIENT_EVIDENCE",
+        "discrepancy_flag": false,
+        "review_required": false,
+        "review_reasons": [],
+        "decision_reasons": [
+          "Fundamental input, applicability or eligible-estimate evidence is insufficient."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.geometry_risk",
+            "WARN: fet.local_transconductance_sat",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_sat",
+            "Required evidence missing: fet.sweep_rate_sat",
+            "Required evidence missing: fet.leakage_sat",
+            "Required evidence missing: fet.current_resolution_sat",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.geometry_risk",
+            "Extraction warning: fet.local_transconductance_sat",
+            "Extraction evidence incomplete: fet.reporting",
+            "No recommended_estimate_id is present."
+          ],
+          "reported_value_consistency": [
+            "No independently extracted estimate matches reliability-adjusted effective mobility."
+          ],
+          "uncertainty_assessment": [
+            "No eligible selected estimate has assessable precision."
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/zeng2023_orbital_hybridization/zeng2023_orbital_hybridization_experimental.record.json",
+      "report": "benchmarks/literature_cases/zeng2023_orbital_hybridization/zeng2023_orbital_hybridization_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/zeng2023_orbital_hybridization/REPORT.md",
+      "provenance": "benchmarks/literature_cases/zeng2023_orbital_hybridization/raw_selected/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/zeng2023_orbital_hybridization/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "han2023_wafer_scale_otft",
+      "doi": "10.1038/s41467-023-42443-8",
+      "citation": "Han, L. et al. Wafer-scale organic-on-III-V monolithic heterogeneous integration for active-matrix micro-LED displays. Nature Communications 14, 6985 (2023).",
+      "evidence_level": "author_raw",
+      "curve_points": 121,
+      "regime": "lin",
+      "vds_V": -0.2,
+      "reported_mobility_cm2_Vs": 2.6,
+      "extracted_mobility_cm2_Vs": 2.5123096945607655,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "Main text apparent mobility 2.6 cm2 V-1 s-1 for this short-channel Corbino device; Methods define a gate-dependent linear transconductance extraction, not necessarily the fixed-window fit used here.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "CAUTION",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "REVIEW_REQUIRED",
+        "database_status": "REVIEW_REQUIRED",
+        "discrepancy_flag": false,
+        "review_required": true,
+        "review_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "decision_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.geometry_risk",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_lin",
+            "Required evidence missing: fet.sweep_rate_lin",
+            "Required evidence missing: fet.leakage_lin",
+            "Required evidence missing: fet.current_resolution_lin",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.geometry_risk",
+            "Extraction evidence incomplete: fet.reporting"
+          ],
+          "reported_value_consistency": [
+            "Required condition evidence is missing on one side: temperature_K, drain_V, gate_V."
+          ],
+          "uncertainty_assessment": [
+            "Precision/resolution evidence incomplete: fet.current_resolution_lin"
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/han2023_wafer_scale_otft/han2023_wafer_scale_otft_experimental.record.json",
+      "report": "benchmarks/literature_cases/han2023_wafer_scale_otft/han2023_wafer_scale_otft_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/han2023_wafer_scale_otft/REPORT.md",
+      "provenance": "benchmarks/literature_cases/han2023_wafer_scale_otft/raw_selected/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/han2023_wafer_scale_otft/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "lee2026_light_driven",
+      "doi": "10.1038/s41467-026-74238-y",
+      "citation": "Lee, C. et al. A light-driven multi-state heterojunction transistor for optoelectronic ternary logic circuits. Nature Communications 17, 7736 (2026).",
+      "evidence_level": "author_raw",
+      "curve_points": 71,
+      "regime": "sat",
+      "vds_V": -4,
+      "reported_mobility_cm2_Vs": 5.82518,
+      "extracted_mobility_cm2_Vs": 4.381360399976232,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "Numeric scalar is the maximum of the author-supplied C10-DNTT mobility profile in Fig. S1 columns G/H; it is a gate-dependent derivative maximum, not the fixed-window fit compared here.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "INSUFFICIENT_EVIDENCE",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "INSUFFICIENT_EVIDENCE",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "INSUFFICIENT_EVIDENCE",
+        "database_status": "INSUFFICIENT_EVIDENCE",
+        "discrepancy_flag": false,
+        "review_required": false,
+        "review_reasons": [],
+        "decision_reasons": [
+          "Fundamental input, applicability or eligible-estimate evidence is insufficient."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_sat",
+            "Required evidence missing: fet.sweep_rate_sat",
+            "Required evidence missing: fet.leakage_sat",
+            "Required evidence missing: fet.current_resolution_sat",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction evidence incomplete: fet.reporting",
+            "No recommended_estimate_id is present."
+          ],
+          "reported_value_consistency": [
+            "Required condition evidence is missing on one side: temperature_K, drain_V, gate_V."
+          ],
+          "uncertainty_assessment": [
+            "No eligible selected estimate has assessable precision."
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/lee2026_light_driven/lee2026_light_driven_experimental.record.json",
+      "report": "benchmarks/literature_cases/lee2026_light_driven/lee2026_light_driven_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/lee2026_light_driven/REPORT.md",
+      "provenance": "benchmarks/literature_cases/lee2026_light_driven/raw_selected/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/lee2026_light_driven/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "yue2025_cd_contacts",
+      "doi": "10.1038/s41467-025-59174-7",
+      "citation": "Yue, M. et al. 2D Cd metal contacts via low-temperature van der Waals epitaxy towards high-performance 2D transistors. Nature Communications 16, 4018 (2025).",
+      "evidence_level": "author_raw",
+      "curve_points": 203,
+      "regime": "lin",
+      "vds_V": 1,
+      "reported_mobility_cm2_Vs": 90,
+      "extracted_mobility_cm2_Vs": 38.01725614432193,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "Article average approximately 90 cm2 V-1 s-1 across 85 Cd-contact devices (maximum 160). It is not the scalar for workbook device No. 1.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "CAUTION",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "REVIEW_REQUIRED",
+        "database_status": "REVIEW_REQUIRED",
+        "discrepancy_flag": false,
+        "review_required": true,
+        "review_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "decision_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.geometry_risk",
+            "WARN: fet.local_transconductance_lin",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_lin",
+            "Required evidence missing: fet.sweep_rate_lin",
+            "Required evidence missing: fet.leakage_lin",
+            "Required evidence missing: fet.current_resolution_lin",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.geometry_risk",
+            "Extraction warning: fet.local_transconductance_lin",
+            "Extraction evidence incomplete: fet.reporting"
+          ],
+          "reported_value_consistency": [
+            "Required condition evidence is missing on one side: temperature_K, drain_V, gate_V."
+          ],
+          "uncertainty_assessment": [
+            "Precision/resolution evidence incomplete: fet.current_resolution_lin"
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/yue2025_cd_contacts/yue2025_cd_contacts_experimental.record.json",
+      "report": "benchmarks/literature_cases/yue2025_cd_contacts/yue2025_cd_contacts_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/yue2025_cd_contacts/REPORT.md",
+      "provenance": "benchmarks/literature_cases/yue2025_cd_contacts/raw_selected/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/yue2025_cd_contacts/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "zhu2025_mote2_te_contacts",
+      "doi": "10.1038/s41467-025-67948-2",
+      "citation": "Zhu, Y. et al. Metallic tellurium for p-type contacts of two-dimensional MoTe2 field-effect transistors. Nature Communications 17, 1180 (2026).",
+      "evidence_level": "author_raw",
+      "curve_points": 101,
+      "regime": "lin",
+      "vds_V": -1,
+      "reported_mobility_cm2_Vs": null,
+      "extracted_mobility_cm2_Vs": 12.448580166084236,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_APPLICABLE",
+      "null_ratio_reason": "The article gives the linear-regime transconductance equation but no author mobility scalar for Fig. 4a.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "CAUTION",
+        "reported_value_consistency": "NOT_APPLICABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "REVIEW_REQUIRED",
+        "database_status": "REVIEW_REQUIRED",
+        "discrepancy_flag": false,
+        "review_required": true,
+        "review_reasons": [
+          "Precision/uncertainty evidence is INCOMPLETE."
+        ],
+        "decision_reasons": [
+          "Precision/uncertainty evidence is INCOMPLETE."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.geometry_risk",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_lin",
+            "Required evidence missing: fet.sweep_rate_lin",
+            "Required evidence missing: fet.leakage_lin",
+            "Required evidence missing: fet.current_resolution_lin",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.geometry_risk",
+            "Extraction evidence incomplete: fet.reporting"
+          ],
+          "reported_value_consistency": [
+            "No author-reported mobility was supplied."
+          ],
+          "uncertainty_assessment": [
+            "Precision/resolution evidence incomplete: fet.current_resolution_lin"
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/zhu2025_mote2_te_contacts/zhu2025_mote2_te_contacts_experimental.record.json",
+      "report": "benchmarks/literature_cases/zhu2025_mote2_te_contacts/zhu2025_mote2_te_contacts_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/zhu2025_mote2_te_contacts/REPORT.md",
+      "provenance": "benchmarks/literature_cases/zhu2025_mote2_te_contacts/raw_selected/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/zhu2025_mote2_te_contacts/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "weng2026_monolithic_3d",
+      "doi": "10.1038/s41467-026-75242-y",
+      "citation": "Weng, T.-T. et al. Reversibly Stacked Monolithic 3D Integrated Circuits. Nature Communications 17, 8478 (2026).",
+      "evidence_level": "author_raw",
+      "curve_points": 121,
+      "regime": "lin",
+      "vds_V": 1,
+      "reported_mobility_cm2_Vs": 15.5,
+      "extracted_mobility_cm2_Vs": 1.0257563696478909,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "SI dielectric-comparison text gives In2O3/HfO2 mobility 15.5 cm2 V-1 s-1. It is not asserted to be the identical S3 sweep/device instance.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "CAUTION",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "REVIEW_REQUIRED",
+        "database_status": "REVIEW_REQUIRED",
+        "discrepancy_flag": false,
+        "review_required": true,
+        "review_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "decision_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.local_transconductance_lin",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_lin",
+            "Required evidence missing: fet.sweep_rate_lin",
+            "Required evidence missing: fet.leakage_lin",
+            "Required evidence missing: fet.current_resolution_lin",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.local_transconductance_lin",
+            "Extraction evidence incomplete: fet.reporting"
+          ],
+          "reported_value_consistency": [
+            "Required condition evidence is missing on one side: temperature_K, drain_V, gate_V."
+          ],
+          "uncertainty_assessment": [
+            "Precision/resolution evidence incomplete: fet.current_resolution_lin"
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/weng2026_monolithic_3d/weng2026_monolithic_3d_experimental.record.json",
+      "report": "benchmarks/literature_cases/weng2026_monolithic_3d/weng2026_monolithic_3d_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/weng2026_monolithic_3d/REPORT.md",
+      "provenance": "benchmarks/literature_cases/weng2026_monolithic_3d/raw_selected/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/weng2026_monolithic_3d/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "bilgaiyan2021_ideal_short_channel",
+      "doi": "10.1038/s41598-021-91239-7",
+      "citation": "Bilgaiyan, A. et al. Flexible, high mobility short-channel organic thin film transistors and logic circuits based on 4H-21DNTT. Scientific Reports 11, 11710 (2021).",
+      "evidence_level": "calibrated_digitization",
+      "curve_points": 124,
+      "regime": "sat",
+      "vds_V": -20,
+      "reported_mobility_cm2_Vs": 13.0,
+      "extracted_mobility_cm2_Vs": 14.83400081248202,
+      "reported_to_extracted_ratio": 0.8763650591862712,
+      "comparison_status": "PASS",
+      "null_ratio_reason": null,
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "INSUFFICIENT_EVIDENCE",
+        "reported_value_consistency": "CONSISTENT",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "INSUFFICIENT_EVIDENCE",
+        "database_status": "INSUFFICIENT_EVIDENCE",
+        "discrepancy_flag": false,
+        "review_required": false,
+        "review_reasons": [],
+        "decision_reasons": [
+          "Fundamental input, applicability or eligible-estimate evidence is insufficient."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.geometry_risk",
+            "WARN: fet.local_transconductance_sat",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_sat",
+            "Required evidence missing: fet.sweep_rate_sat",
+            "Required evidence missing: fet.leakage_sat",
+            "Required evidence missing: fet.current_resolution_sat",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.geometry_risk",
+            "Extraction warning: fet.local_transconductance_sat",
+            "Extraction evidence incomplete: fet.reporting",
+            "No recommended_estimate_id is present."
+          ],
+          "reported_value_consistency": [
+            "Physical definition and method match: 2P saturation apparent mobility.",
+            "The explicit comparable_estimate_id supplies the condition-comparability assertion; unlisted conditions were not independently checked: temperature_K, drain_V, gate_V.",
+            "One or both one-standard uncertainties are missing; missing precision is not treated as zero."
+          ],
+          "uncertainty_assessment": [
+            "No eligible selected estimate has assessable precision."
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/bilgaiyan2021_ideal_short_channel/bilgaiyan2021_ideal_short_channel_experimental.record.json",
+      "report": "benchmarks/literature_cases/bilgaiyan2021_ideal_short_channel/bilgaiyan2021_ideal_short_channel_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/bilgaiyan2021_ideal_short_channel/REPORT.md",
+      "provenance": "benchmarks/literature_cases/bilgaiyan2021_ideal_short_channel/digitized/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/bilgaiyan2021_ideal_short_channel/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "choi2018_four_probe_shunting",
+      "doi": "10.1002/adfm.201707105",
+      "citation": "Choi, H. H. et al. Accurate Extraction of Charge Carrier Mobility in 4-Probe Field-Effect Transistors. Advanced Functional Materials 28, 1707105 (2018).",
+      "evidence_level": "calibrated_digitization",
+      "curve_points": 80,
+      "regime": "4pp",
+      "vds_V": -5,
+      "reported_mobility_cm2_Vs": 2.3,
+      "extracted_mobility_cm2_Vs": 2.5161416771000096,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "Text mu_4p-corr=2.3 cm2 V-1 s-1 after correction for longitudinal channel shunting. The selected V12 trace is conventional uncorrected 4PP.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "INSUFFICIENT_EVIDENCE",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "CAUTION",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "REVIEW_REQUIRED",
+        "database_status": "REVIEW_REQUIRED",
+        "discrepancy_flag": false,
+        "review_required": true,
+        "review_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "decision_reasons": [
+          "A reported value lacks an evaluable method, physical definition or comparable conditions."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.bias_dependence",
+            "Required evidence missing: fet.4pp_current_measurement_evidence",
+            "Required evidence missing: fet.4pp_probe_loading",
+            "Required evidence missing: fet.probe_saturation"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction evidence incomplete: fet.reporting",
+            "Extraction evidence incomplete: fet.probe_saturation"
+          ],
+          "reported_value_consistency": [
+            "Required condition evidence is missing on one side: temperature_K, drain_V, gate_V."
+          ],
+          "uncertainty_assessment": [
+            "The selected independent estimate lacks a valid one-standard uncertainty.",
+            "Precision/resolution evidence incomplete: fet.4pp_probe_delta_snr",
+            "Precision/resolution evidence incomplete: fet.4pp_current_snr",
+            "Precision/resolution evidence incomplete: fet.4pp_uncertainty_precision"
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/choi2018_four_probe_shunting/choi2018_four_probe_shunting_experimental.record.json",
+      "report": "benchmarks/literature_cases/choi2018_four_probe_shunting/choi2018_four_probe_shunting_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/choi2018_four_probe_shunting/REPORT.md",
+      "provenance": "benchmarks/literature_cases/choi2018_four_probe_shunting/digitized/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/choi2018_four_probe_shunting/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "losi2024_downscaled_contact_limited",
+      "doi": "10.1002/smtd.202400546",
+      "citation": "Losi, G. et al. Downscaling of Organic Field-Effect Transistors based on High-Mobility Semiconducting Blends for High-Frequency Operation. Small Methods 8, 2400546 (2024).",
+      "evidence_level": "calibrated_digitization",
+      "curve_points": 79,
+      "regime": "sat",
+      "vds_V": -10,
+      "reported_mobility_cm2_Vs": 3.5,
+      "extracted_mobility_cm2_Vs": 2.8127272152978153,
+      "reported_to_extracted_ratio": null,
+      "comparison_status": "NOT_EVALUABLE",
+      "null_ratio_reason": "Main text average saturation apparent mobility 3.5 +/-0.3 cm2 V-1 s-1 for the same ten 2.5 microm devices whose average curve is Fig. 5a. The mean of device scalars is not identical to one fit of the average curve.",
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "CAUTION",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "INSUFFICIENT_EVIDENCE",
+        "reported_value_consistency": "NOT_EVALUABLE",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "INSUFFICIENT_EVIDENCE",
+        "database_status": "INSUFFICIENT_EVIDENCE",
+        "discrepancy_flag": false,
+        "review_required": false,
+        "review_reasons": [],
+        "decision_reasons": [
+          "Fundamental input, applicability or eligible-estimate evidence is insufficient."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "WARN: fet.geometry_risk",
+            "WARN: fet.local_transconductance_sat",
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_sat",
+            "Required evidence missing: fet.sweep_rate_sat",
+            "Required evidence missing: fet.leakage_sat",
+            "Required evidence missing: fet.current_resolution_sat",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction warning: fet.geometry_risk",
+            "Extraction warning: fet.local_transconductance_sat",
+            "Extraction evidence incomplete: fet.reporting",
+            "No recommended_estimate_id is present."
+          ],
+          "reported_value_consistency": [
+            "Required condition evidence is missing on one side: temperature_K, drain_V, gate_V."
+          ],
+          "uncertainty_assessment": [
+            "No eligible selected estimate has assessable precision."
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/losi2024_downscaled_contact_limited/losi2024_downscaled_contact_limited_experimental.record.json",
+      "report": "benchmarks/literature_cases/losi2024_downscaled_contact_limited/losi2024_downscaled_contact_limited_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/losi2024_downscaled_contact_limited/REPORT.md",
+      "provenance": "benchmarks/literature_cases/losi2024_downscaled_contact_limited/digitized/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/losi2024_downscaled_contact_limited/analysis_details.json",
+      "new_distinct_paper": true
+    },
+    {
+      "case_id": "liu2015_high_mobility_emissive",
+      "doi": "10.1038/ncomms10032",
+      "citation": "Liu, J. et al. High mobility emissive organic semiconductor. Nature Communications 6, 10032 (2015).",
+      "evidence_level": "calibrated_digitization",
+      "curve_points": 88,
+      "regime": "sat",
+      "vds_V": -60,
+      "reported_mobility_cm2_Vs": 30.0,
+      "extracted_mobility_cm2_Vs": 33.73287733416829,
+      "reported_to_extracted_ratio": 0.8893400851285451,
+      "comparison_status": "PASS",
+      "null_ratio_reason": null,
+      "verdict": "CAUTION",
+      "admission": {
+        "measurement_reliability": "INSUFFICIENT_EVIDENCE",
+        "model_applicability": "APPLICABLE",
+        "extraction_validity": "INSUFFICIENT_EVIDENCE",
+        "reported_value_consistency": "CONSISTENT",
+        "uncertainty_assessment": "INCOMPLETE",
+        "database_eligibility": "INSUFFICIENT_EVIDENCE",
+        "database_status": "INSUFFICIENT_EVIDENCE",
+        "discrepancy_flag": false,
+        "review_required": false,
+        "review_reasons": [],
+        "decision_reasons": [
+          "Fundamental input, applicability or eligible-estimate evidence is insufficient."
+        ],
+        "dimension_reasons": {
+          "measurement_reliability": [
+            "Required evidence missing: fet.reporting",
+            "Required evidence missing: fet.hysteresis_sat",
+            "Required evidence missing: fet.sweep_rate_sat",
+            "Required evidence missing: fet.leakage_sat",
+            "Required evidence missing: fet.current_resolution_sat",
+            "Required evidence missing: fet.bias_dependence"
+          ],
+          "model_applicability": [
+            "Existing applicability is APPLICABLE and no model gate failed."
+          ],
+          "extraction_validity": [
+            "Extraction evidence incomplete: fet.reporting",
+            "No recommended_estimate_id is present."
+          ],
+          "reported_value_consistency": [
+            "Physical definition and method match: 2P saturation apparent mobility.",
+            "The explicit comparable_estimate_id supplies the condition-comparability assertion; unlisted conditions were not independently checked: temperature_K, drain_V, gate_V.",
+            "One or both one-standard uncertainties are missing; missing precision is not treated as zero."
+          ],
+          "uncertainty_assessment": [
+            "No eligible selected estimate has assessable precision."
+          ],
+          "database_eligibility": []
+        },
+        "source_verdict": "CAUTION",
+        "rule_version": "1.0.0",
+        "policy": {
+          "caution_status": "CONDITIONAL",
+          "discrepancy_status": "CONDITIONAL",
+          "missing_uncertainty_status": "REVIEW_REQUIRED",
+          "missing_comparability_status": "REVIEW_REQUIRED",
+          "require_uncertainty": true,
+          "critical_check_tokens": [
+            "extraction",
+            "polarity",
+            "probe",
+            "deep_linear",
+            "valid_points",
+            "fit_validity",
+            "curve_identity",
+            "technique_identity",
+            "current_trend",
+            "monotonicity",
+            "oscillation",
+            "residual"
+          ]
+        }
+      },
+      "record": "benchmarks/literature_cases/liu2015_high_mobility_emissive/liu2015_high_mobility_emissive_experimental.record.json",
+      "report": "benchmarks/literature_cases/liu2015_high_mobility_emissive/liu2015_high_mobility_emissive_experimental.report.json",
+      "case_report": "benchmarks/literature_cases/liu2015_high_mobility_emissive/REPORT.md",
+      "provenance": "benchmarks/literature_cases/liu2015_high_mobility_emissive/digitized/extraction_metadata.json",
+      "sensitivity": "benchmarks/literature_cases/liu2015_high_mobility_emissive/analysis_details.json",
+      "new_distinct_paper": true
+    }
+  ]
+}

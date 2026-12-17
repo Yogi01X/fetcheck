@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fetcheck.invalid/schemas/fem_request.schema.json",
+  "title": "FETCheck solver-independent future FEM request",
+  "description": "Input validation only. This schema does not describe a solver result, a correction factor, or evidence of mesh convergence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "units",
+    "channel",
+    "electrodes",
+    "probes",
+    "conductivity_anisotropy",
+    "gate",
+    "bias"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "length",
+        "potential",
+        "gate_capacitance",
+        "conductivity",
+        "resistance",
+        "specific_contact_resistance"
+      ],
+      "properties": {
+        "length": {"const": "cm"},
+        "potential": {"const": "V"},
+        "gate_capacitance": {"const": "F_cm^-2"},
+        "conductivity": {"const": "S_cm^-1"},
+        "resistance": {"const": "ohm"},
+        "specific_contact_resistance": {"const": "ohm_cm2"}
+      }
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length_cm", "width_cm", "thickness_cm"],
+      "properties": {
+        "length_cm": {"$ref": "#/$defs/positive"},
+        "width_cm": {"$ref": "#/$defs/positive"},
+        "thickness_cm": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "electrodes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "drain"],
+      "properties": {
+        "source": {"$ref": "#/$defs/electrode"},
+        "drain": {"$ref": "#/$defs/electrode"}
+      }
+    },
+    "probes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vp1", "vp2", "separation_cm"],
+      "properties": {
+        "vp1": {"$ref": "#/$defs/probe"},
+        "vp2": {"$ref": "#/$defs/probe"},
+        "separation_cm": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "conductivity_anisotropy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in_plane_S_cm", "out_of_plane_S_cm"],
+      "properties": {
+        "in_plane_S_cm": {"$ref": "#/$defs/positive"},
+        "out_of_plane_S_cm": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capacitance_F_cm2", "threshold_V"],
+      "properties": {
+        "capacitance_F_cm2": {"$ref": "#/$defs/positive"},
+        "threshold_V": {"type": "number"}
+      }
+    },
+    "bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_V", "drain_V", "gate_V"],
+      "properties": {
+        "source_V": {"type": "number"},
+        "drain_V": {"type": "number"},
+        "gate_V": {"type": "number"}
+      }
+    },
+    "contacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "source_resistance_ohm": {"$ref": "#/$defs/nonnegative"},
+        "drain_resistance_ohm": {"$ref": "#/$defs/nonnegative"},
+        "source_specific_resistance_ohm_cm2": {"$ref": "#/$defs/nonnegative"},
+        "drain_specific_resistance_ohm_cm2": {"$ref": "#/$defs/nonnegative"}
+      }
+    }
+  },
+  "$defs": {
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "nonnegative": {
+      "type": "number",
+      "minimum": 0
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"}
+      }
+    },
+    "electrode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position_cm", "size_cm"],
+      "properties": {
+        "position_cm": {"$ref": "#/$defs/position"},
+        "size_cm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["length", "width"],
+          "properties": {
+            "length": {"$ref": "#/$defs/positive"},
+            "width": {"$ref": "#/$defs/positive"}
+          }
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position_cm", "width_cm", "length_cm"],
+      "properties": {
+        "position_cm": {"$ref": "#/$defs/position"},
+        "width_cm": {
+          "allOf": [{"$ref": "#/$defs/positive"}],
+          "description": "Full finite extent along channel x; no infinitesimal-probe assumption."
+        },
+        "length_cm": {
+          "allOf": [{"$ref": "#/$defs/positive"}],
+          "description": "Full extent along transverse channel y."
+        }
+      }
+    }
+  }
+}

@@ -69,6 +69,36 @@
         "INVALID"
       ]
     },
+    "measurement_reliability": {
+      "enum": ["PASS", "CAUTION", "UNRELIABLE", "INSUFFICIENT_EVIDENCE"]
+    },
+    "model_applicability": {
+      "enum": ["APPLICABLE", "UNKNOWN", "NOT_APPLICABLE"]
+    },
+    "extraction_validity": {
+      "enum": ["VALID", "CAUTION", "INVALID", "INSUFFICIENT_EVIDENCE"]
+    },
+    "reported_value_consistency": {
+      "enum": ["CONSISTENT", "DISCREPANT", "NOT_EVALUABLE", "NOT_APPLICABLE"]
+    },
+    "uncertainty_assessment": {
+      "enum": ["COMPLETE", "INCOMPLETE", "INVALID"]
+    },
+    "database_eligibility": {
+      "enum": ["ACCEPTED", "CONDITIONAL", "REVIEW_REQUIRED", "REJECTED", "INSUFFICIENT_EVIDENCE"]
+    },
+    "reported_value_assessment": {
+      "type": "object"
+    },
+    "admission": {
+      "type": "object"
+    },
+    "conditions": {
+      "type": "object"
+    },
+    "extracted": {
+      "type": "object"
+    },
     "applicability": {
       "enum": [
         "APPLICABLE",

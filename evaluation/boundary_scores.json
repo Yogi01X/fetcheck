@@ -899,7 +899,20 @@
         "check_values": {
           "fet.probe_window": {
             "valid_points": 7,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 7,
+            "valid_fraction": 1.0,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
           }
         },
         "extracted": {
@@ -955,7 +968,18 @@
         "check_values": {
           "fet.probe_window": {
             "valid_points": 5,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 7,
+            "valid_fraction": 0.7142857142857143,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
           }
         },
         "extracted": {}
@@ -1000,7 +1024,12 @@
         "check_values": {
           "fet.probe_window": {
             "valid_points": 0,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 7,
+            "valid_fraction": 0.0,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": []
           }
         },
         "extracted": {}
@@ -1034,13 +1063,22 @@
         "corrected_id": null,
         "corrected_value": null,
         "corrected_unit": null,
-        "estimate_eligibility": {},
-        "estimate_values": {},
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": false
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 1.5565840757238332
+        },
         "check_flags": {},
         "check_values": {
           "fet.probe_window": {
             "valid_points": 0,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 7,
+            "valid_fraction": 0.0,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": []
           }
         },
         "extracted": {}
@@ -1108,8 +1146,12 @@
         "corrected_id": null,
         "corrected_value": null,
         "corrected_unit": null,
-        "estimate_eligibility": {},
-        "estimate_values": {},
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": false
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.500000000000003
+        },
         "check_flags": {
           "fet.reference_field": "WARN",
           "fet.probe_window": "FAIL"
@@ -1118,7 +1160,12 @@
           "fet.reference_field": 0.5,
           "fet.probe_window": {
             "valid_points": 0,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 7,
+            "valid_fraction": 0.0,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": []
           }
         },
         "extracted": {}
@@ -1210,7 +1257,16 @@
         "check_values": {
           "fet.probe_window": {
             "valid_points": 3,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 3,
+            "valid_fraction": 1.0,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": [
+              4,
+              5,
+              6
+            ]
           }
         },
         "extracted": {}
@@ -1246,15 +1302,27 @@
         "corrected_id": null,
         "corrected_value": null,
         "corrected_unit": null,
-        "estimate_eligibility": {},
-        "estimate_values": {},
+        "estimate_eligibility": {
+          "fet.4pp_hofstein": false
+        },
+        "estimate_values": {
+          "fet.4pp_hofstein": 2.500000000000001
+        },
         "check_flags": {
           "fet.probe_window": "FAIL"
         },
         "check_values": {
           "fet.probe_window": {
             "valid_points": 2,
-            "total_points": 7
+            "total_points": 7,
+            "population_points": 2,
+            "valid_fraction": 1.0,
+            "minimum_points": 3,
+            "minimum_fraction": 0.5,
+            "used_indices": [
+              5,
+              6
+            ]
           }
         },
         "extracted": {}

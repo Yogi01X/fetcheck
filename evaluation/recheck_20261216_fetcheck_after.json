@@ -1,0 +1,171 @@
+[
+  {
+    "case": "4pp",
+    "verdict": "PASS",
+    "database_eligibility": "REVIEW_REQUIRED",
+    "recommended_estimate_id": "fet.4pp_hofstein",
+    "diagnostic_value": 3.3999999999999857,
+    "eligible": true,
+    "quantity": "mobility",
+    "blocking": []
+  },
+  {
+    "case": "4pp_bias",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 3.3999999999999857,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "drain_polarity",
+      "valid_point_count",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "4pp_type",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": null,
+    "eligible": null,
+    "quantity": null,
+    "blocking": []
+  },
+  {
+    "case": "4pp_zero",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 920284676955.2675,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "probe_order",
+      "local_channel_conductance",
+      "valid_point_count",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "4pp_current",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": -3.3999999999999857,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "current_polarity",
+      "current_sign_continuity",
+      "local_channel_conductance",
+      "hofstein_denominator",
+      "valid_point_count",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "4pp_flat",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 0.0,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "current_detection"
+    ]
+  },
+  {
+    "case": "4pp_tiny",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 92026435.31038797,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "probe_order",
+      "local_channel_conductance",
+      "valid_point_count",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "4pp_invert",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 3.400000000000033,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "current_gate_trend",
+      "mobility_dispersion"
+    ]
+  },
+  {
+    "case": "4pp_sign_mix",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 3.399999999999973,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "current_polarity",
+      "current_sign_continuity",
+      "local_channel_conductance",
+      "hofstein_denominator",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "4pp_one",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 3.3999999999999857,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "current_detection",
+      "valid_point_count",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "4pp_drop",
+    "verdict": "UNRELIABLE",
+    "database_eligibility": "REJECTED",
+    "recommended_estimate_id": null,
+    "diagnostic_value": 3.399999999999973,
+    "eligible": false,
+    "quantity": "diagnostic_mobility_quotient",
+    "blocking": [
+      "current_detection",
+      "valid_point_fraction"
+    ]
+  },
+  {
+    "case": "declared_current_reversed",
+    "verdict": "PASS",
+    "database_eligibility": "REVIEW_REQUIRED",
+    "recommended_estimate_id": "fet.4pp_hofstein",
+    "diagnostic_value": 3.3999999999999857,
+    "eligible": true,
+    "quantity": "mobility",
+    "blocking": []
+  },
+  {
+    "case": "declared_all_reversed",
+    "verdict": "PASS",
+    "database_eligibility": "REVIEW_REQUIRED",
+    "recommended_estimate_id": "fet.4pp_hofstein",
+    "diagnostic_value": 3.3999999999999857,
+    "eligible": true,
+    "quantity": "mobility",
+    "blocking": []
+  }
+]
