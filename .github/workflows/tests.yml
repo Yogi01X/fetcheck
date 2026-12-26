@@ -58,3 +58,11 @@ jobs:
           python examples/make_mobility_workflow.py
           python examples/make_readme_fig.py
           python examples/make_readme_schematic.py
+      - name: Scientific regression benchmark
+        run: python -m pytest -q benchmark --junitxml=science.xml
+      - name: Upload science benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: science-${{ matrix.os }}-py${{ matrix.python }}
+          path: science.xml

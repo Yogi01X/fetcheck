@@ -29,13 +29,12 @@ A record supplies curves, geometry, measurement conditions and a source locator.
 python -m venv .venv
 . .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e ".[plot]"
-fetcheck self-check
-fetcheck assess examples/record_linear.yaml --report report.json --json
-fetcheck batch examples/records.csv -o reports/
-fetcheck self-check --contract ../hallcheck/SHARED_SCHEMA.md
+fetcheck check
+fetcheck assess examples/record_2p.json -o report.json
+fetcheck batch examples/demo_batch.csv -o batch_out.csv
 ```
 
-The CLI is deterministic and runs locally. [Record example](examples/record_linear.yaml) · [Report example](examples/report_linear.json) · [Shared OECheck contract](SHARED_SCHEMA.md) · [Python API and reproducibility](CONTRIBUTING.md)
+The CLI is deterministic and runs locally. [Record example](examples/record_2p.json) · [Report schema](src/fetcheck/schemas/report.schema.json) · [Shared OECheck contract](SHARED_SCHEMA.md) · [Python API and reproducibility](CONTRIBUTING.md)
 
 ## Scientific scope
 

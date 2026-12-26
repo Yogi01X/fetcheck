@@ -40,16 +40,6 @@ def _normalise(record):
             raise ValueError("conflicting drain bias aliases")
         m["vds_V"] = bias["drain_V"]
     r["measurement"] = m
-    opt = _mapping(r.get("options"), "options")
-    new = _mapping(r.get("analysis_options"), "analysis_options")
-    names = {"threshold_V": "vth_V", "fit_range_V": "fit_range_lin",
-             "r_refs_V": "r_refs", "fit_range_saturation_V": "fit_range_sat"}
-    for key, val in new.items():
-        target = names.get(key, key)
-        if target in opt and opt[target] != val:
-            raise ValueError("conflicting analysis option aliases: " + target)
-        opt[target] = val
-    r["options"] = opt
     curves = _mapping(r.get("curves"), "curves")
     for canonical, old in (("transfer_linear", "transfer_lin"),
                            ("transfer_saturation", "transfer_sat")):
@@ -61,6 +51,23 @@ def _normalise(record):
         if c is not None and isinstance(c, dict) and "bias_drain_V" in c:
             c["vds_V"] = _alias(c, "bias_drain_V", "vds_V")
     r["curves"] = curves
+    opt = _mapping(r.get("options"), "options")
+    new = _mapping(r.get("analysis_options"), "analysis_options")
+    names = {"threshold_V": "vth_V", "fit_range_V": "fit_range_lin",
+             "r_refs_V": "r_refs", "fit_range_saturation_V": "fit_range_sat"}
+    for key, val in new.items():
+        target = names.get(key, key)
+        if target in opt and opt[target] != val:
+            raise ValueError("conflicting analysis option aliases: " + target)
+        opt[target] = val
+    effective_technique = m.get("technique")
+    if effective_technique is None:
+        effective_technique = "fet_4pp" if curves.get("transfer_4pp") else "fet_2p"
+    if effective_technique == "fet_4pp" and "fit_range_V" in new:
+        if "fit_range_4pp" in opt and opt["fit_range_4pp"] != new["fit_range_V"]:
+            raise ValueError("conflicting analysis option aliases: fit_range_4pp")
+        opt["fit_range_4pp"] = new["fit_range_V"]
+    r["options"] = opt
     _mapping(r.get("reported"), "reported")
     return r
 
@@ -95,7 +102,35 @@ def _check(report, check, namespace):
               evidence="10.1002/aelm.202400924; configurable screening policy")
 
 
-def _ancillary_assessments(r, c, kind, opt):
+def _window_leakage(c, mask, opt):
+    """Gate recommendation on the actual fit population, retaining source indices."""
+    if c.get("ig_A") is None:
+        return transfer_quality.assess_leakage()
+    ig = np.asarray(c["ig_A"], dtype=float)
+    if ig.shape != mask.shape or not np.all(np.isfinite(ig)):
+        raise ValueError("ig_A must be finite and match ids_A")
+    ids = np.asarray(c["ids_A"], dtype=float)
+    limit = number(opt.get("max_gate_to_drain_ratio", 0.01),
+                   "max_gate_to_drain_ratio", positive=True)
+    severe_limit = number(opt.get("severe_gate_to_drain_ratio", 0.10),
+                          "severe_gate_to_drain_ratio", positive=True)
+    result = transfer_quality.assess_leakage(ids[mask], ig[mask], limit, severe_limit)
+    result["window_indices"] = np.flatnonzero(mask).tolist()
+    if np.any(mask & (ids == 0)):
+        result["has_zero_ids_in_window"] = True
+        if result.get("status") not in ("CAUTION", "UNRELIABLE"):
+            result.update(status="CAUTION", reason="Undefined IG/IDS in selected window.")
+        elif "reason" in result:
+            result["reason"] = result["reason"] + " Undefined IG/IDS also present in selected window."
+        else:
+            result["reason"] = (
+                "Gate-to-drain ratio exceeds limit on non-zero IDS points; "
+                "undefined IG/IDS also present in selected window."
+            )
+    return result
+
+
+def _ancillary_assessments(r, c, kind, opt, mask):
     """Evaluate only supplied ancillary evidence; never infer it from smoothness."""
     reverse = r["curves"].get("transfer_" + kind + "_reverse")
     vg_reverse = c.get("vg_reverse_V")
@@ -110,10 +145,7 @@ def _ancillary_assessments(r, c, kind, opt):
         r.get("sweep_rate_series", opt.get("sweep_rate_series")),
         max_normalized_difference=number(opt.get("max_sweep_rate_difference", 0.10),
                                         "max_sweep_rate_difference", positive=True))
-    leakage = transfer_quality.assess_leakage(
-        c.get("ids_A"), c.get("ig_A"),
-        max_gate_to_drain_ratio=number(opt.get("max_gate_to_drain_ratio", 0.01),
-                                      "max_gate_to_drain_ratio", positive=True))
+    leakage = _window_leakage(c, mask, opt)
     resolution = transfer_quality.assess_current_resolution(
         c.get("ids_A"), c.get("current_resolution_A", opt.get("current_resolution_A")),
         c.get("current_noise_A", opt.get("current_noise_A")),
@@ -305,7 +337,7 @@ def _assess(r, report):
     _check(report, diagnostics.r6_reporting_completeness(meta), "fet.reporting")
     report["conditions"] = {
         "temperature_K": m.get("temperature_K"), "drain_V": m.get("vds_V"),
-        "gate_V": opt.get("fit_range_lin"), "scan_rate_V_s": m.get("scan_rate_V_s"),
+        "gate_V": opt.get("fit_range_4pp", opt.get("fit_range_lin")), "scan_rate_V_s": m.get("scan_rate_V_s"),
         "hysteresis_direction": m.get("hysteresis_direction"),
         "carrier_type": opt.get("carrier_type"),
     }
@@ -363,7 +395,7 @@ def _assess(r, report):
             raise ValueError("bootstrap_seed must be an integer")
         quality = None
         if vth is not None and carrier is not None:
-            ancillary = _ancillary_assessments(r, c, kind, opt)
+            ancillary = _ancillary_assessments(r, c, kind, opt, mask)
             quality, _ = transfer_quality.assess_transfer_quality(
                 vg, ids, vth, carrier, fr,
                 regime="linear" if kind == "lin" else "saturation",
@@ -404,7 +436,8 @@ def _assess(r, report):
             _check(report, diagnostics.r1_reliability_factor(rfactor), "fet.reliability_factor")
             estimate(report, "fet.2p_effective", "effective_mobility", effective,
                      "cm2_Vs", "2P_linear_fit_x_reliability",
-                     eligible=quality is not None and quality["verdict"] != "UNRELIABLE",
+                     eligible=(quality is not None and quality["verdict"] != "UNRELIABLE"
+                               and (c.get("ig_A") is None or ancillary[2]["status"] == "OK")),
                      assumptions=["GCA", "explicit accumulation and deep-linear window"],
                      valid_window={"gate_V": actual, "drain_V": vds},
                      uncertainty=_fit_uncertainty(fit, rfactor),
@@ -547,7 +580,15 @@ def _assess(r, report):
                                        valid_mask_4pp=valid.tolist(),
                                        computationally_calculable_4pp=quality["computationally_calculable"],
                                        scientifically_recommendable_4pp=False)
+            leakage = _window_leakage(c, valid, opt)
+            report["extracted"]["leakage_4pp"] = leakage
+            add_check(report, "fet.leakage_4pp",
+                      {"UNRELIABLE": "FAIL", "CAUTION": "WARN"}.get(
+                          leakage["status"], leakage["status"]),
+                      leakage.get("reason", leakage.get("result", "Gate leakage assessment")),
+                      leakage, target="measurement_reliability", required=False)
             scientifically_recommendable = bool(
+                (c.get("ig_A") is None or leakage["status"] == "OK") and
                 quality["scientifically_recommendable"] and enough_valid and
                 not reference_failed and not model_physics_failed)
             report["extracted"]["scientifically_recommendable_4pp"] = scientifically_recommendable

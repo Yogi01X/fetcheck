@@ -65,10 +65,20 @@ def _f(row, key):
 def _load_curve(path: Path):
     """Load a curve CSV with tolerant column aliases."""
     with open(path, newline="", encoding="utf-8-sig") as fh:
-        rows = list(csv.DictReader(fh))
+        reader = csv.reader(fh)
+        header = next(reader, None)
+        if not header:
+            return None
+        seen = set()
+        for col in header:
+            norm = col.strip().lower()
+            if norm in seen:
+                raise ValueError(f"duplicate CSV header column: {col!r}")
+            seen.add(norm)
+        rows = list(csv.DictReader(fh, fieldnames=header))
     if not rows:
         return None
-    cols = rows[0].keys()
+    cols = header
     vg_col = next((c for c in _VG_ALIASES if c in cols), None)
     ids_col = next((c for c in _IDS_ALIASES if c in cols), None)
     if vg_col is None or ids_col is None:
@@ -76,6 +86,11 @@ def _load_curve(path: Path):
     vg = [float(r[vg_col]) for r in rows]
     ids = [float(r[ids_col]) for r in rows]
     curve = {"vg_V": vg, "ids_A": ids}
+    gate = [k for k in cols if k.strip().lower() in ("ig_a", "ig", "i_g_a", "gate_current_a")]
+    if len(gate) > 1:
+        raise ValueError("ambiguous gate-current columns")
+    if gate:
+        curve["ig_A"] = [float(r[gate[0]]) for r in rows]
     vp1_col = next((c for c in _VP1_ALIASES if c in cols), None)
     vp2_col = next((c for c in _VP2_ALIASES if c in cols), None)
     if (vp1_col is None) != (vp2_col is None):
@@ -90,13 +105,14 @@ def _load_curve(path: Path):
 
 def _record_from_row(row, base_dir: Path):
     technique = (row.get("technique") or "fet_2p").strip().lower()
+    regime = (row.get("regime") or "").strip().lower() or None
     record = {
         "record_id": row.get("label", "UNNAMED"),
         "source": {"type": row.get("source_type") or "unspecified",
                    "location": row.get("source_location") or "batch CSV"},
         "device": {"L_cm": _f(row, "L_cm"), "W_cm": _f(row, "W_cm"),
                    "Ci_F_cm2": _f(row, "Ci_F_cm2"), "d4p_cm": _f(row, "d4p_cm")},
-        "measurement": {"technique": technique, "regime": row.get("regime") or None,
+        "measurement": {"technique": technique, "regime": regime,
                         "vds_V": _f(row, "vds_V"),
                         "temperature_K": _f(row, "temperature_K"),
                         "scan_rate_V_s": _f(row, "scan_rate_V_s"),
@@ -105,10 +121,13 @@ def _record_from_row(row, base_dir: Path):
         "reported": {"mobility_cm2_Vs": _f(row, "reported_mu"),
                      "method": row.get("reported_method") or None},
         "options": {"vth_V": _f(row, "vth_V"),
-                    "gca_valid": {"true": True, "false": False}.get((row.get("gca_valid") or "").lower()),
+                    "gca_valid": {"true": True, "false": False}.get((row.get("gca_valid") or "").strip().lower()),
                     "carrier_type": row.get("carrier_type") or None},
         "curves": {},
     }
+    sat_valid = {"true": True, "false": False}.get((row.get("saturation_valid") or "").strip().lower())
+    if sat_valid is not None:
+        record["options"]["saturation_valid"] = sat_valid
     for key in ("current_sign_convention", "voltage_sign_convention", "current_measurement_status",
                 "current_detection_limit_A", "current_noise_A", "current_resolution_A",
                 "probe_voltage_resolution_V", "probe_voltage_noise_V",
@@ -116,11 +135,21 @@ def _record_from_row(row, base_dir: Path):
         value = _f(row, key) if key in _FLOAT_FIELDS else row.get(key)
         if value not in (None, ""):
             record["options"][key] = value
+    if row.get("max_gate_to_drain_ratio"):
+        record["options"]["max_gate_to_drain_ratio"] = _f(row, "max_gate_to_drain_ratio")
+    if row.get("severe_gate_to_drain_ratio"):
+        record["options"]["severe_gate_to_drain_ratio"] = _f(row, "severe_gate_to_drain_ratio")
     if row.get("model_evidence"):
         record["options"]["model_evidence"] = row["model_evidence"]
     if row.get("fit_min_V") and row.get("fit_max_V"):
         fit_range = [_f(row, "fit_min_V"), _f(row, "fit_max_V")]
-        record["options"]["fit_range_4pp" if technique == "fet_4pp" else "fit_range_lin"] = fit_range
+        if technique == "fet_4pp":
+            fit_key = "fit_range_4pp"
+        elif regime == "saturation":
+            fit_key = "fit_range_sat"
+        else:
+            fit_key = "fit_range_lin"
+        record["options"][fit_key] = fit_range
     curve_ref = row.get("curve_file")
     if curve_ref:
         curve = _load_curve(base_dir / curve_ref)
@@ -128,13 +157,30 @@ def _record_from_row(row, base_dir: Path):
             curve["vds_V"] = record["measurement"]["vds_V"]
             if technique == "fet_4pp" and not {"vp1_V", "vp2_V"} <= set(curve):
                 raise ValueError("fet_4pp batch rows require VP1 and VP2 curve columns")
-            record["curves"]["transfer_4pp" if technique == "fet_4pp" else "transfer_lin"] = curve
+            if technique == "fet_4pp":
+                curve_key = "transfer_4pp"
+            elif regime == "saturation":
+                curve_key = "transfer_sat"
+            else:
+                curve_key = "transfer_lin"
+            record["curves"][curve_key] = curve
     return record
 
 
 def _run_batch(input_path: Path, out_path: Path):
     with open(input_path, newline="", encoding="utf-8-sig") as fh:
-        rows = list(csv.DictReader(fh))
+        reader = csv.reader(fh)
+        header = next(reader, None)
+        if not header:
+            rows = []
+        else:
+            seen = set()
+            for col in header:
+                norm = col.strip().lower()
+                if norm in seen:
+                    raise ValueError(f"duplicate CSV header column: {col!r}")
+                seen.add(norm)
+            rows = list(csv.DictReader(fh, fieldnames=header))
     if not rows:
         print(f"no records found in {input_path}", file=sys.stderr)
         return 2
@@ -157,9 +203,10 @@ def _run_batch(input_path: Path, out_path: Path):
         for row in rows:
             known = _FLOAT_FIELDS + ("label", "regime", "hysteresis_direction", "curve_file",
                                      "fit_min_V", "fit_max_V", "gca_valid", "carrier_type",
-                                      "technique", "reported_method", "model_evidence", "source_type", "source_location",
-                                      "current_sign_convention", "voltage_sign_convention",
-                                      "current_measurement_status")
+                                     "technique", "reported_method", "model_evidence", "source_type", "source_location",
+                                     "current_sign_convention", "voltage_sign_convention",
+                                     "current_measurement_status", "max_gate_to_drain_ratio",
+                                     "severe_gate_to_drain_ratio", "saturation_valid")
             aliases = {key.lower(): key for key in known}
             row = {aliases.get(key.strip().lower(), key): value for key, value in row.items() if key}
             try:
@@ -240,7 +287,7 @@ def main(argv=None) -> int:
     if args.command == "batch":
         src = Path(args.input)
         out = Path(args.output) if args.output else \
-            src.with_name(src.stem + "_out.csv")
+            Path.cwd() / (src.stem + "_out.csv")
         return _run_batch(src, out)
     if args.command == "assess":
         return assess_files(args.input, args.output, assess_record, "fetcheck", __version__)

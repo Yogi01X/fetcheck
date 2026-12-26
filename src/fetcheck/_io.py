@@ -26,7 +26,7 @@ def assess_files(src, output, assessor, package, version):
     paths = sorted(src.glob("*.json")) if src.is_dir() else [src]
     if not paths:
         return 2
-    output = Path(output) if output else (src / "reports" if src.is_dir() else src.parent / "reports")
+    output = Path(output) if output else Path.cwd() / "reports"
     if src.is_dir() and output.suffix.lower() == ".json":
         raise ValueError("directory input requires an output directory")
     failed = False

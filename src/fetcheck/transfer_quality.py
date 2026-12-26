@@ -639,7 +639,8 @@ def assess_sweep_rate(sweeps=None, max_normalized_difference=0.10):
     })
 
 
-def assess_leakage(ids=None, gate_current=None, max_gate_to_drain_ratio=0.01):
+def assess_leakage(ids=None, gate_current=None, max_gate_to_drain_ratio=0.01,
+                   severe_gate_to_drain_ratio=0.10):
     """Return |IG|/|IDS| diagnostics only when gate current is supplied."""
     if ids is None or gate_current is None:
         return _note("gate leakage", "Measured gate current IG on the IDS point grid.")
@@ -650,19 +651,39 @@ def assess_leakage(ids=None, gate_current=None, max_gate_to_drain_ratio=0.01):
     valid = np.isfinite(ids) & np.isfinite(gate_current) & (np.abs(ids) > 0)
     if not valid.any():
         return _note("gate leakage", "At least one finite IG/IDS pair with non-zero IDS.")
+    severe_limit = max(float(severe_gate_to_drain_ratio), float(max_gate_to_drain_ratio))
     ratio = np.abs(gate_current[valid]) / np.abs(ids[valid])
     above = ratio > max_gate_to_drain_ratio
-    return _json_value({
+    above_severe = ratio > severe_limit
+    if above_severe.any():
+        status = "UNRELIABLE"
+        result = "severe_gate_leakage_gca_invalid"
+        reason = "Gate-to-drain current ratio exceeds severe leakage limit; gradual channel approximation is invalid."
+    elif above.any():
+        status = "CAUTION"
+        result = "above_engineering_ratio_limit"
+        reason = None
+    else:
+        status = "OK"
+        result = "below_engineering_ratio_limit"
+        reason = None
+    payload = {
         "assessment": "gate leakage",
-        "status": "CAUTION" if above.any() else "OK",
-        "result": "above_engineering_ratio_limit" if above.any() else "below_engineering_ratio_limit",
+        "status": status,
+        "result": result,
         "n_valid": int(valid.sum()),
         "median_abs_ig_over_ids": float(np.median(ratio)),
         "max_abs_ig_over_ids": float(np.max(ratio)),
         "fraction_above_limit": float(np.mean(above)),
         "excluded_zero_or_nonfinite_ids_indices": [int(v) for v in np.flatnonzero(~valid)],
-        "engineering_assumptions": {"max_gate_to_drain_ratio": float(max_gate_to_drain_ratio)},
-    })
+        "engineering_assumptions": {
+            "max_gate_to_drain_ratio": float(max_gate_to_drain_ratio),
+            "severe_gate_to_drain_ratio": float(severe_limit),
+        },
+    }
+    if reason is not None:
+        payload["reason"] = reason
+    return _json_value(payload)
 
 
 def assess_current_resolution(ids=None, resolution_A=None, noise_floor_A=None,
