@@ -18,7 +18,7 @@ fetcheck assess path/to/records_dir/ -o ./output/reports/
 fetcheck batch path/to/devices.csv -o ./output/batch_out.csv
 ```
 
-When `-o` is omitted, outputs are written to the current working directory (`./reports/` for `assess`, `./<stem>_out.csv` for `batch`), never into the input directory.
+When `-o` is omitted, outputs are written to the current working directory (`./reports/` for `assess`, `./<stem>_out.csv` for `batch`). To keep the input directory read-only, pass an explicit external `-o` path (recommended) or ensure your current working directory is outside the input directory.
 
 ## Read-Only Input Rule
 
